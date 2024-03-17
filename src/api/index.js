@@ -1,0 +1,19 @@
+import { DOMAIN, PROTOCOL } from "../config";
+import req from "./https";
+
+export const requestCardSearch = (
+  method,
+  path,
+  data = null,
+  needAuth = false
+) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+
+export const requestCardSeries = (
+  method,
+  path,
+  data = null,
+  needAuth = false
+) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+
+export const requestCardHot = (method, path, data = null, needAuth = false) =>
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);

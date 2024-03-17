@@ -1,0 +1,21 @@
+.tabBar {
+  height: 66px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  .tabBar__btn {
+    display: flex;
+    flex-direction: column;
+    .tabBar__btn__img {
+      width: 32px;
+      height: 32px;
+    }
+    .tabBar__btn__name {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--grey400);
+      text-align: center;
+    }
+  }
+}

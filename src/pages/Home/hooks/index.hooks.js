@@ -1,0 +1,46 @@
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { queryKey } from "../../../enumerations/queryKey";
+import { apiGetCardHot, apiGetCardSearch, apiGetCardSeries } from "../service";
+
+export const useGetCardSearch = (options, params) => {
+  return useInfiniteQuery({
+    queryKey: [queryKey.CARD],
+    queryFn: ({ pageParam = 1 }) =>
+      apiGetCardSearch({ params, page: pageParam }).then((res) => {
+        return res.data.content;
+      }),
+    getNextPageParam: (lastPage, pages) => {
+      if (pages?.length < lastPage?.last_page) {
+        return pages.length + 1;
+      } else {
+        return undefined;
+      }
+    },
+  });
+};
+
+export const useGetCardSeries = (options) => {
+  return useQuery({
+    queryKey: [queryKey.CARD_SERIES],
+    queryFn: () =>
+      apiGetCardSeries().then((res) => {
+        return res.data.data;
+      }),
+    options: {
+      ...options,
+    },
+  });
+};
+
+export const useGetCardHot = (options) => {
+  return useQuery({
+    queryKey: [queryKey.CARD_HOT],
+    queryFn: () =>
+      apiGetCardHot().then((res) => {
+        return res.data.data;
+      }),
+    options: {
+      ...options,
+    },
+  });
+};

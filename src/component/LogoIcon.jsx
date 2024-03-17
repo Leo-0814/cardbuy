@@ -1,15 +1,19 @@
 import { styled } from "styled-components";
-import logo from '../images/logo.png'
+import logo from "../images/Logo.png";
 
 const StyledLogoIcon = styled.img`
   width: 50px;
-  height: 50px
-`
+  height: 50px;
+`;
 
-const LogoIcon = ({className}) => {
+const LogoIcon = ({ className }) => {
   return (
-    <StyledLogoIcon src={logo} alt="logo" className={className}></StyledLogoIcon>
-  )
-}
+    <StyledLogoIcon
+      src={logo}
+      alt="logo"
+      className={className}
+    ></StyledLogoIcon>
+  );
+};
 
-export default LogoIcon
+export default LogoIcon;

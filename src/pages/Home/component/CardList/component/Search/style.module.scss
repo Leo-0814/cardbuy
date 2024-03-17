@@ -1,0 +1,22 @@
+.searchContainer {
+  width: 100%;
+  padding: 16px 12px;
+  background-color: var(--white);
+  display: flex;
+  align-items: center;
+  .searchContainer__input {
+    border-radius: 100px;
+    height: 36px;
+    background-color: var(--fill2);
+    &::placeholder {
+      color: var(--text2);
+    }
+  }
+  .searchContainer__button {
+    color: var(--brand6);
+    font-size: 16px;
+    font-weight: 400;
+    margin-left: 12px;
+    white-space: nowrap;
+  }
+}
