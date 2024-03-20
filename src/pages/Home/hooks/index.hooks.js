@@ -9,6 +9,7 @@ export const useGetCardSearch = (options, params) => {
       apiGetCardSearch({ params, page: pageParam }).then((res) => {
         return res.data.content;
       }),
+    ...options,
     getNextPageParam: (lastPage, pages) => {
       if (pages?.length < lastPage?.last_page) {
         return pages.length + 1;
@@ -24,7 +25,16 @@ export const useGetCardSeries = (options) => {
     queryKey: [queryKey.CARD_SERIES],
     queryFn: () =>
       apiGetCardSeries().then((res) => {
-        return res.data.data;
+        const data = res.data.data;
+        let result = [];
+        data.map((item) =>
+          result.push({
+            displayName: item.galleries_name,
+            value: item.galleries_id,
+            name: "galleries",
+          })
+        );
+        return result;
       }),
     options: {
       ...options,

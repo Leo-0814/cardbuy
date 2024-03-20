@@ -1,13 +1,7 @@
 import { useEffect } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
-import {
-  Home,
-  InformationPage,
-  LoginPage,
-  SettingPage,
-  SignUpPage,
-} from "./pages";
+import { Home } from "./pages";
 import "./plugins/i18n";
 
 function App() {
@@ -29,15 +23,6 @@ function App() {
     <div className="App">
       <HashRouter>
         <Routes>
-          {/* <Route path='adminlogin' element={<AdminLoginPage />} />  */}
-          <Route path="login" element={<LoginPage />} />
-          <Route path="signup" element={<SignUpPage />} />
-          <Route path="home" element={<Home />} />
-          <Route
-            path="information/:account_id?"
-            element={<InformationPage />}
-          />
-          <Route path="setting" element={<SettingPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </HashRouter>

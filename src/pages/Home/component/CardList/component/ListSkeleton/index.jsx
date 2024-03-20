@@ -1,7 +1,7 @@
 import { Skeleton } from "antd";
 import React from "react";
 
-const ListSkeleton = ({ containerStyle = {}, length = 16 }) => {
+const ListSkeleton = ({ containerStyle = {}, length = 20 }) => {
   const placeholder = Array.from("x".repeat(length));
   return (
     <div style={containerStyle}>

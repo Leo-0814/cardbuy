@@ -55,7 +55,9 @@ const CardSelectArea = ({
                   showSelectCard && styles.showSelectCard
                 }`}
                 key={card.id}
-                onClick={() => handleRemoveCard(card.id)}
+                onClick={() => {
+                  if (showSelectCard) handleRemoveCard(card.id);
+                }}
               >
                 <img
                   className={styles.card__container__img}

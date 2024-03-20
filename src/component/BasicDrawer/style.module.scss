@@ -1,0 +1,23 @@
+.container {
+  padding: 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text5);
+  font-weight: 400;
+  font-size: 16px;
+  background-color: var(--white);
+  .container__left {
+  }
+  .container__right {
+    display: flex;
+    align-items: center;
+    .container__right__text {
+      color: var(--text3);
+      margin: 0 8px;
+      max-width: 200px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+  }
+}
