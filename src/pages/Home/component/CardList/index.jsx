@@ -1,12 +1,13 @@
 import { Spin } from "antd";
 import { useEffect, useRef, useState } from "react";
 import "react-photo-view/dist/react-photo-view.css";
+import { BasicDrawer } from "../../../../component";
+import ListSkeleton from "../../../../component/ListSkeleton";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
 import sort from "../../../Home/images/sort.png";
 import { useGetCardHot, useGetCardSearch } from "../../hooks/index.hooks";
 import magnifier from "../../images/magnifier.png";
 import CardSelectArea from "./component/CardSelectArea";
-import ListSkeleton from "./component/ListSkeleton";
 import PreviewCard from "./component/PreviewCard";
 import Search from "./component/Search";
 import styles from "./style.module.scss";
@@ -24,6 +25,7 @@ const CardList = () => {
     game_mark: [],
   });
   const [cardSearchData, setCardSearchData] = useState(null);
+  const [inputFocus, setInputFocus] = useState(true);
 
   const observer = useRef(null);
   const {
@@ -46,7 +48,6 @@ const CardList = () => {
       game_mark: searchValue.game_mark.join(","),
     }
   );
-  console.log(cardSearch);
   const lazyLoad = useLazyLoad({
     triggerRef: observer,
     hasNextPage: hasNextPage,
@@ -84,20 +85,29 @@ const CardList = () => {
     <>
       <Search searchValue={searchValue} setSearchValue={setSearchValue} />
       <div className={styles.cardList}>
-        <div className={styles.cardList__header}>
-          <div className={styles.cardList__header__context}>
-            <span style={{ color: "var(--text5)", fontWeight: "500" }}>
-              {searchValue?.card_name
-                ? `"${searchValue?.card_name.trim()}"`
-                : "全部"}
-            </span>
-            搜尋結果({cardSearchData?.pages[0]?.total || 0})
+        {inputFocus ? (
+          <BasicDrawer
+            open={inputFocus}
+            closeIcon={null}
+            placement="top"
+            getContainer={false}
+          />
+        ) : (
+          <div className={styles.cardList__header}>
+            <div className={styles.cardList__header__context}>
+              <span style={{ color: "var(--text5)", fontWeight: "500" }}>
+                {searchValue?.card_name
+                  ? `"${searchValue?.card_name.trim()}"`
+                  : "全部"}
+              </span>
+              搜尋結果({cardSearchData?.pages[0]?.total || 0})
+            </div>
+            <div className={styles.cardList__header__sort}>
+              <img className={styles.header__sort__img} src={sort} alt="sort" />
+              <span className={styles.header__sort__text}>排序</span>
+            </div>
           </div>
-          <div className={styles.cardList__header__sort}>
-            <img className={styles.header__sort__img} src={sort} alt="sort" />
-            <span className={styles.header__sort__text}>排序</span>
-          </div>
-        </div>
+        )}
         {isCardSearchLoading ? (
           <ListSkeleton containerStyle={{ padding: "16px 0" }} />
         ) : (

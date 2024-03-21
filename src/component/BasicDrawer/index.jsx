@@ -20,6 +20,7 @@ const BasicDrawer = ({
   searchValue = {},
   showContent = false,
   setTitle = () => {},
+  getContainer = true,
 }) => {
   const handleClick = (item) => {
     setOpen(true);
@@ -85,6 +86,7 @@ const BasicDrawer = ({
           ""
         )
       }
+      getContainer={getContainer}
     >
       {items &&
         items.map((item, index) => {
