@@ -5,9 +5,14 @@ import { useCallback, useState } from "react";
 import FilterDrawer from "./component/FilterDrawer";
 import styles from "./style.module.scss";
 
-const Search = ({ searchValue, setSearchValue }) => {
+const Search = ({
+  setSearchValue,
+  openHotDrawer,
+  setOpenHotDrawer,
+  localSearchValue,
+  setLocalSearchValue,
+}) => {
   const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
-  const [localSearchValue, setLocalSearchValue] = useState(searchValue);
 
   const handleSearch = useCallback(
     _.debounce(
@@ -36,14 +41,20 @@ const Search = ({ searchValue, setSearchValue }) => {
         prefix={<SearchOutlined style={{ color: "var(--text3)" }} />}
         variant="filled"
         type={"search"}
+        allowClear={true}
         value={localSearchValue.card_name}
         onChange={(e) => onSearchValueChange(e.target.value)}
+        onClick={() => setOpenHotDrawer(true)}
+        onFocus={(e) => setOpenHotDrawer(true)}
+        onPressEnter={() => setOpenHotDrawer(false)}
       />
       <div
         className={styles.searchContainer__button}
-        onClick={() => setOpenFilterDrawer(true)}
+        onClick={() => {
+          openHotDrawer ? setOpenHotDrawer(false) : setOpenFilterDrawer(true);
+        }}
       >
-        篩選
+        {openHotDrawer ? "取消" : "篩選"}
       </div>
       <FilterDrawer
         openFilterDrawer={openFilterDrawer}

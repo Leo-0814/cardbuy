@@ -9,20 +9,16 @@
       font-size: 17px;
     }
   }
+  .ant-drawer-header-close-only {
+    display: none;
+  }
   .ant-drawer-body {
     padding: 8px 0 0 0;
     background-color: var(--homeBg);
     .ant-checkbox-wrapper {
-      border-radius: 100%;
       height: 16px;
-      .ant-checkbox {
+      .ant-checkbox-inner {
         border-radius: 100%;
-        .ant-checkbox-input {
-          border-radius: 100%;
-        }
-        .ant-checkbox-inner {
-          border-radius: 100%;
-        }
       }
     }
   }

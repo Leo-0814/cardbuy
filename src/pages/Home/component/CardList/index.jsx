@@ -1,8 +1,7 @@
 import { Spin } from "antd";
 import { useEffect, useRef, useState } from "react";
 import "react-photo-view/dist/react-photo-view.css";
-import { BasicDrawer } from "../../../../component";
-import ListSkeleton from "../../../../component/ListSkeleton";
+import { BasicDrawer, ListSkeleton } from "../../../../component";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
 import sort from "../../../Home/images/sort.png";
 import { useGetCardHot, useGetCardSearch } from "../../hooks/index.hooks";
@@ -24,8 +23,9 @@ const CardList = () => {
     galleries_id: [],
     game_mark: [],
   });
+  const [localSearchValue, setLocalSearchValue] = useState(searchValue);
   const [cardSearchData, setCardSearchData] = useState(null);
-  const [inputFocus, setInputFocus] = useState(true);
+  const [openHotDrawer, setOpenHotDrawer] = useState(false);
 
   const observer = useRef(null);
   const {
@@ -54,7 +54,7 @@ const CardList = () => {
     fetchNextPage: fetchNextPage,
     isFetching: isFetchingNextPage,
   });
-  const { data: cardHot } = useGetCardHot();
+  const { data: hotItems } = useGetCardHot();
   const handleClickPreview = (e, src) => {
     e.stopPropagation();
     setShowPrev(true);
@@ -83,14 +83,25 @@ const CardList = () => {
   }, [cardSearch]);
   return (
     <>
-      <Search searchValue={searchValue} setSearchValue={setSearchValue} />
+      <Search
+        setSearchValue={setSearchValue}
+        openHotDrawer={openHotDrawer}
+        setOpenHotDrawer={setOpenHotDrawer}
+        localSearchValue={localSearchValue}
+        setLocalSearchValue={setLocalSearchValue}
+      />
       <div className={styles.cardList}>
-        {inputFocus ? (
+        {openHotDrawer ? (
           <BasicDrawer
-            open={inputFocus}
+            open={openHotDrawer}
+            setOpen={setOpenHotDrawer}
             closeIcon={null}
             placement="top"
             getContainer={false}
+            items={hotItems}
+            onClose={() => setOpenHotDrawer(false)}
+            setSearchValue={setSearchValue}
+            setLocalSearchValue={setLocalSearchValue}
           />
         ) : (
           <div className={styles.cardList__header}>

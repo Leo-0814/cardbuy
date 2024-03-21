@@ -15,17 +15,31 @@ const BasicDrawer = ({
   extra,
   items,
   setItems = () => {},
-  showCheck = false,
+  rightContainer,
   onCheck,
   searchValue = {},
+  setSearchValue = () => {},
+  setLocalSearchValue = () => {},
   showContent = false,
   setTitle = () => {},
-  getContainer = true,
+  getContainer,
 }) => {
   const handleClick = (item) => {
-    setOpen(true);
-    setItems(item.enum);
-    setTitle(item.displayName);
+    if (item.name !== "hot") return;
+    console.log(item);
+    setSearchValue((prev) => {
+      return {
+        ...prev,
+        card_name: item.value,
+      };
+    });
+    setLocalSearchValue((prev) => {
+      return {
+        ...prev,
+        card_name: item.value,
+      };
+    });
+    setOpen(false);
   };
   const isChecked = (item) => {
     switch (item.name) {
@@ -70,6 +84,30 @@ const BasicDrawer = ({
         return false;
     }
   };
+  const rightContainerSet = (item) => {
+    switch (rightContainer) {
+      case "arrow":
+        return (
+          <RightOutlined
+            style={{ color: "var(--text2)", fontSize: "14px" }}
+            onClick={() => {
+              setOpen(true);
+              setItems(item.enum);
+              setTitle(item.displayName);
+            }}
+          />
+        );
+      case "checkbox":
+        return (
+          <Checkbox
+            checked={isChecked(item)}
+            onChange={(e) => onCheck(e.target.checked, item)}
+          />
+        );
+      default:
+        return null;
+    }
+  };
   return (
     <Drawer
       className={`basic-drawer ${className}`}
@@ -87,30 +125,26 @@ const BasicDrawer = ({
         )
       }
       getContainer={getContainer}
+      maskClosable={true}
     >
       {items &&
         items.map((item, index) => {
           return (
             <>
-              <div className={styles.container} key={index} onClick={() => {}}>
-                <div className={styles.container__left}>{item.displayName}</div>
+              <div className={styles.container} key={index}>
+                <div
+                  className={styles.container__left}
+                  onClick={() => handleClick(item)}
+                >
+                  {item.displayName}
+                </div>
                 <div className={styles.container__right}>
                   {showContent && (
                     <div className={styles.container__right__text}>
                       {contentSet(item)}
                     </div>
                   )}
-                  {showCheck ? (
-                    <Checkbox
-                      checked={isChecked(item)}
-                      onChange={(e) => onCheck(e.target.checked, item)}
-                    />
-                  ) : (
-                    <RightOutlined
-                      style={{ color: "var(--text2)", fontSize: "14px" }}
-                      onClick={() => handleClick(item)}
-                    />
-                  )}
+                  {rightContainerSet(item)}
                 </div>
               </div>
               <Divider style={{ margin: 0, color: "var(--line1)" }} />

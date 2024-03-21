@@ -5,7 +5,7 @@ import energyItems from "../../../../../../enumeration/energyItemsEnum";
 import { gameMarkItems } from "../../../../../../enumeration/gameMarkItemsEnum";
 import { typeItems } from "../../../../../../enumeration/typeItemsEnum";
 import { useGetCardSeries } from "../../../../../../hooks/index.hooks";
-import Drawer from "./component/Drawer";
+import InnerDrawer from "./component/InnerDrawer";
 
 const FilterDrawer = ({
   openFilterDrawer,
@@ -14,7 +14,7 @@ const FilterDrawer = ({
   localSearchValue,
   setLocalSearchValue,
 }) => {
-  const [openDrawer, setOpenDrawer] = useState(false);
+  const [openInnerDrawer, setOpenInnerDrawer] = useState(false);
   const [drawerItems, setDrawerItems] = useState([]);
   const [title, setTitle] = useState("");
 
@@ -93,7 +93,7 @@ const FilterDrawer = ({
     <>
       <BasicDrawer
         open={openFilterDrawer}
-        setOpen={setOpenDrawer}
+        setOpen={setOpenInnerDrawer}
         title="篩選"
         extra={
           <Button
@@ -110,11 +110,12 @@ const FilterDrawer = ({
         setTitle={setTitle}
         showContent={true}
         searchValue={localSearchValue}
+        rightContainer="arrow"
       />
 
-      <Drawer
-        openDrawer={openDrawer}
-        setOpenDrawer={setOpenDrawer}
+      <InnerDrawer
+        openDrawer={openInnerDrawer}
+        setOpenDrawer={setOpenInnerDrawer}
         onCheck={handleCheck}
         drawerItems={drawerItems}
         localSearchValue={localSearchValue}

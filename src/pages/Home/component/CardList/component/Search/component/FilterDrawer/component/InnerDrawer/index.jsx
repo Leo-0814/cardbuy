@@ -1,6 +1,6 @@
 import { BasicDrawer } from "../../../../../../../../../../component";
 
-const Drawer = ({
+const InnerDrawer = ({
   openDrawer,
   setOpenDrawer,
   onCheck,
@@ -19,11 +19,11 @@ const Drawer = ({
       extra={null}
       items={drawerItems}
       onClose={onClose}
-      showCheck={true}
+      rightContainer="checkbox"
       onCheck={onCheck}
       searchValue={localSearchValue}
     />
   );
 };
 
-export default Drawer;
+export default InnerDrawer;

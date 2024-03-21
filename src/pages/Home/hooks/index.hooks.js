@@ -47,7 +47,16 @@ export const useGetCardHot = (options) => {
     queryKey: [queryKey.CARD_HOT],
     queryFn: () =>
       apiGetCardHot().then((res) => {
-        return res.data.data;
+        const data = res.data.data;
+        let result = [];
+        data.map((item) =>
+          result.push({
+            displayName: item,
+            value: item,
+            name: "hot",
+          })
+        );
+        return result;
       }),
     options: {
       ...options,

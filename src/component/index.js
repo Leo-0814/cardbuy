@@ -1,4 +1,4 @@
 import BasicDrawer from "./BasicDrawer";
-import TabBar from "./TabBar";
+import ListSkeleton from "./ListSkeleton";
 
-export { BasicDrawer, TabBar };
+export { BasicDrawer, ListSkeleton };
