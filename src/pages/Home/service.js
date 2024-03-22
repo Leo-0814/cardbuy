@@ -2,6 +2,7 @@ import {
   requestCardHot,
   requestCardSearch,
   requestCardSeries,
+  requestPackOrder,
 } from "../../api";
 
 export const apiGetCardSearch = ({ params, page }) =>
@@ -12,3 +13,6 @@ export const apiGetCardSeries = (params) =>
 
 export const apiGetCardHot = (params) =>
   requestCardHot("get", `/api/card/hot`, params);
+
+export const apiPackOrder = (params) =>
+  requestPackOrder("post", `/api/order/pack`, params);

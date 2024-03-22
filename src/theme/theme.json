@@ -35,5 +35,6 @@
   "--cardSelectToggle": "#9CA3AF",
   "--cardSelectToggle-active": "#FFC03C",
   "--cardSelectHeaderBg": "#FFFEDE",
-  "--cardSelectedCover": "rgba(0,0,0,0.6)"
+  "--cardSelectedCover": "rgba(0,0,0,0.6)",
+  "--orderCardDescribe": "#FFA379"
 }

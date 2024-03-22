@@ -63,3 +63,16 @@ export const useGetCardHot = (options) => {
     },
   });
 };
+
+export const usePackOrder = (options) => {
+  return useQuery({
+    queryKey: [queryKey.PACK_ORDER],
+    queryFn: () =>
+      apiGetCardHot().then((res) => {
+        return res.data.data;
+      }),
+    options: {
+      ...options,
+    },
+  });
+};

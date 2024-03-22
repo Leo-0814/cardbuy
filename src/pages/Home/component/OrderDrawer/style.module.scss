@@ -1,0 +1,71 @@
+.buyOrSellContainer {
+  background-color: var(--white);
+  padding: 12px;
+  margin-bottom: 4px;
+}
+.describeContainer {
+  background-color: var(--white);
+  margin-bottom: 10px;
+}
+
+.container {
+  background-color: var(--white);
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  .container__left {
+    height: 90px;
+    display: flex;
+    .container__left__image {
+      width: 64px;
+      height: 100%;
+      margin-right: 16px;
+    }
+    .container__left__data {
+      .left__data__name {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+      }
+      .left__data__filter {
+        display: flex;
+        align-items: center;
+        .data__filter__energy {
+          width: 14px;
+          height: 14px;
+        }
+        .data__filter__mark {
+          margin: 0 10px;
+          width: 10px;
+          height: 14px;
+          border: 1px solid var(--text5);
+          color: var(--text5);
+          border-radius: 2px;
+          text-align: center;
+          font-size: 8px;
+          font-style: normal;
+          font-weight: 400;
+        }
+        .data__filter__galleries {
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          color: var(--text4);
+        }
+        .data__filter__type {
+          font-size: 12px;
+          font-style: normal;
+          font-weight: 400;
+          color: var(--text4);
+        }
+      }
+      .left__data__describe {
+      }
+      .left__data__price {
+      }
+    }
+  }
+  .container__right {
+    .container__right__text {
+    }
+  }
+}

@@ -3,44 +3,43 @@
   flex-grow: 1;
   overflow-y: scroll;
   padding-bottom: 100px;
-  position: relative;
-  .cardList__header {
+  .header {
     padding: 16px 12px;
     display: flex;
     justify-content: space-between;
-    .cardList__header__context {
+    .result {
       font-weight: 400;
       line-height: 22.4px;
       color: var(--text3);
     }
-    .cardList__header__sort {
+    .sort {
       display: flex;
       align-items: center;
-      .header__sort__img {
+      .sortImg {
         width: 16px;
         height: 16px;
       }
-      .header__sort__text {
+      .sortText {
         margin-left: 2px;
         font-weight: 400;
         color: var(--text5);
       }
     }
   }
-  .cardList__cardArea {
+  .cardArea {
     width: 100%;
     padding: 0 8px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     grid-gap: 4px;
-    .cardList__cardArea__card {
+    .card {
       position: relative;
-      .cardArea__card__img {
+      .cardImgArea {
         position: relative;
-        .card__img__image {
+        .cardImg {
           width: 100%;
         }
-        .card__img__cover {
+        .cardMask {
           background-color: var(--cardSelectedCover);
           position: absolute;
           top: 0;
@@ -54,14 +53,14 @@
           &.selected {
             display: flex;
           }
-          .img__cover__text {
+          .cardMaskText {
             color: var(--text2);
             font-size: 14px;
             font-weight: normal;
           }
         }
       }
-      .cardArea__card__magnifier {
+      .magnifier {
         width: 20px;
         height: 20px;
         position: absolute;
@@ -70,16 +69,10 @@
       }
     }
   }
-  .cardList__loadingContainer {
+  .loadingContainer {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding-top: 16px;
   }
-}
-.bottomText {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  color: var(--text3);
 }

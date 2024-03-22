@@ -1,4 +1,4 @@
-import { BasicDrawer } from "../../../../../../../../../../component";
+import { BasicDrawer } from "../../../../component";
 
 const InnerDrawer = ({
   openDrawer,
@@ -16,7 +16,7 @@ const InnerDrawer = ({
     <BasicDrawer
       open={openDrawer}
       title={title}
-      extra={null}
+      extra={<></>}
       items={drawerItems}
       onClose={onClose}
       rightContainer="checkbox"

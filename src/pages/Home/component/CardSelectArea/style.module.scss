@@ -8,17 +8,17 @@
   &.showSelectCard {
     transform: translate(0, 0);
   }
-  .container__header {
+  .header {
     border-radius: 16px 16px 0 0;
     padding: 8px 12px;
     background-color: var(--cardSelectHeaderBg);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    .container__header__left {
+    .leftContainer {
       display: flex;
       align-items: center;
-      .header__left__toggle {
+      .toggleBtn {
         width: 24px;
         height: 24px;
         border-radius: 100%;
@@ -26,32 +26,32 @@
         justify-content: center;
         align-items: center;
       }
-      .header__left__title {
+      .title {
         margin-left: 6px;
         font-weight: 700;
         letter-spacing: 0.3px;
       }
     }
-    .container__header__right {
+    .rightContainer {
       width: 36px;
       height: 36px;
     }
   }
-  .container__cardArea {
+  .cardArea {
     padding: 8px 0;
     background-color: var(--white);
-    .container__cardArea__list {
+    .cardList {
       height: 120px;
       padding: 0 12px;
       overflow-x: scroll;
       overflow-y: hidden;
       display: flex;
-      .list__card__container {
+      .card {
         width: 20px;
         &.showSelectCard {
           width: 65px;
         }
-        .card__container__img {
+        .cardImg {
           height: 120px;
           box-shadow: -4px 0px 5px 0px #00000033;
         }

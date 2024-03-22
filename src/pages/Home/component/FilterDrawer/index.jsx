@@ -1,11 +1,10 @@
 import { Button } from "antd";
 import { useState } from "react";
-import { BasicDrawer } from "../../../../../../../../component";
-import energyItems from "../../../../../../enumeration/energyItemsEnum";
-import { gameMarkItems } from "../../../../../../enumeration/gameMarkItemsEnum";
-import { typeItems } from "../../../../../../enumeration/typeItemsEnum";
-import { useGetCardSeries } from "../../../../../../hooks/index.hooks";
-import InnerDrawer from "./component/InnerDrawer";
+import { BasicDrawer } from "../../../../component";
+import { energyItems } from "../../enumeration/energyItemsEnum";
+import { gameMarkItems } from "../../enumeration/gameMarkItemsEnum";
+import { typeItems } from "../../enumeration/typeItemsEnum";
+import InnerDrawer from "../InnerDrawer";
 
 const FilterDrawer = ({
   openFilterDrawer,
@@ -13,12 +12,12 @@ const FilterDrawer = ({
   setSearchValue,
   localSearchValue,
   setLocalSearchValue,
+  galleriesItems,
 }) => {
   const [openInnerDrawer, setOpenInnerDrawer] = useState(false);
   const [drawerItems, setDrawerItems] = useState([]);
   const [title, setTitle] = useState("");
 
-  const { data: galleriesItems } = useGetCardSeries();
   const items = [
     {
       displayName: "類別",

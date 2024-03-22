@@ -26,7 +26,6 @@ const BasicDrawer = ({
 }) => {
   const handleClick = (item) => {
     if (item.name !== "hot") return;
-    console.log(item);
     setSearchValue((prev) => {
       return {
         ...prev,
@@ -119,7 +118,7 @@ const BasicDrawer = ({
       extra={extra}
       closeIcon={
         closeIcon ? (
-          <LeftOutlined style={{ color: "var(--text5)", fontSize: "14px" }} />
+          <LeftOutlined style={{ color: "var(--text5)", fontSize: "16px" }} />
         ) : (
           ""
         )
@@ -133,16 +132,14 @@ const BasicDrawer = ({
             <>
               <div className={styles.container} key={index}>
                 <div
-                  className={styles.container__left}
+                  className={styles.leftContainer}
                   onClick={() => handleClick(item)}
                 >
                   {item.displayName}
                 </div>
-                <div className={styles.container__right}>
+                <div className={styles.rightContainer}>
                   {showContent && (
-                    <div className={styles.container__right__text}>
-                      {contentSet(item)}
-                    </div>
+                    <div className={styles.content}>{contentSet(item)}</div>
                   )}
                   {rightContainerSet(item)}
                 </div>

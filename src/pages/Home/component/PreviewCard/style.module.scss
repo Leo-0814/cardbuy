@@ -5,12 +5,12 @@
   &.show {
     display: unset;
   }
-  .previewCard__container {
+  .container {
     width: 100vw;
     height: 100vh;
     padding: 40% 10%;
     background-color: var(--previewBg);
-    .previewCard__container__card {
+    .card {
       width: 100%;
       height: auto;
       margin: 0 auto;

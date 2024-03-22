@@ -7,7 +7,7 @@
   align-items: center;
   justify-content: space-between;
   background-color: var(--white);
-  .header__left {
+  .leftContainer {
     height: 100%;
     display: flex;
     align-items: center;
@@ -16,12 +16,12 @@
       width: 24px;
       margin-right: 10px;
     }
-    .header__left__logo {
+    .logo {
       width: auto;
       height: 100%;
     }
   }
-  .header__right__loginBtn {
+  .loginBtn {
     height: 36px;
     line-height: 36px;
     border-radius: 100px;
@@ -31,7 +31,7 @@
     font-weight: 400;
     font-size: 15px;
   }
-  .header__right__personPhoto {
+  .personPhoto {
     height: 40px;
     width: 40px;
     border-radius: 100%;

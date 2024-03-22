@@ -1,6 +1,4 @@
 import { useNavigate } from "react-router-dom";
-import logo from "../../../Home/images/logo.png";
-import photo from "../../../Home/images/photo.png";
 import styles from "./style.module.scss";
 
 const Header = () => {
@@ -9,30 +7,27 @@ const Header = () => {
   const navigate = useNavigate();
   return (
     <div className={styles.header}>
-      <div className={styles.header__left}>
+      <div className={styles.leftContainer}>
         {/* <img
           src={hamburger}
           alt="logo"
           className={styles.header__left__hamburger}
         /> */}
         <img
-          src={logo}
+          src={`/images/logo.png`}
           alt="logo"
-          className={styles.header__left__logo}
+          className={styles.logo}
           onClick={() => navigate("/")}
         />
       </div>
       {isLogin ? (
         <img
-          src={photo}
+          src={`/images/photo.png`}
           alt="person"
-          className={styles.header__right__personPhoto}
+          className={styles.personPhoto}
         />
       ) : (
-        <div
-          className={styles.header__right__loginBtn}
-          onClick={() => navigate("/login")}
-        >
+        <div className={styles.loginBtn} onClick={() => navigate("/login")}>
           登入
         </div>
       )}

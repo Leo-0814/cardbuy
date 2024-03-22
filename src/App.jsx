@@ -1,3 +1,4 @@
+import { ConfigProvider } from "antd";
 import { useEffect } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
@@ -21,11 +22,21 @@ function App() {
 
   return (
     <div className="App">
-      <HashRouter>
-        <Routes>
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </HashRouter>
+      <ConfigProvider
+        theme={{
+          components: {
+            Steps: {
+              iconSizeSM: 20,
+            },
+          },
+        }}
+      >
+        <HashRouter>
+          <Routes>
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </HashRouter>
+      </ConfigProvider>
     </div>
   );
 }
