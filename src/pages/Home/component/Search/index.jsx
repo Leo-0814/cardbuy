@@ -68,7 +68,6 @@ const Search = ({
           items={hotItems}
           setSearchValue={setSearchValue}
           setLocalSearchValue={setLocalSearchValue}
-          openHotRender={openHotRender}
           setOpenHotRender={setOpenHotRender}
         />
       </div>

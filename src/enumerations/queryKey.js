@@ -3,4 +3,5 @@ export const queryKey = {
   CARD_SERIES: "cardSeries",
   CARD_HOT: "cardHot",
   PACK_ORDER: "packOrder",
+  SIGN_UP: "signUp",
 };

@@ -13,19 +13,12 @@
       font-size: 17px;
     }
   }
-  .ant-drawer-header-close-only {
-    display: none;
-  }
   .ant-drawer-body {
     padding: 8px 0 0 0;
     background-color: var(--homeBg);
-    .ant-checkbox-wrapper {
-      height: 16px;
-      .ant-checkbox-inner {
-        border-radius: 100%;
-      }
-    }
+    overflow-y: hidden;
     .ant-steps {
+      height: var(--orderDrawer-stepHeight);
       padding: 16px 0;
       .ant-steps-item {
         .ant-steps-item-container {
@@ -69,35 +62,6 @@
             }
           }
         }
-      }
-    }
-    .describe-container {
-      .ant-input-affix-wrapper {
-        padding: 16px 12px;
-        border: 0;
-        .ant-input {
-          height: 44px;
-          font-size: 16px;
-        }
-      }
-    }
-    .item-describe {
-      .ant-input {
-        height: 22px;
-        border-color: var(--orderCardDescribe);
-        &::placeholder {
-          font-size: 12px;
-          line-height: 12px;
-          color: var(--orderCardDescribe);
-        }
-      }
-    }
-    .item-price {
-      .ant-input {
-        border: 0;
-        color: var(--danger6);
-        font-size: 20px;
-        padding: 0;
       }
     }
   }

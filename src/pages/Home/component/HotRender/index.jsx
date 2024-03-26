@@ -5,7 +5,6 @@ const HotRender = ({
   items,
   setSearchValue = () => {},
   setLocalSearchValue = () => {},
-  openHotRender,
   setOpenHotRender = () => {},
 }) => {
   const handleClick = (item) => {
@@ -28,8 +27,8 @@ const HotRender = ({
       {items &&
         items.map((item, index) => {
           return (
-            <>
-              <div className={styles.container} key={index}>
+            <div key={index}>
+              <div className={styles.container}>
                 <div
                   className={styles.container__left}
                   onClick={() => handleClick(item)}
@@ -38,7 +37,7 @@ const HotRender = ({
                 </div>
               </div>
               <Divider style={{ margin: 0, color: "var(--line1)" }} />
-            </>
+            </div>
           );
         })}
     </>

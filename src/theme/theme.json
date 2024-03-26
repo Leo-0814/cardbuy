@@ -1,4 +1,7 @@
 {
+  "--orderDrawer-stepHeight": "75px",
+  "--orderDrawer-buySellHeight": "46px",
+  "--orderDrawer-describeHeight": "76px",
   "--white": "#FFFFFF",
   "--brand1": "#E8F3FF",
   "--brand2": "#BEDAFF",

@@ -32,8 +32,6 @@ const Home = () => {
       />
       <CardList
         searchValue={searchValue}
-        setSearchValue={setSearchValue}
-        setLocalSearchValue={setLocalSearchValue}
         cardSelect={cardSelect}
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}

@@ -9,8 +9,6 @@ import styles from "./style.module.scss";
 
 const CardList = ({
   searchValue,
-  setSearchValue,
-  setLocalSearchValue,
   cardSelect,
   setCardSelect,
   handleRemoveCard,
@@ -46,6 +44,7 @@ const CardList = ({
     fetchNextPage: fetchNextPage,
     isFetching: isFetchingNextPage,
   });
+
   const handleClickPreview = (e, src) => {
     e.stopPropagation();
     setShowPrev(true);
@@ -60,9 +59,6 @@ const CardList = ({
     cardSelect.map((card) => selectedId.push(card.id));
     return selectedId.includes(id);
   };
-  useEffect(() => {
-    refetchCardSearch();
-  }, [searchValue]);
 
   useEffect(() => {
     if (cardSearch) {

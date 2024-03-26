@@ -129,8 +129,8 @@ const BasicDrawer = ({
       {items &&
         items.map((item, index) => {
           return (
-            <>
-              <div className={styles.container} key={index}>
+            <div key={index}>
+              <div className={styles.container}>
                 <div
                   className={styles.leftContainer}
                   onClick={() => handleClick(item)}
@@ -145,7 +145,7 @@ const BasicDrawer = ({
                 </div>
               </div>
               <Divider style={{ margin: 0, color: "var(--line1)" }} />
-            </>
+            </div>
           );
         })}
     </Drawer>

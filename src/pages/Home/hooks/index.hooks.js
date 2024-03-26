@@ -4,7 +4,7 @@ import { apiGetCardHot, apiGetCardSearch, apiGetCardSeries } from "../service";
 
 export const useGetCardSearch = (options, params) => {
   return useInfiniteQuery({
-    queryKey: [queryKey.CARD],
+    queryKey: [queryKey.CARD, params],
     queryFn: ({ pageParam = 1 }) =>
       apiGetCardSearch({ params, page: pageParam }).then((res) => {
         return res.data.content;

@@ -2,7 +2,8 @@ import { ConfigProvider } from "antd";
 import { useEffect } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
-import { Home } from "./pages";
+import { LoginContextProvider } from "./context/LoginContext";
+import { Home, Login, SignUp } from "./pages";
 import "./plugins/i18n";
 
 function App() {
@@ -32,9 +33,13 @@ function App() {
         }}
       >
         <HashRouter>
-          <Routes>
-            <Route path="*" element={<Home />} />
-          </Routes>
+          <LoginContextProvider>
+            <Routes>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </LoginContextProvider>
         </HashRouter>
       </ConfigProvider>
     </div>

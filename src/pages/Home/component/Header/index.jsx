@@ -1,9 +1,10 @@
 import { useNavigate } from "react-router-dom";
+import { useLogin } from "../../../../context/LoginContext";
 import styles from "./style.module.scss";
 
 const Header = () => {
   //TODO
-  const isLogin = true;
+  const { isLogin } = useLogin();
   const navigate = useNavigate();
   return (
     <div className={styles.header}>
