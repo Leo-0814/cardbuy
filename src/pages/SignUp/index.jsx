@@ -16,15 +16,9 @@ const SignUp = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
-  const {
-    mutate: signUp,
-    data,
-    isSuccess: isSuccessSignUp,
-    isLoading: isLoadingSignUp,
-    isError: isErrorSignUp,
-  } = useSignUp();
+  const { mutate: signUp } = useSignUp();
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (e) => {
     const params = form.getFieldsValue();
     signUp(
       { ...params, channel: "Local", token: "" },
@@ -32,7 +26,14 @@ const SignUp = () => {
         onSuccess: (data) => {
           const token = data.token;
           if (!token) {
-            message.error(data.message);
+            switch (data.code) {
+              case 1007:
+                message.error("帳號已被使用");
+                break;
+              default:
+                break;
+            }
+            return;
           }
           localStorage.setItem(localStorageKey.TOKEN, token);
           message.success("註冊成功");
@@ -72,8 +73,8 @@ const SignUp = () => {
                 width: "100%",
               },
             },
-            onSubmit: handleSubmit,
           }}
+          onFinish={handleSubmit}
         >
           <>
             <ProFormText

@@ -23,3 +23,6 @@ export const requestPackOrder = (method, path, data = null, needAuth = false) =>
 
 export const requestSignUp = (method, path, data = null, needAuth = false) =>
   req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+
+export const requestLogin = (method, path, data = null, needAuth = false) =>
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);

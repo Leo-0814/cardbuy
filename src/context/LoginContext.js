@@ -16,7 +16,6 @@ export const LoginContextProvider = ({ children }) => {
       navigate("/");
       setIsLogin(true);
     } else {
-      navigate("/login");
       setIsLogin(false);
     }
   }, [navigate, token]);

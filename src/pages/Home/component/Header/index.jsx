@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router-dom";
+import React, { useState } from "react";
 import { useLogin } from "../../../../context/LoginContext";
 import styles from "./style.module.scss";
+import InfoDrawer from "../InfoDrawer";
 
 const Header = () => {
-  //TODO
+  const [openInfoDrawer, setOpenInfoDrawer] = useState(false);
   const { isLogin } = useLogin();
   const navigate = useNavigate();
   return (
@@ -23,15 +25,20 @@ const Header = () => {
       </div>
       {isLogin ? (
         <img
-          src={`/images/photo.png`}
-          alt="person"
+          src={`/images/avatar.png`}
+          alt="avatar"
           className={styles.personPhoto}
+          onClick={() => setOpenInfoDrawer(true)}
         />
       ) : (
         <div className={styles.loginBtn} onClick={() => navigate("/login")}>
           登入
         </div>
       )}
+      <InfoDrawer
+        open={openInfoDrawer}
+        onClose={() => setOpenInfoDrawer(false)}
+      />
     </div>
   );
 };

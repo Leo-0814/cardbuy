@@ -4,13 +4,19 @@ import {
   ProFormCheckbox,
   ProFormText,
 } from "@ant-design/pro-components";
-import { Divider, Space } from "antd";
+import { Divider, Form, Space, message } from "antd";
 import { useNavigate } from "react-router-dom";
+import localStorageKey from "../../enumerations/localStorageKey";
+import { useLogin } from "./hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const Login = () => {
   const navigate = useNavigate();
+  const [form] = Form.useForm();
+
+  const { mutate: login } = useLogin();
+
   const LOGIN_DEVICES = [
     {
       text: "Log In with Google",
@@ -18,6 +24,41 @@ const Login = () => {
       backgroundColor: "var(--white)",
     },
   ];
+  const handleSubmit = async () => {
+    const params = form.getFieldsValue();
+    console.log(params);
+
+    login(
+      { ...params, channel: "Local", token: "" },
+      {
+        onSuccess: (data) => {
+          const token = data.token;
+          if (!token) {
+            switch (data.code) {
+              case 1004:
+                message.error("帳號或密碼輸入錯誤");
+                break;
+              case 1006:
+                message.error("帳號或密碼輸入錯誤");
+                break;
+              default:
+                break;
+            }
+            return;
+          }
+          localStorage.setItem(localStorageKey.TOKEN, token);
+          localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
+          message.success("登入成功");
+          setTimeout(() => {
+            navigate("/");
+          }, 2000);
+        },
+        onError: (error) => {
+          console.log(error);
+        },
+      }
+    );
+  };
   return (
     <div className={styles.container}>
       <div className={styles.topContainer}>
@@ -33,6 +74,7 @@ const Login = () => {
       <div className={`${styles.bottomContainer} bottom-container`}>
         <LoginForm
           title="登入"
+          form={form}
           subTitle=" "
           submitter={{
             searchConfig: {
@@ -44,6 +86,7 @@ const Login = () => {
               },
             },
           }}
+          onFinish={handleSubmit}
           actions={
             <div
               style={{
@@ -106,7 +149,7 @@ const Login = () => {
         >
           <>
             <ProFormText
-              name="username"
+              name="name"
               fieldProps={{
                 size: "large",
                 prefix: <UserOutlined className={"prefixIcon"} />,

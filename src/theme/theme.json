@@ -18,6 +18,7 @@
   "--text3": "#86909C",
   "--text4": "#4E5969",
   "--text5": "#1D2129",
+  "--text6": "#FFE600",
   "--success1": "#E8FFEA",
   "--success2": "#AFF0B5",
   "--success3": "#7BE188",
@@ -39,5 +40,6 @@
   "--cardSelectToggle-active": "#FFC03C",
   "--cardSelectHeaderBg": "#FFFEDE",
   "--cardSelectedCover": "rgba(0,0,0,0.6)",
-  "--orderCardDescribe": "#FFA379"
+  "--orderCardDescribe": "#FFA379",
+  "--alpha1": "rgba(0, 0, 0, 0.10)"
 }
