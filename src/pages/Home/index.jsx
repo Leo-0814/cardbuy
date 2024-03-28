@@ -15,6 +15,8 @@ const Home = () => {
   });
   const [localSearchValue, setLocalSearchValue] = useState(searchValue);
   const [cardSelect, setCardSelect] = useState([]);
+  const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
+  const [openHotRender, setOpenHotRender] = useState(false);
 
   const { data: galleriesItems } = useGetCardSeries();
 
@@ -29,12 +31,18 @@ const Home = () => {
         localSearchValue={localSearchValue}
         setLocalSearchValue={setLocalSearchValue}
         galleriesItems={galleriesItems}
+        openFilterDrawer={openFilterDrawer}
+        setOpenFilterDrawer={setOpenFilterDrawer}
+        openHotRender={openHotRender}
+        setOpenHotRender={setOpenHotRender}
       />
       <CardList
         searchValue={searchValue}
         cardSelect={cardSelect}
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}
+        openFilterDrawer={openFilterDrawer}
+        openHotRender={openHotRender}
       />
       <CardSelectArea
         cardSelect={cardSelect}

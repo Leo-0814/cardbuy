@@ -39,7 +39,7 @@ const SignUp = () => {
           message.success("註冊成功");
           setTimeout(() => {
             navigate("/");
-          }, 2000);
+          }, 1000);
         },
         onError: (error) => {
           console.log(error);

@@ -1,4 +1,5 @@
 import { Spin } from "antd";
+import { Dialog } from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
 import "react-photo-view/dist/react-photo-view.css";
 import { ListSkeleton } from "../../../../component";
@@ -12,6 +13,8 @@ const CardList = ({
   cardSelect,
   setCardSelect,
   handleRemoveCard,
+  openFilterDrawer,
+  openHotRender,
 }) => {
   const [showPrev, setShowPrev] = useState(false);
   const [cardSrc, setCardSrc] = useState(null);
@@ -28,7 +31,14 @@ const CardList = ({
     isError: isCardSearchError,
   } = useGetCardSearch(
     {
-      enabled: true,
+      getNextPageParam: (lastPage, pages) => {
+        if (pages?.length < lastPage?.last_page) {
+          return pages.length + 1;
+        } else {
+          return undefined;
+        }
+      },
+      enabled: !openFilterDrawer && !openHotRender,
     },
     {
       card_name: searchValue.card_name,
@@ -77,7 +87,16 @@ const CardList = ({
             </span>
             搜尋結果({cardSearchData?.pages[0]?.total || 0})
           </div>
-          <div className={styles.sort}>
+          <div
+            className={styles.sort}
+            onClick={() => {
+              Dialog.alert({
+                title: "提示",
+                content: "近期更新",
+                closeOnMaskClick: true,
+              });
+            }}
+          >
             <img
               className={styles.sortImg}
               src={`/images/sort.png`}

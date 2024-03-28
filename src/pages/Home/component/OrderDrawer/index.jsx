@@ -1,6 +1,7 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
 import { Drawer, Form, Steps } from "antd";
 import { useState } from "react";
+import { usePackOrder } from "../../hooks/index.hooks";
 import Step0 from "../Step0";
 import Step1 from "../Step1";
 import Step2 from "../Step2";
@@ -14,7 +15,9 @@ const OrderDrawer = ({
   galleriesItems,
 }) => {
   const [step, setStep] = useState(0);
+  const [fields, setFields] = useState({});
   const [form] = Form.useForm();
+  const { mutate: packOrder } = usePackOrder();
   const stepItems = [
     {
       title: "編輯",
@@ -26,16 +29,76 @@ const OrderDrawer = ({
       title: "完成",
     },
   ];
-  const onFinish = (values) => {
-    console.log("Success:", values);
-  };
-  const onFinishFailed = (errorInfo) => {
-    console.log("Failed:", errorInfo);
-    console.log(form.getFieldsValue());
+  const onFinish = () => {
+    const userId = JSON.parse(
+      localStorage.getItem("user_data")
+    ).userId.toString();
+    const findCardId = () => {
+      const cardId = [];
+      Object.entries(fields).map((field) => {
+        if (field[0].includes("price_")) {
+          cardId.push(field[0].split("_")[1]);
+          return cardId;
+        }
+        return cardId;
+      });
+      return cardId;
+    };
+    const findContent = (cardId) => {
+      const content = [];
+      cardId.map((id) => {
+        let cardData = { id };
+        Object.entries(fields).map((field) => {
+          switch (field[0]) {
+            case `quota_${id}`:
+              return (cardData = { ...cardData, quota: field[1].toString() });
+            case `price_${id}`:
+              return (cardData = { ...cardData, price: field[1].toString() });
+            case `comment_${id}`:
+              return (cardData = { ...cardData, comment: field[1] });
+            default:
+              return content;
+          }
+        });
+        content.push(cardData);
+        return content;
+      });
+      return content;
+    };
+    const findTotalAmount = (content) => {
+      let totalAmount = 0;
+      content.map((item) => {
+        totalAmount += item.price * item.quota;
+        return totalAmount;
+      });
+      return totalAmount.toString();
+    };
+    const cardId = findCardId();
+    const content = findContent(cardId);
+    const totalAmount = findTotalAmount(content);
+    packOrder({
+      userId,
+      type: fields.type === 0 ? "buy" : "sell",
+      amount: totalAmount,
+      comment: fields.comment,
+      content,
+    });
+    console.log({
+      userId,
+      type: fields.type === 0 ? "buy" : "sell",
+      amount: totalAmount,
+      comment: fields.comment,
+      content,
+    });
   };
 
-  const handleClickNext = () => {
+  const handleClickNext = async () => {
+    if (step === 1) {
+      onFinish();
+      return;
+    }
     setStep((prev) => prev + 1);
+    setFields(form.getFieldsValue());
   };
   const handleClose = () => {
     setOpenOrderDrawer(false);
@@ -73,13 +136,12 @@ const OrderDrawer = ({
             remember: true,
           }}
           onFinish={onFinish}
-          onFinishFailed={onFinishFailed}
           autoComplete="off"
         >
           {step === 0 ? (
             <Step0 items={items} galleriesItems={galleriesItems} form={form} />
           ) : step === 1 ? (
-            <Step1 items={items} fieldsValue={form.getFieldsValue()} />
+            <Step1 items={items} fieldsValue={fields} />
           ) : (
             <Step2 />
           )}

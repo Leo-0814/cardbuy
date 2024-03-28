@@ -1,15 +1,22 @@
 import { LogoutOutlined, RightOutlined } from "@ant-design/icons";
 import { Divider, Drawer } from "antd";
+import { Dialog } from "antd-mobile";
+import { useNavigate } from "react-router-dom";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const InfoDrawer = ({ open, drawerItems, onClose }) => {
+const InfoDrawer = ({ open, onClose, onClickItem }) => {
+  const navigate = useNavigate();
   const items = [{ title: "個人資料" }, { title: "訂單" }];
+  const { userId, nickName } = JSON.parse(localStorage.getItem("user_data"));
+  const handleClickLogout = () => {
+    localStorage.removeItem("token");
+    navigate("/login");
+  };
   return (
     <Drawer
       open={open}
       extra={null}
-      // items={drawerItems}
       closeIcon={null}
       width="300px"
       className="info-drawer"
@@ -18,7 +25,16 @@ const InfoDrawer = ({ open, drawerItems, onClose }) => {
       <div className={styles.container}>
         <div className={styles.topContainer}>
           <div className={styles.header}>
-            <div className={styles.iconContainer}>
+            <div
+              className={styles.iconContainer}
+              onClick={() => {
+                Dialog.alert({
+                  title: "提示",
+                  content: "近期更新",
+                  closeOnMaskClick: true,
+                });
+              }}
+            >
               <img
                 className={styles.notice}
                 src={`/images/notification.png`}
@@ -32,16 +48,22 @@ const InfoDrawer = ({ open, drawerItems, onClose }) => {
               src={`/images/avatar.png`}
               alt="avatar"
             />
-            <div className={styles.name}>~*動漫裡的風中男子*~</div>
+            <div className={styles.name}>
+              {nickName ? nickName : "~*動漫裡的風中男子*~"}
+            </div>
             <div className={styles.userId}>
-              ID<span className={styles.userIdValue}>AB334455</span>
+              ID<span className={styles.userIdValue}>{userId}</span>
             </div>
           </div>
         </div>
         <div className={styles.bottomContainer}>
-          {items.map((item) => {
+          {items.map((item, index) => {
             return (
-              <div className={styles.itemContainer}>
+              <div
+                className={styles.itemContainer}
+                key={index}
+                onClick={() => onClickItem(item)}
+              >
                 <div className={styles.itemArea}>
                   <div className={styles.item}>
                     <div className={styles.title}>{item.title}</div>
@@ -53,7 +75,7 @@ const InfoDrawer = ({ open, drawerItems, onClose }) => {
             );
           })}
         </div>
-        <div className={styles.logoutContainer}>
+        <div className={styles.logoutContainer} onClick={handleClickLogout}>
           <div className={styles.item}>
             <div className={styles.title}>登出</div>
             <LogoutOutlined

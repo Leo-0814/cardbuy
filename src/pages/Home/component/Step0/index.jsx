@@ -42,7 +42,7 @@ const Step0 = ({ items, galleriesItems, form }) => {
         </Form.Item>
       </div>
       <div className={`${styles.describeContainer} describe-container`}>
-        <Form.Item name="describe">
+        <Form.Item name="comment">
           <Input
             showCount
             maxLength={100}
@@ -94,8 +94,12 @@ const Step0 = ({ items, galleriesItems, form }) => {
                         </div>
                       </div>
                       <div className={`${styles.dataDescribe} data-describe`}>
-                        <Form.Item name={`describe_${item.id}`}>
-                          <Input placeholder="添加備註" />
+                        <Form.Item name={`comment_${item.id}`}>
+                          <Input
+                            placeholder="添加備註"
+                            maxLength={5}
+                            showCount
+                          />
                         </Form.Item>
                       </div>
                       <div className={`${styles.dataPrice} data-price`}>

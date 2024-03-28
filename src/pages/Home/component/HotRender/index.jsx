@@ -28,13 +28,11 @@ const HotRender = ({
         items.map((item, index) => {
           return (
             <div key={index}>
-              <div className={styles.container}>
-                <div
-                  className={styles.container__left}
-                  onClick={() => handleClick(item)}
-                >
-                  {item.displayName}
-                </div>
+              <div
+                className={styles.container}
+                onClick={() => handleClick(item)}
+              >
+                <div className={styles.container__left}>{item.displayName}</div>
               </div>
               <Divider style={{ margin: 0, color: "var(--line1)" }} />
             </div>

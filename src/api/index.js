@@ -13,16 +13,16 @@ export const requestCardSeries = (
   path,
   data = null,
   needAuth = false
-) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
 
 export const requestCardHot = (method, path, data = null, needAuth = false) =>
-  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
 
 export const requestPackOrder = (method, path, data = null, needAuth = false) =>
-  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
 
 export const requestSignUp = (method, path, data = null, needAuth = false) =>
-  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
 
 export const requestLogin = (method, path, data = null, needAuth = false) =>
-  req(method, `${PROTOCOL}://${DOMAIN}${path}`, data, needAuth);
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });

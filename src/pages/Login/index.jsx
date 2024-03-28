@@ -1,3 +1,4 @@
+import { getCookie, removeCookie, setCookie } from "@analytics/cookie-utils";
 import { CloseOutlined, LockOutlined, UserOutlined } from "@ant-design/icons";
 import {
   LoginForm,
@@ -5,6 +6,7 @@ import {
   ProFormText,
 } from "@ant-design/pro-components";
 import { Divider, Form, Space, message } from "antd";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import localStorageKey from "../../enumerations/localStorageKey";
 import { useLogin } from "./hooks/index.hooks";
@@ -12,6 +14,8 @@ import styles from "./style.module.scss";
 import "./style.scss";
 
 const Login = () => {
+  const remember =
+    localStorage.getItem(localStorageKey.REMEMBER) === "true" ? true : false;
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
@@ -26,8 +30,6 @@ const Login = () => {
   ];
   const handleSubmit = async () => {
     const params = form.getFieldsValue();
-    console.log(params);
-
     login(
       { ...params, channel: "Local", token: "" },
       {
@@ -46,12 +48,20 @@ const Login = () => {
             }
             return;
           }
+          if (params.remember) {
+            localStorage.setItem(localStorageKey.REMEMBER, true);
+            const nameInfo = params.name;
+            setCookie("nameInfo", nameInfo);
+          } else {
+            localStorage.setItem(localStorageKey.REMEMBER, false);
+            removeCookie("nameInfo");
+          }
           localStorage.setItem(localStorageKey.TOKEN, token);
           localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
           message.success("登入成功");
           setTimeout(() => {
             navigate("/");
-          }, 2000);
+          }, 1000);
         },
         onError: (error) => {
           console.log(error);
@@ -59,6 +69,17 @@ const Login = () => {
       }
     );
   };
+  useEffect(() => {
+    if (remember) {
+      form?.setFieldValue("remember", remember);
+      const nameInfo = getCookie("nameInfo");
+      if (nameInfo) {
+        form.setFieldsValue({
+          name: nameInfo,
+        });
+      }
+    }
+  }, []);
   return (
     <div className={styles.container}>
       <div className={styles.topContainer}>
@@ -187,7 +208,13 @@ const Login = () => {
               marginBlockEnd: 24,
             }}
           >
-            <ProFormCheckbox noStyle name="autoLogin">
+            <ProFormCheckbox
+              noStyle
+              name="remember"
+              fieldProps={{
+                defaultChecked: remember,
+              }}
+            >
               記住帳密
             </ProFormCheckbox>
             <div

@@ -1,11 +1,52 @@
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
+import { Dialog } from "antd-mobile";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useLogin } from "../../../../context/LoginContext";
 import OrderDrawer from "../OrderDrawer";
 import styles from "./style.module.scss";
 
 const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [showSelectCard, setShowSelectCard] = useState(false);
+  const { isLogin } = useLogin();
+  const navigate = useNavigate();
+  const handleClick = () => {
+    if (!isLogin) {
+      Dialog.show({
+        title: "提示",
+        content: "您尚未登入",
+        closeOnAction: true,
+        closeOnMaskClick: true,
+        actions: [
+          [
+            {
+              key: "cancel",
+              text: "確認",
+            },
+            {
+              key: "delete",
+              text: "登入",
+              bold: true,
+              onClick: () => {
+                navigate("/login");
+              },
+            },
+          ],
+        ],
+      });
+      return;
+    }
+    if (cardSelect.length <= 0) {
+      Dialog.alert({
+        title: "提示",
+        content: "組合內無項目",
+        closeOnMaskClick: true,
+      });
+      return;
+    }
+    setOpenOrderDrawer(true);
+  };
   return (
     <>
       <div
@@ -25,9 +66,13 @@ const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
               onClick={() => setShowSelectCard(!showSelectCard)}
             >
               {showSelectCard ? (
-                <MinusOutlined style={{ color: "var(--white)" }} />
+                <MinusOutlined
+                  style={{ color: "var(--white)", fontSize: "18px" }}
+                />
               ) : (
-                <PlusOutlined style={{ color: "var(--white)" }} />
+                <PlusOutlined
+                  style={{ color: "var(--white)", fontSize: "18px" }}
+                />
               )}
             </div>
             <div className={styles.title}>選取組合({cardSelect.length})</div>
@@ -36,9 +81,7 @@ const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
             className={styles.rightContainer}
             src={`/images/cart.png`}
             alt="cart"
-            onClick={() => {
-              if (cardSelect.length > 0) setOpenOrderDrawer(true);
-            }}
+            onClick={handleClick}
           />
         </div>
         <div

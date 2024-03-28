@@ -14,7 +14,7 @@ const Step1 = ({ items, fieldsValue }) => {
           alt={fieldsValue.type === 0 ? "buy" : "sell"}
         />
         <div className={styles.describeText}>
-          {fieldsValue.describe || "暫無附加說明"}
+          {fieldsValue.describe || "無附加說明"}
         </div>
       </div>
       <div className={styles.itemContainer}>
@@ -47,7 +47,7 @@ const Step1 = ({ items, fieldsValue }) => {
                       <div
                         className={`${styles.describeValue} ${styles.orange}`}
                       >
-                        {findValue("describe", item.id) || "-"}
+                        {findValue("comment", item.id) || "-"}
                       </div>
                     </div>
                   </div>

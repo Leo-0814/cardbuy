@@ -14,5 +14,5 @@ export const apiGetCardSeries = (params) =>
 export const apiGetCardHot = (params) =>
   requestCardHot("get", `/api/card/hot`, params);
 
-export const apiPackOrder = (params) =>
-  requestPackOrder("post", `/api/order/pack`, params);
+export const apiRequestPackOrder = (params) =>
+  requestPackOrder("post", `/api/order/pack`, params, true);

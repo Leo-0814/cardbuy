@@ -88,6 +88,35 @@ const FilterDrawer = ({
       };
     });
   };
+  const contentSet = (item) => {
+    const findContent = (searchName) => {
+      let result = [];
+      localSearchValue[searchName].map((value) => {
+        const targetIndex = item.enum.findIndex(
+          (_item) => _item.value === value
+        );
+        result.push(
+          typeof item.enum[targetIndex].displayName === "string"
+            ? item.enum[targetIndex].displayName
+            : item.enum[targetIndex].show_name
+        );
+        return null;
+      });
+      return result.join(",");
+    };
+    switch (item.name) {
+      case "type":
+        return findContent("card_type");
+      case "energy":
+        return findContent("energy_type");
+      case "galleries":
+        return findContent("galleries_id");
+      case "gameMark":
+        return findContent("game_mark");
+      default:
+        return false;
+    }
+  };
   return (
     <>
       <BasicDrawer
@@ -110,6 +139,7 @@ const FilterDrawer = ({
         showContent={true}
         searchValue={localSearchValue}
         rightContainer="arrow"
+        contentSet={contentSet}
       />
 
       <InnerDrawer

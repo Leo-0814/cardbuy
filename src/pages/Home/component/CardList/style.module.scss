@@ -8,6 +8,7 @@
     display: flex;
     justify-content: space-between;
     .result {
+      font-size: 16px;
       font-weight: 400;
       line-height: 22.4px;
       color: var(--text3);
@@ -20,6 +21,7 @@
         height: 16px;
       }
       .sortText {
+        font-size: 16px;
         margin-left: 2px;
         font-weight: 400;
         color: var(--text5);

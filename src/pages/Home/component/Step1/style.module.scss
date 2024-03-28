@@ -38,6 +38,9 @@
           margin-right: 16px;
         }
         .data {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-around;
           .dataTitle {
             color: var(--text3);
             font-size: 14px;
@@ -54,7 +57,7 @@
           }
           .dataDescribe {
             display: flex;
-            height: 50px;
+            align-items: flex-start;
             .describeTitle {
               color: var(--text3);
               font-size: 14px;
@@ -64,16 +67,15 @@
             }
             .describeValue {
               color: var(--text5);
-              font-size: 16px;
+              font-size: 14px;
               font-style: normal;
               font-weight: 500;
               margin-left: 8px;
-              line-height: 120%;
               display: -webkit-box;
-              -webkit-box-orient: vertical;
-              -webkit-line-clamp: 2;
-              overflow: hidden;
-              height: 40px;
+              // -webkit-box-orient: vertical;
+              // -webkit-line-clamp: 2;
+              // overflow: hidden;
+              // height: 40px;
               &.orange {
                 color: var(--warning6);
               }

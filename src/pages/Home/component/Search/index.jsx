@@ -1,7 +1,7 @@
 import { SearchOutlined } from "@ant-design/icons";
 import { Input } from "antd";
 import _ from "lodash";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { useGetCardHot } from "../../hooks/index.hooks";
 import FilterDrawer from "../FilterDrawer";
 import HotRender from "../HotRender";
@@ -12,9 +12,11 @@ const Search = ({
   localSearchValue,
   setLocalSearchValue,
   galleriesItems,
+  openFilterDrawer,
+  setOpenFilterDrawer,
+  openHotRender,
+  setOpenHotRender,
 }) => {
-  const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
-  const [openHotRender, setOpenHotRender] = useState(false);
   const { data: hotItems } = useGetCardHot();
   const handleSearch = useCallback(
     _.debounce(

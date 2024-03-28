@@ -27,13 +27,19 @@
     }
   }
   .data-describe {
-    .ant-input {
+    .ant-input-affix-wrapper {
       height: 22px;
       border-color: var(--orderCardDescribe);
-      &::placeholder {
+      padding-right: 4px;
+      .ant-input {
+        &::placeholder {
+          font-size: 12px;
+          line-height: 12px;
+          color: var(--orderCardDescribe);
+        }
+      }
+      .ant-input-suffix {
         font-size: 12px;
-        line-height: 12px;
-        color: var(--orderCardDescribe);
       }
     }
   }

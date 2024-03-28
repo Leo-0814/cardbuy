@@ -4,6 +4,7 @@ import FilterDrawer from "./FilterDrawer";
 import Header from "./Header";
 import HotRender from "./HotRender";
 import InfoDrawer from "./InfoDrawer";
+import InformationDrawer from "./InformationDrawer";
 import InnerDrawer from "./InnerDrawer";
 import OrderDrawer from "./OrderDrawer";
 import PreviewCard from "./PreviewCard";
@@ -19,6 +20,7 @@ export {
   Header,
   HotRender,
   InfoDrawer,
+  InformationDrawer,
   InnerDrawer,
   OrderDrawer,
   PreviewCard,

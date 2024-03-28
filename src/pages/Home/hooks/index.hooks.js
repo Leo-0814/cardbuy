@@ -1,6 +1,11 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { queryKey } from "../../../enumerations/queryKey";
-import { apiGetCardHot, apiGetCardSearch, apiGetCardSeries } from "../service";
+import {
+  apiGetCardHot,
+  apiGetCardSearch,
+  apiGetCardSeries,
+  apiRequestPackOrder,
+} from "../service";
 
 export const useGetCardSearch = (options, params) => {
   return useInfiniteQuery({
@@ -10,13 +15,6 @@ export const useGetCardSearch = (options, params) => {
         return res.data.content;
       }),
     ...options,
-    getNextPageParam: (lastPage, pages) => {
-      if (pages?.length < lastPage?.last_page) {
-        return pages.length + 1;
-      } else {
-        return undefined;
-      }
-    },
   });
 };
 
@@ -36,17 +34,18 @@ export const useGetCardSeries = (options) => {
         );
         return result;
       }),
-    options: {
-      ...options,
-    },
+    ...options,
   });
 };
 
 export const useGetCardHot = (options) => {
+  let count = 0;
   return useQuery({
     queryKey: [queryKey.CARD_HOT],
     queryFn: () =>
+      count < 1 &&
       apiGetCardHot().then((res) => {
+        count++;
         const data = res.data.data;
         let result = [];
         data.map((item) =>
@@ -58,21 +57,16 @@ export const useGetCardHot = (options) => {
         );
         return result;
       }),
-    options: {
-      ...options,
-    },
+    ...options,
   });
 };
 
 export const usePackOrder = (options) => {
-  return useQuery({
-    queryKey: [queryKey.PACK_ORDER],
-    queryFn: () =>
-      apiGetCardHot().then((res) => {
+  return useMutation({
+    mutationFn: (params) =>
+      apiRequestPackOrder(params).then((res) => {
         return res.data.data;
       }),
-    options: {
-      ...options,
-    },
+    ...options,
   });
 };
