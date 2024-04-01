@@ -5,6 +5,7 @@ import {
   ProFormCheckbox,
   ProFormText,
 } from "@ant-design/pro-components";
+import { useGoogleLogin } from "@react-oauth/google";
 import { Divider, Form, Space, message } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -26,48 +27,63 @@ const Login = () => {
       text: "Log In with Google",
       icon: "/images/google.png",
       backgroundColor: "var(--white)",
+      onClick: useGoogleLogin({
+        onSuccess: (tokenResponse) => {
+          const access_token = tokenResponse.access_token;
+          handleSubmit(true, access_token);
+        },
+        onError: (err) => {
+          console.log("Login Failed", err);
+        },
+      }),
     },
   ];
-  const handleSubmit = async () => {
+  const handleSubmit = async (googleLogin, googleToken) => {
     const params = form.getFieldsValue();
-    login(
-      { ...params, channel: "Local", token: "" },
-      {
-        onSuccess: (data) => {
-          const token = data.token;
-          if (!token) {
-            switch (data.code) {
-              case 1004:
-                message.error("帳號或密碼輸入錯誤");
-                break;
-              case 1006:
-                message.error("帳號或密碼輸入錯誤");
-                break;
-              default:
-                break;
-            }
-            return;
+    const localParams = {
+      ...params,
+      channel: "local",
+      token: "",
+    };
+    const googleParams = {
+      channel: "google",
+      token: googleToken,
+    };
+    login(googleLogin ? googleParams : localParams, {
+      onSuccess: (data) => {
+        const token = data.token;
+        if (!token) {
+          switch (data.code) {
+            case 1004:
+              message.error("帳號或密碼輸入錯誤");
+              break;
+            case 1006:
+              message.error("帳號或密碼輸入錯誤");
+              break;
+            default:
+              break;
           }
-          if (params.remember) {
-            localStorage.setItem(localStorageKey.REMEMBER, true);
-            const nameInfo = params.name;
-            setCookie("nameInfo", nameInfo);
-          } else {
-            localStorage.setItem(localStorageKey.REMEMBER, false);
-            removeCookie("nameInfo");
-          }
-          localStorage.setItem(localStorageKey.TOKEN, token);
-          localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
-          message.success("登入成功");
-          setTimeout(() => {
-            navigate("/");
-          }, 1000);
-        },
-        onError: (error) => {
-          console.log(error);
-        },
-      }
-    );
+          return;
+        }
+        if (params.remember) {
+          localStorage.setItem(localStorageKey.REMEMBER, true);
+          const nameInfo = params.name;
+          setCookie("nameInfo", nameInfo);
+        } else {
+          localStorage.setItem(localStorageKey.REMEMBER, false);
+          removeCookie("nameInfo");
+        }
+        localStorage.setItem(localStorageKey.TOKEN, token);
+        localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
+        message.success("登入成功");
+        setTimeout(() => {
+          navigate("/");
+        }, 1000);
+      },
+      onError: (error) => {
+        console.log(error);
+      },
+    });
   };
   useEffect(() => {
     if (remember) {
@@ -83,7 +99,7 @@ const Login = () => {
   return (
     <div className={styles.container}>
       <div className={styles.topContainer}>
-        <div className={styles.close} onClick={() => navigate("/")}>
+        <div className={styles.close} onClick={() => navigate(-1)}>
           <CloseOutlined style={{ color: "var(--white)" }} />
         </div>
         <img
@@ -150,6 +166,7 @@ const Login = () => {
                         backgroundColor: item.icon,
                       }}
                       key={index}
+                      onClick={item.onClick}
                     >
                       <img
                         src={item.icon}

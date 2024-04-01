@@ -7,6 +7,7 @@
     "@analytics/cookie-utils": "^0.2.12",
     "@ant-design/icons": "^5.2.6",
     "@ant-design/pro-components": "^2.6.52",
+    "@react-oauth/google": "^0.12.1",
     "@tanstack/react-query": "^5.28.4",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
