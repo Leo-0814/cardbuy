@@ -21,12 +21,12 @@ const Step0 = ({ items, galleriesItems, form }) => {
     }
   };
   const handleClickPlus = (item) => {
-    const targetName = "quota_" + item.id;
+    const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
     form.setFieldValue(targetName, currentValue + 1);
   };
   const handleClickMinus = (item) => {
-    const targetName = "quota_" + item.id;
+    const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
     if (currentValue <= 1) return;
     form.setFieldValue(targetName, currentValue - 1);
@@ -94,7 +94,7 @@ const Step0 = ({ items, galleriesItems, form }) => {
                         </div>
                       </div>
                       <div className={`${styles.dataDescribe} data-describe`}>
-                        <Form.Item name={`comment_${item.id}`}>
+                        <Form.Item name={`comment_${item.card_id}`}>
                           <Input
                             placeholder="添加備註"
                             maxLength={5}
@@ -104,7 +104,10 @@ const Step0 = ({ items, galleriesItems, form }) => {
                       </div>
                       <div className={`${styles.dataPrice} data-price`}>
                         <div className={styles.currency}>$</div>
-                        <Form.Item name={`price_${item.id}`} initialValue={0}>
+                        <Form.Item
+                          name={`price_${item.card_id}`}
+                          initialValue={0}
+                        >
                           <InputNumber
                             formatter={(value) => (!value ? 0 : value)}
                           />
@@ -120,7 +123,10 @@ const Step0 = ({ items, galleriesItems, form }) => {
                       <MinusOutlined style={{ fontSize: "16px" }} />
                     </div>
                     <div className={`${styles.quota} quota`}>
-                      <Form.Item name={`quota_${item.id}`} initialValue={1}>
+                      <Form.Item
+                        name={`quota_${item.card_id}`}
+                        initialValue={1}
+                      >
                         <InputNumber
                           formatter={(value) => (!value ? 1 : value)}
                         />

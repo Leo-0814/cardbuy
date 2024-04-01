@@ -8,7 +8,9 @@ import "./style.scss";
 const InfoDrawer = ({ open, onClose, onClickItem }) => {
   const navigate = useNavigate();
   const items = [{ title: "個人資料" }, { title: "訂單" }];
-  const { userId, nickName } = JSON.parse(localStorage.getItem("user_data"));
+  const { userId, nickName } = localStorage.getItem("user_data")
+    ? JSON.parse(localStorage.getItem("user_data"))
+    : { userId: "", nickName: "" };
   const handleClickLogout = () => {
     localStorage.removeItem("token");
     navigate("/login");

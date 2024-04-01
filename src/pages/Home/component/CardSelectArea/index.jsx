@@ -97,9 +97,9 @@ const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
                   className={`${styles.card} ${
                     showSelectCard && styles.showSelectCard
                   }`}
-                  key={card.id}
+                  key={card.card_id}
                   onClick={() => {
-                    if (showSelectCard) handleRemoveCard(card.id);
+                    if (showSelectCard) handleRemoveCard(card.card_id);
                   }}
                 >
                   <img

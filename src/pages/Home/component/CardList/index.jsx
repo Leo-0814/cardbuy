@@ -61,12 +61,12 @@ const CardList = ({
     setCardSrc(src);
   };
   const handleAddCard = (card) => {
-    if (isSelected(card.id)) return;
+    if (isSelected(card.card_id)) return;
     setCardSelect((prev) => [...prev, card]);
   };
   const isSelected = (id) => {
     let selectedId = [];
-    cardSelect.map((card) => selectedId.push(card.id));
+    cardSelect.map((card) => selectedId.push(card.card_id));
     return selectedId.includes(id);
   };
 
@@ -114,10 +114,10 @@ const CardList = ({
                 return (
                   <div
                     className={styles.card}
-                    key={card.id}
+                    key={index}
                     onClick={() => {
-                      isSelected(card.id)
-                        ? handleRemoveCard(card.id)
+                      isSelected(card.card_id)
+                        ? handleRemoveCard(card.card_id)
                         : handleAddCard(card);
                     }}
                   >
@@ -129,7 +129,7 @@ const CardList = ({
                       />
                       <div
                         className={`${styles.cardMask} ${
-                          isSelected(card.id) && styles.selected
+                          isSelected(card.card_id) && styles.selected
                         }`}
                       >
                         <span className={styles.cardMaskText}>已選擇</span>

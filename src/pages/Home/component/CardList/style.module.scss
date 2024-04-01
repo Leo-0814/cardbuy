@@ -40,6 +40,7 @@
         position: relative;
         .cardImg {
           width: 100%;
+          border-radius: 5px;
         }
         .cardMask {
           background-color: var(--cardSelectedCover);
@@ -52,6 +53,7 @@
           align-items: flex-end;
           justify-content: center;
           padding: 10px;
+          border-radius: 5px;
           &.selected {
             display: flex;
           }

@@ -26,3 +26,10 @@ export const requestSignUp = (method, path, data = null, needAuth = false) =>
 
 export const requestLogin = (method, path, data = null, needAuth = false) =>
   req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
+
+export const requestQueryOrder = (
+  method,
+  path,
+  data = null,
+  needAuth = false
+) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });

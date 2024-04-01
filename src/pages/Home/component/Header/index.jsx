@@ -1,4 +1,3 @@
-import { Dialog } from "antd-mobile";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLogin } from "../../../../context/LoginContext";
@@ -17,11 +16,7 @@ const Header = () => {
         setOpenInformationDrawer(true);
         break;
       case "訂單":
-        Dialog.alert({
-          title: "提示",
-          content: "近期更新",
-          closeOnMaskClick: true,
-        });
+        navigate("/order");
         break;
       default:
         break;

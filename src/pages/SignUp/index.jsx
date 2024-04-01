@@ -7,7 +7,6 @@ import {
 import { LoginForm, ProFormText } from "@ant-design/pro-components";
 import { Form, message } from "antd";
 import { useNavigate } from "react-router-dom";
-import localStorageKey from "../../enumerations/localStorageKey";
 import { useSignUp } from "./hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
@@ -35,10 +34,9 @@ const SignUp = () => {
             }
             return;
           }
-          localStorage.setItem(localStorageKey.TOKEN, token);
           message.success("註冊成功");
           setTimeout(() => {
-            navigate("/");
+            navigate("/login");
           }, 1000);
         },
         onError: (error) => {

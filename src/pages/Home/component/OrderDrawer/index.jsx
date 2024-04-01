@@ -30,9 +30,9 @@ const OrderDrawer = ({
     },
   ];
   const onFinish = () => {
-    const userId = JSON.parse(
-      localStorage.getItem("user_data")
-    ).userId.toString();
+    const userId = localStorage.getItem("user_data")
+      ? JSON.parse(localStorage.getItem("user_data")).userId.toString()
+      : "";
     const findCardId = () => {
       const cardId = [];
       Object.entries(fields).map((field) => {
@@ -53,7 +53,7 @@ const OrderDrawer = ({
             case `quota_${id}`:
               return (cardData = { ...cardData, quota: field[1].toString() });
             case `price_${id}`:
-              return (cardData = { ...cardData, price: field[1].toString() });
+              return (cardData = { ...cardData, amount: field[1].toString() });
             case `comment_${id}`:
               return (cardData = { ...cardData, comment: field[1] });
             default:
@@ -68,7 +68,7 @@ const OrderDrawer = ({
     const findTotalAmount = (content) => {
       let totalAmount = 0;
       content.map((item) => {
-        totalAmount += item.price * item.quota;
+        totalAmount += item.amount * item.quota;
         return totalAmount;
       });
       return totalAmount.toString();
@@ -79,15 +79,15 @@ const OrderDrawer = ({
     packOrder({
       userId,
       type: fields.type === 0 ? "buy" : "sell",
-      amount: totalAmount,
-      comment: fields.comment,
+      pack_amount: totalAmount,
+      pack_comment: fields.comment,
       content,
     });
     console.log({
       userId,
       type: fields.type === 0 ? "buy" : "sell",
-      amount: totalAmount,
-      comment: fields.comment,
+      pack_amount: totalAmount,
+      pack_comment: fields.comment,
       content,
     });
   };

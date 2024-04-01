@@ -21,7 +21,7 @@ const Home = () => {
   const { data: galleriesItems } = useGetCardSeries();
 
   const handleRemoveCard = (id) => {
-    return setCardSelect((prev) => prev.filter((card) => card.id !== id));
+    return setCardSelect((prev) => prev.filter((card) => card.card_id !== id));
   };
   return (
     <div className={styles.home}>

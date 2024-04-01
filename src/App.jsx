@@ -1,10 +1,10 @@
 import { ConfigProvider } from "antd";
 import { useEffect } from "react";
-import { HashRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
 import FontSetting from "./component/FontSetting";
 import { LoginContextProvider } from "./context/LoginContext";
-import { Home, Login, SignUp } from "./pages";
+import { Home, Login, Order, OrderDetail, SignUp } from "./pages";
 import "./plugins/i18n";
 
 function App() {
@@ -33,16 +33,18 @@ function App() {
           },
         }}
       >
-        <HashRouter>
+        <BrowserRouter>
           <LoginContextProvider>
             <FontSetting />
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/signup" element={<SignUp />} />
+              <Route path="/order" element={<Order />} />
+              <Route path="/order/:id" element={<OrderDetail />} />
               <Route path="*" element={<Home />} />
             </Routes>
           </LoginContextProvider>
-        </HashRouter>
+        </BrowserRouter>
       </ConfigProvider>
     </div>
   );
