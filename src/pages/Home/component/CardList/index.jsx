@@ -1,5 +1,5 @@
 import { Spin } from "antd";
-import { Dialog } from "antd-mobile";
+import { Dialog, ErrorBlock } from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
 import "react-photo-view/dist/react-photo-view.css";
 import { ListSkeleton } from "../../../../component";
@@ -33,7 +33,7 @@ const CardList = ({
     {
       getNextPageParam: (lastPage, pages) => {
         if (pages?.length < lastPage?.last_page) {
-          return pages.length + 1;
+          return pages?.length + 1;
         } else {
           return undefined;
         }
@@ -147,6 +147,7 @@ const CardList = ({
             })}
           </div>
         )}
+        {!cardSearchData?.pages[0] && <ErrorBlock status="empty" />}
         <div
           ref={observer}
           className={styles.loadingContainer}

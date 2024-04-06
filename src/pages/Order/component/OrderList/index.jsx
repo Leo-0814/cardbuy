@@ -13,7 +13,6 @@ const OrderList = () => {
     "https://img.cardbuy.com.tw/pokemon/1.jpg",
   ];
   const { data } = useGetOrder();
-  // console.log(data);
   return (
     <div className="order-list">
       <List>

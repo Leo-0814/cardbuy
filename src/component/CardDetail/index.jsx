@@ -3,6 +3,7 @@ import styles from "./style.module.scss";
 const CardDetail = ({
   type,
   describe,
+  totalAmount,
   items,
   findValue = () => {},
   showTotalQuota,
@@ -12,16 +13,16 @@ const CardDetail = ({
       <div className={styles.describe}>
         <img
           className={styles.buySellImg}
-          src={type === 0 ? "/images/buy.png" : "/images/sell.png"}
-          alt={type === 0 ? "buy" : "sell"}
+          src={type === "buy" ? "/images/buy.png" : "/images/sell.png"}
+          alt={type === "buy" ? "buy" : "sell"}
         />
         <div className={styles.describeText}>{describe || "無附加說明"}</div>
       </div>
       <div className={styles.cardContainer}>
         {showTotalQuota && (
           <div className={styles.totalQuota}>
-            <div className={styles.totalQuotaTitle}>數量</div>
-            <div className={styles.totalQuotaValue}>10</div>
+            <div className={styles.totalQuotaTitle}>總金額</div>
+            <div className={styles.totalQuotaValue}>{totalAmount}</div>
           </div>
         )}
         <div className={styles.cardDetail}>
@@ -39,14 +40,13 @@ const CardDetail = ({
                       <div className={styles.dataTitle}>
                         數量
                         <span className={styles.dataValue}>
-                          {findValue("quota", item.card_id)}
+                          {findValue("quota", item)}
                         </span>
                       </div>
                       <div className={styles.dataTitle}>
                         金額
                         <span className={styles.dataValue}>
-                          {findValue("price", item.card_id) *
-                            findValue("quota", item.card_id)}
+                          {findValue("price", item) * findValue("quota", item)}
                         </span>
                       </div>
                       <div className={styles.dataDescribe}>
@@ -54,7 +54,7 @@ const CardDetail = ({
                         <div
                           className={`${styles.describeValue} ${styles.orange}`}
                         >
-                          {findValue("comment", item.card_id) || "-"}
+                          {findValue("comment", item) || "-"}
                         </div>
                       </div>
                     </div>

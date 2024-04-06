@@ -42,5 +42,6 @@
   "--cardSelectHeaderBg": "#FFFEDE",
   "--cardSelectedCover": "rgba(0,0,0,0.6)",
   "--orderCardDescribe": "#FFA379",
-  "--alpha1": "rgba(0, 0, 0, 0.10)"
+  "--alpha1": "rgba(0, 0, 0, 0.10)",
+  "--actionAreaBg": "rgba(0, 0, 0,0.9)"
 }

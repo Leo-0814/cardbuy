@@ -10,7 +10,7 @@ import { Divider, Form, Space, message } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import localStorageKey from "../../enumerations/localStorageKey";
-import { useLogin } from "./hooks/index.hooks";
+import { useGoogle, useLogin } from "./hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
@@ -21,6 +21,7 @@ const Login = () => {
   const [form] = Form.useForm();
 
   const { mutate: login } = useLogin();
+  const { mutate: googleLogin } = useGoogle();
 
   const LOGIN_DEVICES = [
     {
@@ -30,7 +31,7 @@ const Login = () => {
       onClick: useGoogleLogin({
         onSuccess: (tokenResponse) => {
           const access_token = tokenResponse.access_token;
-          handleSubmit(true, access_token);
+          handleGoogleLogin(access_token);
         },
         onError: (err) => {
           console.log("Login Failed", err);
@@ -38,18 +39,9 @@ const Login = () => {
       }),
     },
   ];
-  const handleSubmit = async (googleLogin, googleToken) => {
+  const handleSubmit = async () => {
     const params = form.getFieldsValue();
-    const localParams = {
-      ...params,
-      channel: "local",
-      token: "",
-    };
-    const googleParams = {
-      channel: "google",
-      token: googleToken,
-    };
-    login(googleLogin ? googleParams : localParams, {
+    login(params, {
       onSuccess: (data) => {
         const token = data.token;
         if (!token) {
@@ -85,6 +77,39 @@ const Login = () => {
       },
     });
   };
+  const handleGoogleLogin = async (googleToken) => {
+    googleLogin(
+      { token: googleToken },
+      {
+        onSuccess: (data) => {
+          console.log(data);
+          const token = data.token;
+          if (!token) {
+            switch (data.code) {
+              case 1004:
+                message.error("帳號或密碼輸入錯誤");
+                break;
+              case 1006:
+                message.error("帳號或密碼輸入錯誤");
+                break;
+              default:
+                break;
+            }
+            return;
+          }
+          localStorage.setItem(localStorageKey.TOKEN, token);
+          localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
+          message.success("登入成功");
+          setTimeout(() => {
+            navigate("/");
+          }, 1000);
+        },
+        onError: (error) => {
+          console.log(error);
+        },
+      }
+    );
+  };
   useEffect(() => {
     if (remember) {
       form?.setFieldValue("remember", remember);
@@ -99,7 +124,7 @@ const Login = () => {
   return (
     <div className={styles.container}>
       <div className={styles.topContainer}>
-        <div className={styles.close} onClick={() => navigate(-1)}>
+        <div className={styles.close} onClick={() => navigate("/")}>
           <CloseOutlined style={{ color: "var(--white)" }} />
         </div>
         <img
@@ -123,7 +148,7 @@ const Login = () => {
               },
             },
           }}
-          onFinish={handleSubmit}
+          onFinish={() => handleSubmit(false)}
           actions={
             <div
               style={{

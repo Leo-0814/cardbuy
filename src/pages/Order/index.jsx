@@ -6,7 +6,7 @@ import "./style.scss";
 const Order = () => {
   return (
     <div className={styles.order}>
-      <Header toPage="home" title="訂單總覽" />
+      <Header toPage="/" title="訂單總覽" />
       <OrderList />
     </div>
   );

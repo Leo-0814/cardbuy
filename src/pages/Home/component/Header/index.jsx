@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { queryClient } from "../../../..";
 import { useLogin } from "../../../../context/LoginContext";
 import InfoDrawer from "../InfoDrawer";
 import InformationDrawer from "../InformationDrawer";
@@ -45,7 +46,13 @@ const Header = () => {
           onClick={() => setOpenInfoDrawer(true)}
         />
       ) : (
-        <div className={styles.loginBtn} onClick={() => navigate("/login")}>
+        <div
+          className={styles.loginBtn}
+          onClick={() => {
+            queryClient.clear();
+            navigate("/login");
+          }}
+        >
           登入
         </div>
       )}

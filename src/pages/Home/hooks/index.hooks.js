@@ -9,11 +9,12 @@ import {
 
 export const useGetCardSearch = (options, params) => {
   return useInfiniteQuery({
-    queryKey: [queryKey.CARD, params],
+    queryKey: [queryKey.CARD],
     queryFn: ({ pageParam = 1 }) =>
       apiGetCardSearch({ params, page: pageParam }).then((res) => {
         return res.data.content;
       }),
+    initialPageParam: 1,
     ...options,
   });
 };
@@ -65,7 +66,7 @@ export const usePackOrder = (options) => {
   return useMutation({
     mutationFn: (params) =>
       apiRequestPackOrder(params).then((res) => {
-        return res.data.data;
+        return res.data;
       }),
     ...options,
   });

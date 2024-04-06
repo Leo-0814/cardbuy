@@ -1,19 +1,17 @@
 import { LogoutOutlined, RightOutlined } from "@ant-design/icons";
 import { Divider, Drawer } from "antd";
 import { Dialog } from "antd-mobile";
-import { useNavigate } from "react-router-dom";
+import { logout } from "../../../../plugins/logout";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const InfoDrawer = ({ open, onClose, onClickItem }) => {
-  const navigate = useNavigate();
   const items = [{ title: "個人資料" }, { title: "訂單" }];
-  const { userId, nickName } = localStorage.getItem("user_data")
+  const { userId, nickname } = localStorage.getItem("user_data")
     ? JSON.parse(localStorage.getItem("user_data"))
     : { userId: "", nickName: "" };
   const handleClickLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/login");
+    logout();
   };
   return (
     <Drawer
@@ -50,9 +48,7 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
               src={`/images/avatar.png`}
               alt="avatar"
             />
-            <div className={styles.name}>
-              {nickName ? nickName : "~*動漫裡的風中男子*~"}
-            </div>
+            <div className={styles.name}>{nickname}</div>
             <div className={styles.userId}>
               ID<span className={styles.userIdValue}>{userId}</span>
             </div>

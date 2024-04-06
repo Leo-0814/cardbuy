@@ -2,8 +2,8 @@ import { CardDetail } from "../../../../component";
 import styles from "./style.module.scss";
 
 const Step1 = ({ items, fieldsValue }) => {
-  const findValue = (title, id) => {
-    const targetName = title + "_" + id;
+  const findValue = (title, item) => {
+    const targetName = title + "_" + item.card_id;
     return fieldsValue[targetName];
   };
   return (

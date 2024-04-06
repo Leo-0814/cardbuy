@@ -1,6 +1,7 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
-import { Drawer, Form, Steps } from "antd";
+import { Drawer, Form, Steps, message } from "antd";
 import { useState } from "react";
+import { logout } from "../../../../plugins/logout";
 import { usePackOrder } from "../../hooks/index.hooks";
 import Step0 from "../Step0";
 import Step1 from "../Step1";
@@ -16,6 +17,7 @@ const OrderDrawer = ({
 }) => {
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState({});
+  const [orderId, setOrderId] = useState("");
   const [form] = Form.useForm();
   const { mutate: packOrder } = usePackOrder();
   const stepItems = [
@@ -47,7 +49,7 @@ const OrderDrawer = ({
     const findContent = (cardId) => {
       const content = [];
       cardId.map((id) => {
-        let cardData = { id };
+        let cardData = { cardId: id };
         Object.entries(fields).map((field) => {
           switch (field[0]) {
             case `quota_${id}`:
@@ -76,20 +78,36 @@ const OrderDrawer = ({
     const cardId = findCardId();
     const content = findContent(cardId);
     const totalAmount = findTotalAmount(content);
-    packOrder({
-      userId,
-      type: fields.type === 0 ? "buy" : "sell",
-      pack_amount: totalAmount,
-      pack_comment: fields.comment,
-      content,
-    });
-    console.log({
-      userId,
-      type: fields.type === 0 ? "buy" : "sell",
-      pack_amount: totalAmount,
-      pack_comment: fields.comment,
-      content,
-    });
+    packOrder(
+      {
+        userId,
+        type: fields.type === 0 ? "buy" : "sell",
+        pack_amount: totalAmount,
+        pack_comment: fields.comment,
+        content,
+      },
+      {
+        onSuccess: (data) => {
+          const { status } = data;
+          if (!status) {
+            switch (data.code) {
+              case 401:
+                message.error("登入逾時，請重新登入");
+                logout();
+                break;
+              default:
+                break;
+            }
+            return;
+          }
+          setStep(2);
+          setOrderId(data.packId);
+        },
+        onError: (error) => {
+          console.log("pack order", error);
+        },
+      }
+    );
   };
 
   const handleClickNext = async () => {
@@ -143,7 +161,7 @@ const OrderDrawer = ({
           ) : step === 1 ? (
             <Step1 items={items} fieldsValue={fields} />
           ) : (
-            <Step2 />
+            <Step2 orderId={orderId} />
           )}
         </Form>
         {step === 0 || step === 1 ? (

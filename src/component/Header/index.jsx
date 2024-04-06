@@ -1,10 +1,11 @@
 import { LeftOutlined, MoreOutlined } from "@ant-design/icons";
 import { Popover } from "antd-mobile";
 import { useNavigate } from "react-router-dom";
+import { queryClient } from "../..";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Header = ({ toPage, title, extra }) => {
+const Header = ({ toPage = -1, title, extra }) => {
   const navigate = useNavigate();
   const actions = [
     { key: "edit", text: "編輯", onClick: () => {} },
@@ -18,7 +19,10 @@ const Header = ({ toPage, title, extra }) => {
       <div className={styles.leftContainer}>
         <LeftOutlined
           style={{ fontSize: "16px" }}
-          onClick={() => (toPage === "home" ? navigate("/") : navigate(-1))}
+          onClick={() => {
+            queryClient.clear();
+            navigate(toPage);
+          }}
         />
       </div>
       <div className={styles.centerContainer}>

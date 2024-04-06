@@ -1,10 +1,12 @@
 import { CheckCircleTwoTone, CopyOutlined } from "@ant-design/icons";
 import { Result } from "antd";
+import { useNavigate } from "react-router-dom";
 import { copyText } from "../../../../plugins/copyText";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Step2 = ({ order_number }) => {
+const Step2 = ({ orderId }) => {
+  const navigate = useNavigate();
   return (
     <Result
       style={{ padding: "40px 12px" }}
@@ -16,14 +18,21 @@ const Step2 = ({ order_number }) => {
           訂單編號 :{" "}
           <span
             className={styles.orderNumber}
-            onClick={(e) => copyText(e.target.textContent)}
+            onClick={(e) => copyText(orderId)}
           >
-            {order_number || "asdasd"}
+            {orderId}
             <CopyOutlined />
           </span>
         </>
       }
-      extra={<div className={styles.btn}>查看訂單</div>}
+      extra={
+        <div
+          className={styles.btn}
+          onClick={() => navigate(`/order/${orderId}`)}
+        >
+          查看訂單
+        </div>
+      }
     />
   );
 };

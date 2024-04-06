@@ -1,4 +1,9 @@
 import { requestQueryOrder } from "../../api";
 
 export const apiRequestQueryOrder = (params) =>
-  requestQueryOrder("get", `/api/order/query`, params, true);
+  requestQueryOrder(
+    "get",
+    `/api/order/query?orderId=${params.orderId}`,
+    params,
+    true
+  );

@@ -17,10 +17,11 @@ const SignUp = () => {
 
   const { mutate: signUp } = useSignUp();
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async () => {
     const params = form.getFieldsValue();
+    console.log(params);
     signUp(
-      { ...params, channel: "Local", token: "" },
+      { ...params, channel: "Local" },
       {
         onSuccess: (data) => {
           const token = data.token;
