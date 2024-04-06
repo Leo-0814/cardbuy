@@ -1,28 +1,45 @@
+import { Divider } from "antd-mobile";
+import { findTotalQuota } from "../../plugins/common";
 import styles from "./style.module.scss";
 
 const CardDetail = ({
-  type,
-  describe,
-  totalAmount,
+  orderData,
   items,
   findValue = () => {},
-  showTotalQuota,
+  showTotalArea,
 }) => {
   return (
     <>
       <div className={styles.describe}>
         <img
           className={styles.buySellImg}
-          src={type === "buy" ? "/images/buy.png" : "/images/sell.png"}
-          alt={type === "buy" ? "buy" : "sell"}
+          src={
+            orderData?.type === "buy" || orderData?.type === 0
+              ? "/images/buy.png"
+              : "/images/sell.png"
+          }
+          alt={orderData?.type}
         />
-        <div className={styles.describeText}>{describe || "無附加說明"}</div>
+        <div className={styles.describeText}>
+          {orderData?.pack_comment || orderData?.comment || "無附加說明"}
+        </div>
       </div>
       <div className={styles.cardContainer}>
-        {showTotalQuota && (
-          <div className={styles.totalQuota}>
-            <div className={styles.totalQuotaTitle}>總金額</div>
-            <div className={styles.totalQuotaValue}>{totalAmount}</div>
+        {showTotalArea && (
+          <div className={styles.totalArea}>
+            <div className={styles.totalQuota}>
+              <div className={styles.totalQuotaTitle}>總數量</div>
+              <div className={styles.totalQuotaValue}>
+                {findTotalQuota(orderData)}
+              </div>
+            </div>
+            <Divider style={{ margin: "8px" }} />
+            <div className={styles.totalAmount}>
+              <div className={styles.totalAmountTitle}>總金額</div>
+              <div className={styles.totalAmountValue}>
+                {orderData?.pack_amount}
+              </div>
+            </div>
           </div>
         )}
         <div className={styles.cardDetail}>

@@ -59,14 +59,7 @@ const BasicDrawer = ({
     switch (rightContainer) {
       case "arrow":
         return (
-          <RightOutlined
-            style={{ color: "var(--text2)", fontSize: "14px" }}
-            onClick={() => {
-              setOpen(true);
-              setItems(item.enum);
-              setTitle(item.displayName);
-            }}
-          />
+          <RightOutlined style={{ color: "var(--text2)", fontSize: "14px" }} />
         );
       case "checkbox":
         return (
@@ -102,7 +95,14 @@ const BasicDrawer = ({
         items.map((item, index) => {
           return (
             <div key={index}>
-              <div className={styles.container}>
+              <div
+                className={styles.container}
+                onClick={() => {
+                  setOpen(true);
+                  setItems(item.enum);
+                  setTitle(item.displayName);
+                }}
+              >
                 <div
                   className={styles.leftContainer}
                   onClick={() => handleClick(item)}

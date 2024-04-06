@@ -1,8 +1,7 @@
 import React, { useState } from "react";
+import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
 import { CardSelectArea, Header, Search } from "./component";
 import CardList from "./component/CardList/index.jsx";
-
-import { useGetCardSeries } from "./hooks/index.hooks.js";
 import styles from "./style.module.scss";
 
 const Home = () => {

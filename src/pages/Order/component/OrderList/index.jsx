@@ -1,48 +1,65 @@
-import { List } from "antd-mobile";
+import { ErrorBlock, List } from "antd-mobile";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useGetOrder } from "../../hooks/index.hooks";
+import { findTotalQuota } from "../../../../plugins/common";
+import { useGetOrderList } from "../../hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const OrderList = () => {
   const navigate = useNavigate();
-  const orderData = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-  const cardImg = [
-    "https://img.cardbuy.com.tw/pokemon/51.jpg",
-    "https://img.cardbuy.com.tw/pokemon/39.jpg",
-    "https://img.cardbuy.com.tw/pokemon/1.jpg",
-  ];
-  const { data } = useGetOrder();
+  const [items, setItems] = useState([]);
+  const { data, isSuccess } = useGetOrderList();
+  useEffect(() => {
+    if (isSuccess) {
+      const content = data.content;
+      if (!content) return;
+      let _items = [];
+      content.map((perOrder) => {
+        _items.push({
+          pack_id: perOrder.pack_id,
+          type: perOrder.type,
+          quota: findTotalQuota(perOrder),
+          images: perOrder.ptcg_pack_detail.map(
+            (perCard) => perCard.ptcg_card.image
+          ),
+        });
+        return _items;
+      });
+      setItems(_items);
+    }
+  }, [isSuccess, data, navigate]);
   return (
     <div className="order-list">
       <List>
-        {orderData.map((item, index) => {
+        {items.map((item, index) => {
           return (
             <List.Item
-              onClick={() => navigate(`/order/${"123213349950"}`)}
+              onClick={() => navigate(`/order/${item.pack_id}`)}
               key={index}
             >
               <div className={styles.order}>
                 <div className={styles.cardList}>
-                  {cardImg?.map((img, index) => {
-                    return (
-                      <div className={styles.card} key={index}>
-                        <img className={styles.cardImg} src={img} alt={img} />
-                      </div>
-                    );
+                  {item.images?.map((img, index) => {
+                    if (index < 3)
+                      return (
+                        <div className={styles.card} key={index}>
+                          <img className={styles.cardImg} src={img} alt={img} />
+                        </div>
+                      );
                   })}
                 </div>
                 <div className={styles.data}>
-                  <div className={styles.orderNumber}>#123213349950</div>
+                  <div className={styles.orderNumber}>#{item.pack_id}</div>
                   <div className={styles.buySell}>
                     <img
                       className={styles.buySellImg}
                       src={
-                        orderData.type === 0
+                        item.type === "buy"
                           ? "/images/buy.png"
                           : "/images/sell.png"
                       }
-                      alt={orderData.type === 0 ? "buy" : "sell"}
+                      alt={data?.content.type}
                     />
                   </div>
                   <div className={styles.cardQuota}>
@@ -51,7 +68,7 @@ const OrderList = () => {
                       src={`/images/card_quota.png`}
                       alt="quotaImg"
                     />
-                    <div className={styles.quotaValue}>7</div>
+                    <div className={styles.quotaValue}>{item.quota}</div>
                   </div>
                 </div>
               </div>
@@ -59,6 +76,9 @@ const OrderList = () => {
           );
         })}
       </List>
+      {items.length === 0 && (
+        <ErrorBlock status="empty" title="目前尚未有訂單" description={null} />
+      )}
     </div>
   );
 };

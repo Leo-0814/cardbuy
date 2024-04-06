@@ -4,13 +4,16 @@ import {
   PlusOutlined,
 } from "@ant-design/icons";
 import { Form, Input, InputNumber, Radio } from "antd";
-import { energyItems, energyList } from "../../enumeration/energyItemsEnum";
-import { gameMarkItems } from "../../enumeration/gameMarkItemsEnum";
-import { typeItems } from "../../enumeration/typeItemsEnum";
+import {
+  energyItems,
+  energyList,
+} from "../../pages/Home/enumeration/energyItemsEnum";
+import { gameMarkItems } from "../../pages/Home/enumeration/gameMarkItemsEnum";
+import { typeItems } from "../../pages/Home/enumeration/typeItemsEnum";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Step0 = ({ items, galleriesItems, form }) => {
+const Step0 = ({ items, galleriesItems, form, orderData }) => {
   const findEnum = (targetName, targetEnum, type = "") => {
     if (type === "energy") {
       const target = energyList.filter((item) => item.name === targetName);
@@ -23,18 +26,21 @@ const Step0 = ({ items, galleriesItems, form }) => {
   const handleClickPlus = (item) => {
     const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
-    form.setFieldValue(targetName, currentValue + 1);
+    form?.setFieldValue(targetName, currentValue + 1);
   };
   const handleClickMinus = (item) => {
     const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
     if (currentValue <= 1) return;
-    form.setFieldValue(targetName, currentValue - 1);
+    form?.setFieldValue(targetName, currentValue - 1);
   };
   return (
     <>
       <div className={`${styles.buyOrSellContainer} buy-sell-container`}>
-        <Form.Item name="type" initialValue={0}>
+        <Form.Item
+          name="type"
+          initialValue={orderData ? (orderData.type === "buy" ? 0 : 1) : 0}
+        >
           <Radio.Group>
             <Radio value={0}>收購</Radio>
             <Radio value={1}>出售</Radio>
@@ -42,7 +48,10 @@ const Step0 = ({ items, galleriesItems, form }) => {
         </Form.Item>
       </div>
       <div className={`${styles.describeContainer} describe-container`}>
-        <Form.Item name="comment" initialValue="">
+        <Form.Item
+          name="comment"
+          initialValue={orderData ? orderData.pack_comment : ""}
+        >
           <Input
             showCount
             maxLength={100}
@@ -96,7 +105,7 @@ const Step0 = ({ items, galleriesItems, form }) => {
                       <div className={`${styles.dataDescribe} data-describe`}>
                         <Form.Item
                           name={`comment_${item.card_id}`}
-                          initialValue=""
+                          initialValue={item.comment ? item.comment : ""}
                         >
                           <Input
                             placeholder="添加備註"
@@ -109,7 +118,7 @@ const Step0 = ({ items, galleriesItems, form }) => {
                         <div className={styles.currency}>$</div>
                         <Form.Item
                           name={`price_${item.card_id}`}
-                          initialValue={0}
+                          initialValue={item.amount ? Number(item.amount) : 0}
                         >
                           <InputNumber
                             formatter={(value) => (!value ? 0 : value)}
@@ -128,7 +137,7 @@ const Step0 = ({ items, galleriesItems, form }) => {
                     <div className={`${styles.quota} quota`}>
                       <Form.Item
                         name={`quota_${item.card_id}`}
-                        initialValue={1}
+                        initialValue={item.quota ? Number(item.quota) : 1}
                       >
                         <InputNumber
                           formatter={(value) => (!value ? 1 : value)}

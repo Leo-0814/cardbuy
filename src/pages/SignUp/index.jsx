@@ -24,17 +24,6 @@ const SignUp = () => {
       { ...params, channel: "Local" },
       {
         onSuccess: (data) => {
-          const token = data.token;
-          if (!token) {
-            switch (data.code) {
-              case 1007:
-                message.error("帳號已被使用");
-                break;
-              default:
-                break;
-            }
-            return;
-          }
           message.success("註冊成功");
           setTimeout(() => {
             navigate("/login");

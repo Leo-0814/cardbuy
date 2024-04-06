@@ -1,8 +1,8 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
-import { Drawer, Form, Steps, message } from "antd";
+import { Drawer, Form, Steps } from "antd";
 import { useState } from "react";
-import { logout } from "../../../../plugins/logout";
-import { usePackOrder } from "../../hooks/index.hooks";
+import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
+import { userData } from "../../plugins/localStorage";
 import Step0 from "../Step0";
 import Step1 from "../Step1";
 import Step2 from "../Step2";
@@ -14,10 +14,11 @@ const OrderDrawer = ({
   setOpenOrderDrawer,
   items,
   galleriesItems,
+  _orderData,
 }) => {
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState({});
-  const [orderId, setOrderId] = useState("");
+  const [orderData, setOrderData] = useState("");
   const [form] = Form.useForm();
   const { mutate: packOrder } = usePackOrder();
   const stepItems = [
@@ -32,9 +33,6 @@ const OrderDrawer = ({
     },
   ];
   const onFinish = () => {
-    const userId = localStorage.getItem("user_data")
-      ? JSON.parse(localStorage.getItem("user_data")).userId.toString()
-      : "";
     const findCardId = () => {
       const cardId = [];
       Object.entries(fields).map((field) => {
@@ -80,7 +78,7 @@ const OrderDrawer = ({
     const totalAmount = findTotalAmount(content);
     packOrder(
       {
-        userId,
+        userId: userData().userId,
         type: fields.type === 0 ? "buy" : "sell",
         pack_amount: totalAmount,
         pack_comment: fields.comment,
@@ -88,20 +86,8 @@ const OrderDrawer = ({
       },
       {
         onSuccess: (data) => {
-          const { status } = data;
-          if (!status) {
-            switch (data.code) {
-              case 401:
-                message.error("登入逾時，請重新登入");
-                logout();
-                break;
-              default:
-                break;
-            }
-            return;
-          }
           setStep(2);
-          setOrderId(data.packId);
+          setOrderData(data);
         },
         onError: (error) => {
           console.log("pack order", error);
@@ -116,11 +102,11 @@ const OrderDrawer = ({
       return;
     }
     setStep((prev) => prev + 1);
-    setFields(form.getFieldsValue());
+    setFields(form?.getFieldsValue());
   };
   const handleClose = () => {
     setOpenOrderDrawer(false);
-    form.resetFields();
+    form?.resetFields();
     setStep(0);
   };
   return (
@@ -157,11 +143,16 @@ const OrderDrawer = ({
           autoComplete="off"
         >
           {step === 0 ? (
-            <Step0 items={items} galleriesItems={galleriesItems} form={form} />
+            <Step0
+              items={items}
+              galleriesItems={galleriesItems}
+              form={form}
+              orderData={_orderData}
+            />
           ) : step === 1 ? (
             <Step1 items={items} fieldsValue={fields} />
           ) : (
-            <Step2 orderId={orderId} />
+            <Step2 orderData={orderData} />
           )}
         </Form>
         {step === 0 || step === 1 ? (

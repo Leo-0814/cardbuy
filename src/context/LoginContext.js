@@ -9,8 +9,8 @@ const LoginContext = createContext({
 export const LoginContextProvider = ({ children }) => {
   const [isLogin, setIsLogin] = useState(false);
   const navigate = useNavigate();
-  const token = localStorage.getItem(localStorageKey.TOKEN);
   const userData = localStorage.getItem(localStorageKey.USER_DATA);
+  const token = localStorage.getItem(localStorageKey.TOKEN);
 
   useEffect(() => {
     if (token && userData) {

@@ -1,15 +1,13 @@
 import { LogoutOutlined, RightOutlined } from "@ant-design/icons";
 import { Divider, Drawer } from "antd";
 import { Dialog } from "antd-mobile";
+import { userData } from "../../../../plugins/localStorage";
 import { logout } from "../../../../plugins/logout";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const InfoDrawer = ({ open, onClose, onClickItem }) => {
   const items = [{ title: "個人資料" }, { title: "訂單" }];
-  const { userId, nickname } = localStorage.getItem("user_data")
-    ? JSON.parse(localStorage.getItem("user_data"))
-    : { userId: "", nickName: "" };
   const handleClickLogout = () => {
     logout();
   };
@@ -45,12 +43,14 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
           <div className={styles.info}>
             <img
               className={styles.avatar}
-              src={`/images/avatar.png`}
+              src={userData().avatar ? userData().avatar : `/images/avatar.png`}
               alt="avatar"
             />
-            <div className={styles.name}>{nickname}</div>
+            <div className={styles.name}>
+              {userData().nickname ? userData().nickname : ""}
+            </div>
             <div className={styles.userId}>
-              ID<span className={styles.userIdValue}>{userId}</span>
+              ID<span className={styles.userIdValue}>{userData().userId}</span>
             </div>
           </div>
         </div>

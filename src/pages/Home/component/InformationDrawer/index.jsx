@@ -1,10 +1,11 @@
 import { BasicDrawer } from "../../../../component";
+import { userData } from "../../../../plugins/localStorage";
 
 const InformationDrawer = ({ open, onClose }) => {
   const items = [
     {
       displayName: "暱稱",
-      name: "nickName",
+      name: "nickname",
     },
     {
       displayName: "性別",
@@ -20,18 +21,15 @@ const InformationDrawer = ({ open, onClose }) => {
     },
   ];
   const contentSet = (item) => {
-    const userData =
-      localStorage.getItem("user_data") &&
-      JSON.parse(localStorage.getItem("user_data"));
     switch (item.name) {
-      case "nickName":
-        return userData?.nickName ? userData?.nickName : "未設定";
+      case "nickname":
+        return userData()?.nickname ? userData()?.nickname : "未設定";
       case "gender":
-        return userData?.gender ? userData?.gender : "未設定";
+        return userData()?.gender ? userData()?.gender : "未設定";
       case "phone":
-        return userData?.phone ? userData?.phone : "未設定";
+        return userData()?.phone ? userData()?.phone : "未設定";
       case "birthday":
-        return userData?.birthday ? userData?.birthday : "未設定";
+        return userData()?.birthday ? userData()?.birthday : "未設定";
       default:
         break;
     }

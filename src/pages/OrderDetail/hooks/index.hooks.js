@@ -1,13 +1,23 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { queryKey } from "../../../enumerations/queryKey";
-import { apiRequestQueryOrder } from "../service";
+import { apiRequestDeleteOrder, apiRequestQueryOrder } from "../service";
 
-export const useGetOrder = (options) => {
+export const useGetOrder = (params, options) => {
   return useQuery({
-    queryKey: [queryKey.QUERY_ORDER],
+    queryKey: [queryKey.QUERY_ORDER, params],
     queryFn: () =>
-      apiRequestQueryOrder().then((res) => {
-        return res.data.data;
+      apiRequestQueryOrder(params).then((res) => {
+        return res.data;
+      }),
+    ...options,
+  });
+};
+
+export const useDeleteOrder = (options) => {
+  return useMutation({
+    mutationFn: (params) =>
+      apiRequestDeleteOrder(params).then((res) => {
+        return res.data;
       }),
     ...options,
   });

@@ -19,23 +19,27 @@
 }
 .cardContainer {
   background-color: var(--white);
-  .totalQuota {
-    height: 54px;
+  .totalArea {
     padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .totalQuotaTitle {
-      font-size: 16px;
-      font-style: normal;
-      font-weight: 400;
-      color: var(--text5);
-    }
-    .totalQuotaValue {
-      font-size: 14px;
-      font-style: normal;
-      font-weight: 400;
-      color: var(--text3);
+    .totalQuota,
+    .totalAmount {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      .totalQuotaTitle,
+      .totalAmountTitle {
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 400;
+        color: var(--text5);
+      }
+      .totalQuotaValue,
+      .totalAmountValue {
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        color: var(--text3);
+      }
     }
   }
   .cardDetail {

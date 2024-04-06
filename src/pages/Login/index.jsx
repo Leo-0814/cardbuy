@@ -10,13 +10,12 @@ import { Divider, Form, Space, message } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import localStorageKey from "../../enumerations/localStorageKey";
+import { remember } from "../../plugins/localStorage";
 import { useGoogle, useLogin } from "./hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const Login = () => {
-  const remember =
-    localStorage.getItem(localStorageKey.REMEMBER) === "true" ? true : false;
   const navigate = useNavigate();
   const [form] = Form.useForm();
 
@@ -44,19 +43,6 @@ const Login = () => {
     login(params, {
       onSuccess: (data) => {
         const token = data.token;
-        if (!token) {
-          switch (data.code) {
-            case 1004:
-              message.error("帳號或密碼輸入錯誤");
-              break;
-            case 1006:
-              message.error("帳號或密碼輸入錯誤");
-              break;
-            default:
-              break;
-          }
-          return;
-        }
         if (params.remember) {
           localStorage.setItem(localStorageKey.REMEMBER, true);
           const nameInfo = params.name;
@@ -82,21 +68,7 @@ const Login = () => {
       { token: googleToken },
       {
         onSuccess: (data) => {
-          console.log(data);
           const token = data.token;
-          if (!token) {
-            switch (data.code) {
-              case 1004:
-                message.error("帳號或密碼輸入錯誤");
-                break;
-              case 1006:
-                message.error("帳號或密碼輸入錯誤");
-                break;
-              default:
-                break;
-            }
-            return;
-          }
           localStorage.setItem(localStorageKey.TOKEN, token);
           localStorage.setItem(localStorageKey.USER_DATA, JSON.stringify(data));
           message.success("登入成功");

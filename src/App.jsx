@@ -5,13 +5,14 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
 import FontSetting from "./component/FontSetting";
 import { GOOGLE_CLIENT_ID } from "./config";
-import { LoginContextProvider } from "./context/LoginContext";
+import { LoginContextProvider, useLogin } from "./context/LoginContext";
 import { Home, Login, Order, OrderDetail, SignUp } from "./pages";
 import "./plugins/i18n";
 
 function App() {
+  // const navigate = useNavigate();
+  const { isLogin } = useLogin();
   const theme = require(`./theme/theme.json`);
-
   const setTheme = () => {
     const root = document.querySelector(":root");
     const finalTheme = Object.entries(theme);

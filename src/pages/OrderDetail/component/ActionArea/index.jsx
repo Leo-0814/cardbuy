@@ -1,4 +1,4 @@
-import { copyText } from "../../../../plugins/copyText";
+import { copyText } from "../../../../plugins/common";
 import styles from "./style.module.scss";
 
 const ActionArea = ({ getImage = () => {} }) => {

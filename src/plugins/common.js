@@ -9,3 +9,11 @@ export const copyText = (value) => {
   message.success("複製成功");
   oInput.remove();
 };
+
+export const findTotalQuota = (order) => {
+  let totalQuota = 0;
+  order?.ptcg_pack_detail?.map(
+    (perCard) => (totalQuota += Number(perCard.quota))
+  );
+  return totalQuota;
+};

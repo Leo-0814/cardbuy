@@ -1,4 +1,4 @@
-import { CardDetail } from "../../../../component";
+import CardDetail from "../CardDetail";
 import styles from "./style.module.scss";
 
 const Step1 = ({ items, fieldsValue }) => {
@@ -8,12 +8,7 @@ const Step1 = ({ items, fieldsValue }) => {
   };
   return (
     <div className={styles.formContainer}>
-      <CardDetail
-        type={fieldsValue.type}
-        describe={fieldsValue.comment}
-        items={items}
-        findValue={findValue}
-      />
+      <CardDetail orderData={fieldsValue} items={items} findValue={findValue} />
     </div>
   );
 };

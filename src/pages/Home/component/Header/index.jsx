@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { queryClient } from "../../../..";
 import { useLogin } from "../../../../context/LoginContext";
+import { userData } from "../../../../plugins/localStorage";
 import InfoDrawer from "../InfoDrawer";
 import InformationDrawer from "../InformationDrawer";
 import styles from "./style.module.scss";
@@ -40,7 +41,7 @@ const Header = () => {
       </div>
       {isLogin ? (
         <img
-          src={`/images/avatar.png`}
+          src={userData().avatar ? userData().avatar : `/images/avatar.png`}
           alt="avatar"
           className={styles.personPhoto}
           onClick={() => setOpenInfoDrawer(true)}

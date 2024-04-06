@@ -1,16 +1,20 @@
 import { Divider } from "antd";
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { createFileName, useScreenshot } from "use-react-screenshot";
 import { CardDetail, Header } from "../../component";
-import { useGetOrder } from "../Order/hooks/index.hooks";
+import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks";
+import { useGetOrder } from "../OrderDetail/hooks/index.hooks";
 import ActionArea from "./component/ActionArea";
 import styles from "./style.module.scss";
 import "./style.scss";
 
 const OrderDetail = () => {
   const [items, setItems] = useState([]);
+  const navigate = useNavigate();
   const orderId = window.location.pathname.split("/")[2];
-  const { data } = useGetOrder({ orderId });
+  const { data: orderData, isSuccess } = useGetOrder({ orderId });
+  const { data: galleriesItems } = useGetCardSeries();
 
   const ref = useRef(null);
   const [image, takeScreenshot] = useScreenshot();
@@ -36,9 +40,10 @@ const OrderDetail = () => {
   };
 
   useEffect(() => {
-    if (data) {
+    if (isSuccess) {
+      const content = orderData.content;
       let _items = [];
-      data.ptcg_pack_detail.map((item) =>
+      content.ptcg_pack_detail.map((item) =>
         _items.push({
           card_id: item.card_id,
           image: item.ptcg_card.image,
@@ -50,18 +55,24 @@ const OrderDetail = () => {
       );
       setItems(_items);
     }
-  }, [data]);
+  }, [isSuccess, orderData, navigate]);
   return (
     <div className={styles.orderDetail} ref={ref}>
-      <Header title={orderId} extra={true} toPage={"/order"} />
+      <Header
+        title={`#${orderId}`}
+        extra={true}
+        toPage={"/order"}
+        orderId={orderId}
+        items={items}
+        galleriesItems={galleriesItems}
+        orderData={orderData?.content}
+      />
       <Divider style={{ margin: 0 }} />
       {/* <img style={{ width: "200px" }} src={image} alt={"ScreenShot"} /> */}
       <div className={styles.cardDetailContainer}>
         <CardDetail
-          type={data?.type || "buy"}
-          describe={data?.pack_comment}
-          totalAmount={data?.pack_amount}
-          showTotalQuota={true}
+          orderData={orderData?.content}
+          showTotalArea={true}
           items={items}
           findValue={findValue}
         />

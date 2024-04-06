@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { queryKey } from "../../../enumerations/queryKey";
-import { apiRequestQueryOrder } from "../service";
+import { apiRequestOrderList } from "../service";
 
-export const useGetOrder = (params, options) => {
+export const useGetOrderList = (params, options) => {
   return useQuery({
-    queryKey: [queryKey.QUERY_ORDER],
+    queryKey: [queryKey.ORDER_LIST],
     queryFn: () =>
-      apiRequestQueryOrder(params).then((res) => {
-        return res.data.content;
+      apiRequestOrderList(params).then((res) => {
+        return res.data;
       }),
     ...options,
   });

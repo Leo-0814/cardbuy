@@ -40,3 +40,13 @@ export const requestQueryOrder = (
   data = null,
   needAuth = false
 ) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
+
+export const requestDeleteOrder = (
+  method,
+  path,
+  data = null,
+  needAuth = false
+) => req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });
+
+export const requestOrderList = (method, path, data = null, needAuth = false) =>
+  req(method, `${PROTOCOL}://${DOMAIN}${path}`, { ...data, needAuth });

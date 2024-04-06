@@ -2,8 +2,8 @@ import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Dialog } from "antd-mobile";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { OrderDrawer } from "../../../../component";
 import { useLogin } from "../../../../context/LoginContext";
-import OrderDrawer from "../OrderDrawer";
 import styles from "./style.module.scss";
 
 const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
@@ -22,7 +22,7 @@ const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
           [
             {
               key: "cancel",
-              text: "確認",
+              text: "稍後",
             },
             {
               key: "delete",
