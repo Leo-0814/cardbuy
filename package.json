@@ -1,6 +1,6 @@
 {
   "name": "cardbuy",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "homepage": "/",
   "private": true,
   "dependencies": {
@@ -50,7 +50,7 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "set PUBLIC_URL=/&& react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
