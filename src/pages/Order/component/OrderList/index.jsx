@@ -13,7 +13,10 @@ const OrderList = () => {
   useEffect(() => {
     if (isSuccess) {
       const content = data.content;
-      if (!content) return;
+      if (!content) {
+        setItems([]);
+        return;
+      }
       let _items = [];
       content.map((perOrder) => {
         _items.push({
@@ -55,11 +58,11 @@ const OrderList = () => {
                     <img
                       className={styles.buySellImg}
                       src={
-                        item.type === "buy"
+                        item?.type === "buy"
                           ? "/images/buy.png"
                           : "/images/sell.png"
                       }
-                      alt={data?.content.type}
+                      alt={data?.content?.type}
                     />
                   </div>
                   <div className={styles.cardQuota}>

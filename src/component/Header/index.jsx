@@ -1,12 +1,10 @@
 import { LeftOutlined, MoreOutlined } from "@ant-design/icons";
 import { Dialog, Popover } from "antd-mobile";
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { queryClient } from "../..";
 import { useLogin } from "../../context/LoginContext";
 import { useDeleteOrder } from "../../pages/OrderDetail/hooks/index.hooks";
 import { userData } from "../../plugins/localStorage";
-import OrderDrawer from "../OrderDrawer";
 import styles from "./style.module.scss";
 import "./style.scss";
 
@@ -15,11 +13,9 @@ const Header = ({
   title,
   extra,
   orderId,
-  items,
-  galleriesItems,
   orderData,
+  setOpenOrderDrawer,
 }) => {
-  const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const { isLogin } = useLogin();
   const navigate = useNavigate();
   const userId = userData().userId;
@@ -115,13 +111,6 @@ const Header = ({
           </Popover.Menu>
         )}
       </div>
-      <OrderDrawer
-        openOrderDrawer={openOrderDrawer}
-        setOpenOrderDrawer={setOpenOrderDrawer}
-        items={items}
-        galleriesItems={galleriesItems}
-        _orderData={orderData}
-      />
     </div>
   );
 };

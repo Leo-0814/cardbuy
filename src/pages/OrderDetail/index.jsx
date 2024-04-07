@@ -2,7 +2,7 @@ import { Divider } from "antd";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createFileName, useScreenshot } from "use-react-screenshot";
-import { CardDetail, Header } from "../../component";
+import { CardDetail, Header, OrderDrawer } from "../../component";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks";
 import { useGetOrder } from "../OrderDetail/hooks/index.hooks";
 import ActionArea from "./component/ActionArea";
@@ -11,6 +11,7 @@ import "./style.scss";
 
 const OrderDetail = () => {
   const [items, setItems] = useState([]);
+  const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const navigate = useNavigate();
   const orderId = window.location.pathname.split("/")[2];
   const { data: orderData, isSuccess } = useGetOrder({ orderId });
@@ -45,9 +46,7 @@ const OrderDetail = () => {
       let _items = [];
       content.ptcg_pack_detail.map((item) =>
         _items.push({
-          card_id: item.card_id,
-          image: item.ptcg_card.image,
-          card_name: item.ptcg_card.card_name,
+          ...item.ptcg_card,
           quota: item.quota,
           amount: item.amount,
           comment: item.comment,
@@ -63,9 +62,8 @@ const OrderDetail = () => {
         extra={true}
         toPage={"/order"}
         orderId={orderId}
-        items={items}
-        galleriesItems={galleriesItems}
         orderData={orderData?.content}
+        setOpenOrderDrawer={setOpenOrderDrawer}
       />
       <Divider style={{ margin: 0 }} />
       {/* <img style={{ width: "200px" }} src={image} alt={"ScreenShot"} /> */}
@@ -78,6 +76,13 @@ const OrderDetail = () => {
         />
       </div>
       <ActionArea getImage={getImage} />
+      <OrderDrawer
+        openOrderDrawer={openOrderDrawer}
+        setOpenOrderDrawer={setOpenOrderDrawer}
+        items={items}
+        galleriesItems={galleriesItems}
+        _orderData={orderData}
+      />
     </div>
   );
 };

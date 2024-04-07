@@ -19,7 +19,6 @@ const SignUp = () => {
 
   const handleSubmit = async () => {
     const params = form.getFieldsValue();
-    console.log(params);
     signUp(
       { ...params, channel: "Local" },
       {

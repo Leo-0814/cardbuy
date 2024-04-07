@@ -1,3 +1,4 @@
+import { Dialog } from "antd-mobile";
 import { copyText } from "../../../../plugins/common";
 import styles from "./style.module.scss";
 
@@ -6,10 +7,24 @@ const ActionArea = ({ getImage = () => {} }) => {
     {
       image: "/images/facebook.png",
       name: "Facebook",
+      onClick: () => {
+        Dialog.alert({
+          title: "提示",
+          content: "近期更新",
+          closeOnMaskClick: true,
+        });
+      },
     },
     {
       image: "/images/line.png",
       name: "LINE",
+      onClick: () => {
+        Dialog.alert({
+          title: "提示",
+          content: "近期更新",
+          closeOnMaskClick: true,
+        });
+      },
     },
     {
       image: "/images/copy_link.png",
@@ -23,11 +38,24 @@ const ActionArea = ({ getImage = () => {} }) => {
       image: "/images/photo_catch.png",
       name: "擷取畫面",
       //TODO
-      onClick: getImage,
+      onClick: () => {
+        Dialog.alert({
+          title: "提示",
+          content: "近期更新",
+          closeOnMaskClick: true,
+        });
+      },
     },
     {
       image: "/images/more.png",
       name: "更多",
+      onClick: () => {
+        Dialog.alert({
+          title: "提示",
+          content: "近期更新",
+          closeOnMaskClick: true,
+        });
+      },
     },
   ];
   return (
