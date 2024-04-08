@@ -1,36 +1,40 @@
 import { Dialog } from "antd-mobile";
+import { FacebookShareButton, LineShareButton } from "react-share";
+import { PRODUCTION_DOMAIN, PROTOCOL } from "../../../../config";
 import { copyText } from "../../../../plugins/common";
 import styles from "./style.module.scss";
 
 const ActionArea = ({ getImage = () => {} }) => {
+  const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
   const ACTION_BUTTONS = [
     {
       image: "/images/facebook.png",
       name: "Facebook",
-      onClick: () => {
-        Dialog.alert({
-          title: "提示",
-          content: "近期更新",
-          closeOnMaskClick: true,
-        });
-      },
+      onClick: () => {},
+      customBtn: (children) => (
+        <FacebookShareButton
+          url={path}
+          className={styles.actionBtn}
+          key="facebook"
+        >
+          {children}
+        </FacebookShareButton>
+      ),
     },
     {
       image: "/images/line.png",
       name: "LINE",
-      onClick: () => {
-        Dialog.alert({
-          title: "提示",
-          content: "近期更新",
-          closeOnMaskClick: true,
-        });
-      },
+      onClick: () => {},
+      customBtn: (children) => (
+        <LineShareButton url={path} className={styles.actionBtn} key="line">
+          {children}
+        </LineShareButton>
+      ),
     },
     {
       image: "/images/copy_link.png",
       name: "複製連結",
       onClick: () => {
-        const path = window.location.href;
         copyText(path);
       },
     },
@@ -62,20 +66,33 @@ const ActionArea = ({ getImage = () => {} }) => {
     <div className={styles.actionArea}>
       <div className={styles.container}>
         {ACTION_BUTTONS.map((item, index) => {
-          return (
-            <div
-              key={index}
-              className={styles.actionBtn}
-              onClick={() => item.onClick()}
-            >
-              <img
-                className={styles.actionBtnImg}
-                src={item.image}
-                alt={item.name}
-              />
-              <span className={styles.actionBtnName}>{item.name}</span>
-            </div>
-          );
+          if (item.customBtn) {
+            return item.customBtn(
+              <>
+                <img
+                  className={styles.actionBtnImg}
+                  src={item.image}
+                  alt={item.name}
+                />
+                <span className={styles.actionBtnName}>{item.name}</span>
+              </>
+            );
+          } else {
+            return (
+              <div
+                key={index}
+                className={styles.actionBtn}
+                onClick={() => item.onClick()}
+              >
+                <img
+                  className={styles.actionBtnImg}
+                  src={item.image}
+                  alt={item.name}
+                />
+                <span className={styles.actionBtnName}>{item.name}</span>
+              </div>
+            );
+          }
         })}
       </div>
     </div>

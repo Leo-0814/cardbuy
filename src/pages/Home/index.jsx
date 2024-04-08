@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
-import { CardSelectArea, Header, Search } from "./component";
+import { CardSelectArea, FilterDrawer, Header, Search } from "./component";
 import CardList from "./component/CardList/index.jsx";
 import styles from "./style.module.scss";
 
@@ -16,7 +16,6 @@ const Home = () => {
   const [cardSelect, setCardSelect] = useState([]);
   const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
   const [openHotRender, setOpenHotRender] = useState(false);
-
   const { data: galleriesItems } = useGetCardSeries();
 
   const handleRemoveCard = (id) => {
@@ -29,11 +28,9 @@ const Home = () => {
         setSearchValue={setSearchValue}
         localSearchValue={localSearchValue}
         setLocalSearchValue={setLocalSearchValue}
-        galleriesItems={galleriesItems}
-        openFilterDrawer={openFilterDrawer}
-        setOpenFilterDrawer={setOpenFilterDrawer}
         openHotRender={openHotRender}
         setOpenHotRender={setOpenHotRender}
+        setOpenFilterDrawer={setOpenFilterDrawer}
       />
       <CardList
         searchValue={searchValue}
@@ -41,12 +38,21 @@ const Home = () => {
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}
         openFilterDrawer={openFilterDrawer}
+        setOpenFilterDrawer={setOpenFilterDrawer}
         openHotRender={openHotRender}
       />
       <CardSelectArea
         cardSelect={cardSelect}
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}
+        galleriesItems={galleriesItems}
+      />
+      <FilterDrawer
+        openFilterDrawer={openFilterDrawer}
+        setOpenFilterDrawer={setOpenFilterDrawer}
+        setSearchValue={setSearchValue}
+        localSearchValue={localSearchValue}
+        setLocalSearchValue={setLocalSearchValue}
         galleriesItems={galleriesItems}
       />
     </div>

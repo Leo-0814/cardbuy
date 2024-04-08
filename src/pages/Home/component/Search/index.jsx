@@ -3,7 +3,6 @@ import { Input } from "antd";
 import _ from "lodash";
 import { useCallback } from "react";
 import { useGetCardHot } from "../../hooks/index.hooks";
-import FilterDrawer from "../FilterDrawer";
 import HotRender from "../HotRender";
 import styles from "./style.module.scss";
 
@@ -11,11 +10,9 @@ const Search = ({
   setSearchValue,
   localSearchValue,
   setLocalSearchValue,
-  galleriesItems,
-  openFilterDrawer,
-  setOpenFilterDrawer,
   openHotRender,
   setOpenHotRender,
+  setOpenFilterDrawer,
 }) => {
   const { data: hotItems } = useGetCardHot();
   const handleSearch = useCallback(
@@ -73,14 +70,6 @@ const Search = ({
           setOpenHotRender={setOpenHotRender}
         />
       </div>
-      <FilterDrawer
-        openFilterDrawer={openFilterDrawer}
-        setOpenFilterDrawer={setOpenFilterDrawer}
-        setSearchValue={setSearchValue}
-        localSearchValue={localSearchValue}
-        setLocalSearchValue={setLocalSearchValue}
-        galleriesItems={galleriesItems}
-      />
     </div>
   );
 };

@@ -170,6 +170,8 @@ const Login = () => {
                         alt="google"
                         style={{
                           marginRight: "15px",
+                          width: "24px",
+                          height: "24px",
                         }}
                       />
                       <div style={{ flexGrow: 1, textAlign: "center" }}>

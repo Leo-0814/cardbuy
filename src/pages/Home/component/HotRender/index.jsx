@@ -1,4 +1,6 @@
 import { Divider } from "antd";
+import _ from "lodash";
+import { useCallback } from "react";
 import styles from "./style.module.scss";
 
 const HotRender = ({
@@ -7,19 +9,26 @@ const HotRender = ({
   setLocalSearchValue = () => {},
   setOpenHotRender = () => {},
 }) => {
+  const handleSearch = useCallback(
+    _.debounce(
+      (val) => {
+        setSearchValue((prev) => {
+          return { ...prev, card_name: val };
+        });
+      },
+      [1000],
+      { leading: false }
+    ),
+    []
+  );
   const handleClick = (item) => {
-    setSearchValue((prev) => {
-      return {
-        ...prev,
-        card_name: item.value,
-      };
-    });
     setLocalSearchValue((prev) => {
       return {
         ...prev,
         card_name: item.value,
       };
     });
+    handleSearch(item.value);
     setOpenHotRender(false);
   };
   return (

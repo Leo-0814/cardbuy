@@ -1,5 +1,5 @@
 import { Spin } from "antd";
-import { Dialog, ErrorBlock } from "antd-mobile";
+import { Dialog, ErrorBlock, Footer } from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
 import "react-photo-view/dist/react-photo-view.css";
 import { ListSkeleton } from "../../../../component";
@@ -14,6 +14,7 @@ const CardList = ({
   setCardSelect,
   handleRemoveCard,
   openFilterDrawer,
+  setOpenFilterDrawer,
   openHotRender,
 }) => {
   const [showPrev, setShowPrev] = useState(false);
@@ -148,6 +149,12 @@ const CardList = ({
           </div>
         )}
         {!cardSearchData?.pages[0] && <ErrorBlock status="empty" />}
+        {cardSearchData?.pages[0] && !hasNextPage && (
+          <Footer
+            label="没有更多了"
+            style={{ backgroundColor: "var(--homeBg)" }}
+          ></Footer>
+        )}
         <div
           ref={observer}
           className={styles.loadingContainer}
