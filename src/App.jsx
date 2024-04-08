@@ -1,13 +1,13 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ConfigProvider } from "antd";
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
 import FontSetting from "./component/FontSetting";
 import { GOOGLE_CLIENT_ID } from "./config";
-import { LoginContextProvider, useLogin } from "./context/LoginContext";
-import { Home, Login, Order, OrderDetail, SignUp } from "./pages";
+import Context from "./context";
+import { useLogin } from "./context/LoginContext";
 import "./plugins/i18n";
+import RouterRender from "./router";
 
 function App() {
   // const navigate = useNavigate();
@@ -37,18 +37,10 @@ function App() {
         }}
       >
         <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
-          <BrowserRouter>
-            <LoginContextProvider>
-              <FontSetting />
-              <Routes>
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<SignUp />} />
-                <Route path="/order" element={<Order />} />
-                <Route path="/order/:id" element={<OrderDetail />} />
-                <Route path="*" element={<Home />} />
-              </Routes>
-            </LoginContextProvider>
-          </BrowserRouter>
+          <Context>
+            <FontSetting />
+            <RouterRender />
+          </Context>
         </GoogleOAuthProvider>
       </ConfigProvider>
     </div>

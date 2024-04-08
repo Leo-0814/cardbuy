@@ -25,7 +25,7 @@ const Header = ({
       ? [
           {
             key: "copy",
-            text: "複製",
+            text: "複製訂單",
             onClick: () => {
               setOpenOrderDrawer(true);
             },
@@ -74,7 +74,7 @@ const Header = ({
       : [
           {
             key: "copy",
-            text: "複製",
+            text: "複製訂單",
             onClick: () => {
               setOpenOrderDrawer(true);
             },
