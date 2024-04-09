@@ -1,9 +1,11 @@
 import {
   CaretRightOutlined,
+  CloseOutlined,
   MinusOutlined,
   PlusOutlined,
 } from "@ant-design/icons";
 import { Form, Input, InputNumber, Radio } from "antd";
+import { Dialog } from "antd-mobile";
 import {
   energyItems,
   energyList,
@@ -13,7 +15,7 @@ import { typeItems } from "../../pages/Home/enumeration/typeItemsEnum";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Step0 = ({ items, galleriesItems, form, orderData }) => {
+const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
   const findEnum = (targetName, targetEnum, type = "") => {
     if (type === "energy") {
       const target = energyList.filter((item) => item.name === targetName);
@@ -33,6 +35,31 @@ const Step0 = ({ items, galleriesItems, form, orderData }) => {
     const currentValue = form?.getFieldValue(targetName);
     if (currentValue <= 1) return;
     form?.setFieldValue(targetName, currentValue - 1);
+  };
+  const handleRemoveItem = (item) => {
+    Dialog.show({
+      title: "提示",
+      content: "確認移除項目？",
+      closeOnAction: true,
+      closeOnMaskClick: true,
+      actions: [
+        [
+          {
+            key: "cancel",
+            text: "取消",
+          },
+          {
+            key: "confirm",
+            text: "確認",
+            onClick: () => {
+              setItems((prev) =>
+                prev.filter((_item) => _item.card_id !== item.card_id)
+              );
+            },
+          },
+        ],
+      ],
+    });
   };
   return (
     <>
@@ -151,6 +178,12 @@ const Step0 = ({ items, galleriesItems, form, orderData }) => {
                       <PlusOutlined style={{ fontSize: "16px" }} />
                     </div>
                   </div>
+                  {items.length >= 2 && (
+                    <CloseOutlined
+                      className={styles.closeBtn}
+                      onClick={() => handleRemoveItem(item)}
+                    />
+                  )}
                 </div>
               </div>
             );

@@ -2,12 +2,14 @@ import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Dialog } from "antd-mobile";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { OrderDrawer } from "../../../../component";
 import { useLogin } from "../../../../context/LoginContext";
 import styles from "./style.module.scss";
 
-const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
-  const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
+const CardSelectArea = ({
+  cardSelect,
+  handleRemoveCard,
+  setOpenOrderDrawer,
+}) => {
   const [showSelectCard, setShowSelectCard] = useState(false);
   const { isLogin } = useLogin();
   const navigate = useNavigate();
@@ -113,12 +115,6 @@ const CardSelectArea = ({ cardSelect, handleRemoveCard, galleriesItems }) => {
           </div>
         </div>
       </div>
-      <OrderDrawer
-        openOrderDrawer={openOrderDrawer}
-        setOpenOrderDrawer={setOpenOrderDrawer}
-        items={cardSelect}
-        galleriesItems={galleriesItems}
-      />
     </>
   );
 };

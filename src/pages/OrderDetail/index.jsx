@@ -11,6 +11,7 @@ import "./style.scss";
 
 const OrderDetail = () => {
   const [items, setItems] = useState([]);
+  const [copyItems, setCopyItems] = useState([]);
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const navigate = useNavigate();
   const orderId = window.location.pathname.split("/")[2];
@@ -64,6 +65,8 @@ const OrderDetail = () => {
         orderId={orderId}
         orderData={orderData?.content}
         setOpenOrderDrawer={setOpenOrderDrawer}
+        items={items}
+        setCopyItems={setCopyItems}
       />
       <Divider style={{ margin: 0 }} />
       {/* <img style={{ width: "200px" }} src={image} alt={"ScreenShot"} /> */}
@@ -79,9 +82,10 @@ const OrderDetail = () => {
       <OrderDrawer
         openOrderDrawer={openOrderDrawer}
         setOpenOrderDrawer={setOpenOrderDrawer}
-        items={items}
+        items={copyItems}
+        setItems={setCopyItems}
         galleriesItems={galleriesItems}
-        _orderData={orderData}
+        orderData={orderData}
       />
     </div>
   );

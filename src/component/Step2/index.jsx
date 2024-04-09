@@ -5,7 +5,7 @@ import { copyText } from "../../plugins/common";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Step2 = ({ orderData }) => {
+const Step2 = ({ resOrderData }) => {
   const navigate = useNavigate();
   return (
     <Result
@@ -19,9 +19,9 @@ const Step2 = ({ orderData }) => {
             訂單網址 :{" "}
             <span
               className={styles.orderUrl}
-              onClick={(e) => copyText(orderData.shortUrl)}
+              onClick={(e) => copyText(resOrderData.shortUrl)}
             >
-              {orderData.shortUrl}
+              {resOrderData.shortUrl}
               <CopyOutlined />
             </span>
           </div>
@@ -29,9 +29,9 @@ const Step2 = ({ orderData }) => {
             訂單編號 :{" "}
             <span
               className={styles.orderNumber}
-              onClick={(e) => copyText(orderData.packId)}
+              onClick={(e) => copyText(resOrderData.packId)}
             >
-              {orderData.packId}
+              {resOrderData.packId}
               <CopyOutlined />
             </span>
           </div>
@@ -41,7 +41,7 @@ const Step2 = ({ orderData }) => {
         <div
           className={styles.btn}
           onClick={() => {
-            navigate(`/order/${orderData.packId}`);
+            navigate(`/order/${resOrderData.packId}`);
             window.location.reload();
           }}
         >

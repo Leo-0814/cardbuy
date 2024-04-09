@@ -15,6 +15,8 @@ const Header = ({
   orderId,
   orderData,
   setOpenOrderDrawer,
+  items,
+  setCopyItems,
 }) => {
   const { isLogin } = useLogin();
   const navigate = useNavigate();
@@ -27,6 +29,7 @@ const Header = ({
             key: "copy",
             text: "複製訂單",
             onClick: () => {
+              setCopyItems(items);
               setOpenOrderDrawer(true);
             },
           },
@@ -55,6 +58,7 @@ const Header = ({
                               { orderId },
                               {
                                 onSuccess: (data) => {
+                                  queryClient.clear();
                                   navigate("/order");
                                 },
                               }

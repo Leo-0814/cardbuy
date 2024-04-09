@@ -24,6 +24,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    position: relative;
     .leftContainer {
       height: 90px;
       display: flex;
@@ -126,6 +127,11 @@
         justify-content: center;
         align-items: center;
       }
+    }
+    .closeBtn {
+      position: absolute;
+      right: 12px;
+      top: 8px;
     }
   }
 }

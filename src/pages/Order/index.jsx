@@ -1,7 +1,6 @@
 import { Header } from "../../component";
 import OrderList from "./component/OrderList";
 import styles from "./style.module.scss";
-import "./style.scss";
 
 const Order = () => {
   return (

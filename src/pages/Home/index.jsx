@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { OrderDrawer } from "../../component/index.js";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
 import { CardSelectArea, FilterDrawer, Header, Search } from "./component";
 import CardList from "./component/CardList/index.jsx";
@@ -15,6 +16,7 @@ const Home = () => {
   const [localSearchValue, setLocalSearchValue] = useState(searchValue);
   const [cardSelect, setCardSelect] = useState([]);
   const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
+  const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [openHotRender, setOpenHotRender] = useState(false);
   const { data: galleriesItems } = useGetCardSeries();
 
@@ -38,14 +40,13 @@ const Home = () => {
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}
         openFilterDrawer={openFilterDrawer}
-        setOpenFilterDrawer={setOpenFilterDrawer}
         openHotRender={openHotRender}
       />
       <CardSelectArea
         cardSelect={cardSelect}
         setCardSelect={setCardSelect}
         handleRemoveCard={handleRemoveCard}
-        galleriesItems={galleriesItems}
+        setOpenOrderDrawer={setOpenOrderDrawer}
       />
       <FilterDrawer
         openFilterDrawer={openFilterDrawer}
@@ -53,6 +54,13 @@ const Home = () => {
         setSearchValue={setSearchValue}
         localSearchValue={localSearchValue}
         setLocalSearchValue={setLocalSearchValue}
+        galleriesItems={galleriesItems}
+      />
+      <OrderDrawer
+        openOrderDrawer={openOrderDrawer}
+        setOpenOrderDrawer={setOpenOrderDrawer}
+        items={cardSelect}
+        setItems={setCardSelect}
         galleriesItems={galleriesItems}
       />
     </div>

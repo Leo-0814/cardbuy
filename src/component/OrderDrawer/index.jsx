@@ -1,5 +1,7 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
 import { Drawer, Form, Steps } from "antd";
+import { DotLoading } from "antd-mobile";
+import clsx from "clsx";
 import { useState } from "react";
 import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
 import { userData } from "../../plugins/localStorage";
@@ -13,14 +15,15 @@ const OrderDrawer = ({
   openOrderDrawer,
   setOpenOrderDrawer,
   items,
+  setItems,
   galleriesItems,
-  _orderData,
+  orderData,
 }) => {
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState({});
-  const [orderData, setOrderData] = useState("");
+  const [resOrderData, setResOrderData] = useState("");
   const [form] = Form.useForm();
-  const { mutate: packOrder } = usePackOrder();
+  const { mutate: packOrder, isPending } = usePackOrder();
   const stepItems = [
     {
       title: "編輯",
@@ -87,7 +90,7 @@ const OrderDrawer = ({
       {
         onSuccess: (data) => {
           setStep(2);
-          setOrderData(data);
+          setResOrderData(data);
         },
         onError: (error) => {
           console.log("pack order", error);
@@ -98,7 +101,7 @@ const OrderDrawer = ({
 
   const handleClickNext = async () => {
     if (step === 1) {
-      onFinish();
+      if (!isPending) onFinish();
       return;
     }
     setStep((prev) => prev + 1);
@@ -145,20 +148,30 @@ const OrderDrawer = ({
           {step === 0 ? (
             <Step0
               items={items}
+              setItems={setItems}
               galleriesItems={galleriesItems}
               form={form}
-              orderData={_orderData}
+              orderData={orderData?.content}
             />
           ) : step === 1 ? (
             <Step1 items={items} fieldsValue={fields} />
           ) : (
-            <Step2 orderData={orderData} />
+            <Step2 resOrderData={resOrderData} />
           )}
         </Form>
         {step === 0 || step === 1 ? (
           <div className={styles.submitBtn} onClick={handleClickNext}>
-            <div className={styles.btnText}>
-              {step === 0 ? "下一步" : "確認，成立訂單"}
+            <div
+              className={clsx(styles.btnText, { [styles.disabled]: isPending })}
+            >
+              {step === 0 ? (
+                "下一步"
+              ) : (
+                <span>
+                  確認，成立訂單
+                  {isPending && <DotLoading color="var(--white)" />}
+                </span>
+              )}
             </div>
           </div>
         ) : (

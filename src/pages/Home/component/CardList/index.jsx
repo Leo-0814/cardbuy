@@ -1,9 +1,7 @@
-import { Spin } from "antd";
-import { Dialog, ErrorBlock, Footer } from "antd-mobile";
+import { Dialog, DotLoading, ErrorBlock, Footer } from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-photo-view/dist/react-photo-view.css";
-import { ListSkeleton } from "../../../../component";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
 import { useGetCardSearch } from "../../hooks/index.hooks";
 import PreviewCard from "../PreviewCard";
@@ -15,7 +13,6 @@ const CardList = ({
   setCardSelect,
   handleRemoveCard,
   openFilterDrawer,
-  setOpenFilterDrawer,
   openHotRender,
 }) => {
   const [showPrev, setShowPrev] = useState(false);
@@ -108,60 +105,69 @@ const CardList = ({
           </div>
         </div>
         {isCardSearchLoading ? (
-          <ListSkeleton containerStyle={{ padding: "16px 0" }} />
-        ) : (
-          <div className={styles.cardArea}>
-            {cardSearchData?.pages?.map((perPageData, pageIndex) => {
-              return perPageData?.data?.map((card, index) => {
-                return (
-                  <div
-                    className={styles.card}
-                    key={index}
-                    onClick={() => {
-                      isSelected(card.card_id)
-                        ? handleRemoveCard(card.card_id)
-                        : handleAddCard(card);
-                    }}
-                  >
-                    <div className={styles.cardImgArea}>
-                      <LazyLoadImage
-                        className={styles.cardImg}
-                        src={card.image}
-                        alt={card.card_name}
-                      />
-                      <div
-                        className={`${styles.cardMask} ${
-                          isSelected(card.card_id) && styles.selected
-                        }`}
-                      >
-                        <span className={styles.cardMaskText}>已選擇</span>
-                      </div>
-                    </div>
-                    <img
-                      className={styles.magnifier}
-                      src={`/images/magnifier.png`}
-                      alt="magnifier"
-                      onClick={(e) => handleClickPreview(e, card.image)}
-                    />
-                  </div>
-                );
-              });
-            })}
+          <div style={{ textAlign: "center", padding: "20px" }}>
+            <DotLoading />
+            <span>加載中</span>
           </div>
-        )}
-        {!cardSearchData?.pages[0] && <ErrorBlock status="empty" />}
-        {cardSearchData?.pages[0] && !hasNextPage && (
-          <Footer
-            label="没有更多了"
-            style={{ backgroundColor: "var(--homeBg)" }}
-          ></Footer>
+        ) : !cardSearchData?.pages[0] ? (
+          <ErrorBlock status="empty" />
+        ) : (
+          <>
+            <div className={styles.cardArea}>
+              {cardSearchData?.pages?.map((perPageData, pageIndex) => {
+                return perPageData?.data?.map((card, index) => {
+                  return (
+                    <div
+                      className={styles.card}
+                      key={index}
+                      onClick={() => {
+                        isSelected(card.card_id)
+                          ? handleRemoveCard(card.card_id)
+                          : handleAddCard(card);
+                      }}
+                    >
+                      <div className={styles.cardImgArea}>
+                        <LazyLoadImage
+                          className={styles.cardImg}
+                          src={card.image}
+                          alt={card.card_name}
+                        />
+                        <div
+                          className={`${styles.cardMask} ${
+                            isSelected(card.card_id) && styles.selected
+                          }`}
+                        >
+                          <span className={styles.cardMaskText}>已選擇</span>
+                        </div>
+                      </div>
+                      <img
+                        className={styles.magnifier}
+                        src={`/images/magnifier.png`}
+                        alt="magnifier"
+                        onClick={(e) => handleClickPreview(e, card.image)}
+                      />
+                    </div>
+                  );
+                });
+              })}
+            </div>
+            {!hasNextPage && (
+              <Footer
+                label="没有更多了"
+                style={{ backgroundColor: "var(--homeBg)" }}
+              ></Footer>
+            )}
+          </>
         )}
         <div
           ref={observer}
           className={styles.loadingContainer}
           style={{ display: hasNextPage ? "flex" : "none" }}
         >
-          <Spin />
+          <div style={{ textAlign: "center" }}>
+            <DotLoading />
+            <span>加載中</span>
+          </div>
         </div>
       </div>
       <PreviewCard
