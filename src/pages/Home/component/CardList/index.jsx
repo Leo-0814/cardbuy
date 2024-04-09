@@ -1,6 +1,7 @@
 import { Spin } from "antd";
 import { Dialog, ErrorBlock, Footer } from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-photo-view/dist/react-photo-view.css";
 import { ListSkeleton } from "../../../../component";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
@@ -123,7 +124,7 @@ const CardList = ({
                     }}
                   >
                     <div className={styles.cardImgArea}>
-                      <img
+                      <LazyLoadImage
                         className={styles.cardImg}
                         src={card.image}
                         alt={card.card_name}
