@@ -29,7 +29,6 @@ function App() {
       ua = navigator.userAgent.toLowerCase();
     let isLineApp = u.indexOf("Line") > -1 ? true : false; // Line 內建瀏覽器
     let isFbApp = u.indexOf("FBAV") > -1 ? true : false; // FB App 內建瀏覽器
-    console.log(u, isLineApp, isFbApp);
 
     if (
       (isLineApp || isFbApp) &&

@@ -15,7 +15,5 @@ export const userData = () => {
   return data;
 };
 
-export const token = localStorage.getItem(localStorageKey.TOKEN);
-
 export const remember =
   localStorage.getItem(localStorageKey.REMEMBER) === "true" ? true : false;

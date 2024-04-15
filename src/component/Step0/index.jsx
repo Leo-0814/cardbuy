@@ -168,6 +168,8 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
                       >
                         <InputNumber
                           formatter={(value) => (!value ? 1 : value)}
+                          precision={0}
+                          parser={(value) => Math.abs(value)}
                         />
                       </Form.Item>
                     </div>

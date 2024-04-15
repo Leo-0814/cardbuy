@@ -27,31 +27,40 @@
     }
   }
   .data-describe {
-    .ant-input-affix-wrapper {
-      height: 22px;
-      border-color: var(--orderCardDescribe);
-      padding-right: 4px;
-      .ant-input {
-        &::placeholder {
-          font-size: 12px;
-          line-height: 12px;
-          color: var(--orderCardDescribe);
+    .ant-form-item-control-input {
+      min-height: unset;
+      .ant-form-item-control-input-content {
+        height: 22px;
+        .ant-input-affix-wrapper {
+          height: 22px;
+          border-color: var(--orderCardDescribe);
+          padding-right: 4px;
+          .ant-input {
+            &::placeholder {
+              font-size: 12px;
+              line-height: 12px;
+              color: var(--orderCardDescribe);
+            }
+          }
+          .ant-input-suffix {
+            font-size: 12px;
+          }
         }
-      }
-      .ant-input-suffix {
-        font-size: 12px;
       }
     }
   }
   .data-price {
-    .ant-input-number {
-      border: 0;
-      background-color: unset;
-      .ant-input-number-input {
-        height: 22px;
-        color: var(--danger6);
-        font-size: 20px;
-        padding: 0;
+    .ant-form-item-control-input {
+      height: 22px !important;
+      .ant-input-number {
+        border: 0;
+        background-color: unset;
+        .ant-input-number-input {
+          height: 22px;
+          color: var(--danger6);
+          font-size: 16px;
+          padding: 0;
+        }
       }
     }
   }

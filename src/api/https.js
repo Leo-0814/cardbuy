@@ -2,7 +2,7 @@ import { message } from "antd";
 import { Dialog } from "antd-mobile";
 import axios from "axios";
 import localStorageKey from "../enumerations/localStorageKey";
-import { token, userData } from "../plugins/localStorage";
+import { userData } from "../plugins/localStorage";
 import { logout } from "../plugins/logout";
 
 export const httpClient = axios.create({
@@ -39,6 +39,7 @@ httpClient.interceptors.response.use((response) => {
         content: "此訂單不存在",
         closeOnMaskClick: true,
         onClose: () => {
+          const token = localStorage.getItem(localStorageKey.TOKEN);
           if (!token || !userData()) {
             window.location.pathname = "/login";
           } else {

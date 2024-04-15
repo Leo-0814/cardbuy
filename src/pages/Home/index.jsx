@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { OrderDrawer } from "../../component/index.js";
+import localStorageKey from "../../enumerations/localStorageKey.js";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
 import { CardSelectArea, FilterDrawer, Header, Search } from "./component";
 import CardList from "./component/CardList/index.jsx";
@@ -14,7 +15,13 @@ const Home = () => {
     game_mark: [],
   });
   const [localSearchValue, setLocalSearchValue] = useState(searchValue);
-  const [cardSelect, setCardSelect] = useState([]);
+
+  const localStorageCardSelect = localStorage.getItem(
+    localStorageKey.CARD_SELECT
+  )
+    ? JSON.parse(localStorage.getItem(localStorageKey.CARD_SELECT))
+    : [];
+  const [cardSelect, setCardSelect] = useState(localStorageCardSelect);
   const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [openHotRender, setOpenHotRender] = useState(false);
@@ -23,6 +30,15 @@ const Home = () => {
   const handleRemoveCard = (id) => {
     return setCardSelect((prev) => prev.filter((card) => card.card_id !== id));
   };
+
+  useEffect(() => {
+    if (cardSelect) {
+      localStorage.setItem(
+        localStorageKey.CARD_SELECT,
+        JSON.stringify(cardSelect)
+      );
+    }
+  }, [cardSelect]);
   return (
     <div className={styles.home}>
       <Header />

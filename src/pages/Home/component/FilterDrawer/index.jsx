@@ -44,39 +44,6 @@ const FilterDrawer = ({
     setOpenFilterDrawer(false);
     setSearchValue(localSearchValue);
   };
-  const handleCheck = (checked, item) => {
-    const valueSet = (target, targetName) => {
-      if (checked) {
-        setLocalSearchValue((prev) => {
-          target.push(item.value);
-          return { ...prev };
-        });
-      } else {
-        setLocalSearchValue((prev) => {
-          return {
-            ...prev,
-            [targetName]: target.filter((_item) => _item !== item.value),
-          };
-        });
-      }
-    };
-    switch (item.name) {
-      case "type":
-        valueSet(localSearchValue.card_type, "card_type");
-        break;
-      case "energy":
-        valueSet(localSearchValue.energy_type, "energy_type");
-        break;
-      case "galleries":
-        valueSet(localSearchValue.galleries_id, "galleries_id");
-        break;
-      case "gameMark":
-        valueSet(localSearchValue.game_mark, "game_mark");
-        break;
-      default:
-        break;
-    }
-  };
   const handleClick = () => {
     setLocalSearchValue((prev) => {
       return {
@@ -145,9 +112,9 @@ const FilterDrawer = ({
       <InnerDrawer
         openDrawer={openInnerDrawer}
         setOpenDrawer={setOpenInnerDrawer}
-        onCheck={handleCheck}
         drawerItems={drawerItems}
         localSearchValue={localSearchValue}
+        setLocalSearchValue={setLocalSearchValue}
         title={title}
       />
     </>

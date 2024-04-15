@@ -13,7 +13,8 @@ const CardSelectArea = ({
   const [showSelectCard, setShowSelectCard] = useState(false);
   const { isLogin } = useLogin();
   const navigate = useNavigate();
-  const handleClick = () => {
+  const handleClickCart = (e) => {
+    e.stopPropagation();
     if (!isLogin) {
       Dialog.show({
         title: "提示",
@@ -55,6 +56,9 @@ const CardSelectArea = ({
         className={`${styles.container} ${
           showSelectCard && styles.showSelectCard
         }`}
+        onClick={(e) => {
+          if (!showSelectCard) setShowSelectCard(true);
+        }}
       >
         <div className={styles.header}>
           <div className={styles.leftContainer}>
@@ -65,7 +69,7 @@ const CardSelectArea = ({
                   ? "var(--cardSelectToggle-active)"
                   : "var(--cardSelectToggle)",
               }}
-              onClick={() => setShowSelectCard(!showSelectCard)}
+              onClick={(e) => setShowSelectCard(!showSelectCard)}
             >
               {showSelectCard ? (
                 <MinusOutlined
@@ -83,15 +87,10 @@ const CardSelectArea = ({
             className={styles.rightContainer}
             src={`/images/cart.png`}
             alt="cart"
-            onClick={handleClick}
+            onClick={(e) => handleClickCart(e)}
           />
         </div>
-        <div
-          className={styles.cardArea}
-          onClick={() => {
-            if (!showSelectCard) setShowSelectCard(true);
-          }}
-        >
+        <div className={styles.cardArea}>
           <div className={styles.cardList}>
             {cardSelect?.map((card) => {
               return (

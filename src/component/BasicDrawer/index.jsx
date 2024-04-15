@@ -16,7 +16,7 @@ const BasicDrawer = ({
   items,
   setItems = () => {},
   rightContainer,
-  onCheck,
+  onCheck = () => {},
   searchValue = {},
   setSearchValue = () => {},
   setLocalSearchValue = () => {},
@@ -62,12 +62,7 @@ const BasicDrawer = ({
           <RightOutlined style={{ color: "var(--text2)", fontSize: "14px" }} />
         );
       case "checkbox":
-        return (
-          <Checkbox
-            checked={isChecked(item)}
-            onChange={(e) => onCheck(e.target.checked, item)}
-          />
-        );
+        return <Checkbox checked={isChecked(item)} />;
       default:
         return null;
     }
@@ -97,10 +92,11 @@ const BasicDrawer = ({
             <div key={index}>
               <div
                 className={styles.container}
-                onClick={() => {
+                onClick={(e) => {
                   setOpen(true);
                   setItems(item.enum);
                   setTitle(item.displayName);
+                  onCheck(!isChecked(item), item);
                 }}
               >
                 <div
