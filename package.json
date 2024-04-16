@@ -16,6 +16,7 @@
     "antd-mobile": "^5.34.0",
     "axios": "^1.4.0",
     "buffer": "^6.0.3",
+    "canvas2image": "^1.0.5",
     "clipboard": "^2.0.11",
     "clsx": "^2.0.0",
     "firebase": "^10.3.1",
@@ -47,7 +48,6 @@
     "styled-components": "^6.0.4",
     "sweetalert2": "^11.7.20",
     "swiper": "^10.2.0",
-    "use-react-screenshot": "^4.0.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {

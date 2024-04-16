@@ -1,11 +1,19 @@
 import { Dialog } from "antd-mobile";
+import html2canvas from "html2canvas";
 import { FacebookShareButton, LineShareButton } from "react-share";
 import { PRODUCTION_DOMAIN, PROTOCOL } from "../../../../config";
+import Canvas2Image from "../../../../plugins/canvas2image";
 import { copyText } from "../../../../plugins/common";
 import styles from "./style.module.scss";
 
-const ActionArea = ({ getImage = () => {} }) => {
+const ActionArea = ({ node, orderId }) => {
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
+
+  const htmlToCanvas = () => {
+    html2canvas(node).then((canvas) => {
+      Canvas2Image.saveAsPNG(canvas, canvas.width, canvas.height, orderId);
+    });
+  };
   const ACTION_BUTTONS = [
     {
       image: "/images/facebook.png",
@@ -41,13 +49,8 @@ const ActionArea = ({ getImage = () => {} }) => {
     {
       image: "/images/photo_catch.png",
       name: "擷取畫面",
-      //TODO
       onClick: () => {
-        Dialog.alert({
-          title: "提示",
-          content: "近期更新",
-          closeOnMaskClick: true,
-        });
+        htmlToCanvas();
       },
     },
     {

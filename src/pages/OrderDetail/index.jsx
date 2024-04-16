@@ -1,7 +1,6 @@
 import { Divider } from "antd";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { createFileName, useScreenshot } from "use-react-screenshot";
 import { CardDetail, Header, OrderDrawer } from "../../component";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks";
 import { useGetOrder } from "../OrderDetail/hooks/index.hooks";
@@ -17,16 +16,7 @@ const OrderDetail = () => {
   const orderId = window.location.pathname.split("/")[2];
   const { data: orderData, isSuccess } = useGetOrder({ orderId });
   const { data: galleriesItems } = useGetCardSeries();
-
-  const ref = useRef(null);
-  const [image, takeScreenshot] = useScreenshot();
-  const download = (image, { name = "photo", extension = "png" } = {}) => {
-    const a = document.createElement("a");
-    a.href = image;
-    a.download = createFileName(extension, name);
-    a.click();
-  };
-  const getImage = () => takeScreenshot(ref.current).then(download);
+  const node = document.getElementById("node");
 
   const findValue = (title, item) => {
     switch (title) {
@@ -57,7 +47,7 @@ const OrderDetail = () => {
     }
   }, [isSuccess, orderData, navigate]);
   return (
-    <div className={styles.orderDetail} ref={ref}>
+    <div className={styles.orderDetail}>
       <Header
         title={`#${orderId}`}
         extra={true}
@@ -69,8 +59,7 @@ const OrderDetail = () => {
         setCopyItems={setCopyItems}
       />
       <Divider style={{ margin: 0 }} />
-      {/* <img style={{ width: "200px" }} src={image} alt={"ScreenShot"} /> */}
-      <div className={styles.cardDetailContainer}>
+      <div className={styles.cardDetailContainer} id="node">
         <CardDetail
           orderData={orderData?.content}
           showTotalArea={true}
@@ -78,7 +67,7 @@ const OrderDetail = () => {
           findValue={findValue}
         />
       </div>
-      <ActionArea getImage={getImage} />
+      <ActionArea node={node} orderId={orderId} />
       <OrderDrawer
         openOrderDrawer={openOrderDrawer}
         setOpenOrderDrawer={setOpenOrderDrawer}
