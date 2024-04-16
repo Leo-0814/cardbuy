@@ -10,7 +10,7 @@ const ActionArea = ({ node, orderId }) => {
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
 
   const htmlToCanvas = () => {
-    html2canvas(node).then((canvas) => {
+    html2canvas(node, { useCORS: true }).then((canvas) => {
       Canvas2Image.saveAsPNG(canvas, canvas.width, canvas.height, orderId);
     });
   };
