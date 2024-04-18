@@ -17,3 +17,25 @@ export const findTotalQuota = (order) => {
   );
   return totalQuota;
 };
+
+export const moneyFormat = (money) => {
+  if (!money) return;
+  if (typeof money === "number") {
+    money = money.toString();
+  }
+  let moneyArr = money.split("");
+  let quotient = Math.floor(moneyArr.length / 3);
+  let mod = Math.floor(moneyArr.length % 3);
+  if (moneyArr.length >= 4) {
+    if (mod > 0) {
+      for (let i = 0; i < quotient; i++) {
+        moneyArr.splice(mod + 4 * i, 0, ",");
+      }
+    } else {
+      for (let i = 0; i < quotient - 1; i++) {
+        moneyArr.splice(3 + 4 * i, 0, ",");
+      }
+    }
+  }
+  return moneyArr.join("");
+};

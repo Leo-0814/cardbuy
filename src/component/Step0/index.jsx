@@ -6,6 +6,7 @@ import {
 } from "@ant-design/icons";
 import { Form, Input, InputNumber, Radio } from "antd";
 import { Dialog } from "antd-mobile";
+import { TYPE } from "../../enumerations/type";
 import {
   energyItems,
   energyList,
@@ -66,7 +67,7 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
       <div className={`${styles.buyOrSellContainer} buy-sell-container`}>
         <Form.Item
           name="type"
-          initialValue={orderData ? (orderData.type === "buy" ? 0 : 1) : 0}
+          initialValue={orderData ? TYPE[orderData.type]?.checkValue : 0}
         >
           <Radio.Group>
             <Radio value={0}>收購</Radio>

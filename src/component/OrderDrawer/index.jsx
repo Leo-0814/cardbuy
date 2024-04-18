@@ -1,10 +1,10 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
 import { Drawer, Form, Steps } from "antd";
 import { DotLoading } from "antd-mobile";
-import clsx from "clsx";
 import { useState } from "react";
 import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
 import { userData } from "../../plugins/localStorage";
+import CustomBtn from "../CustomBtn";
 import Step0 from "../Step0";
 import Step1 from "../Step1";
 import Step2 from "../Step2";
@@ -160,20 +160,21 @@ const OrderDrawer = ({
           )}
         </Form>
         {step === 0 || step === 1 ? (
-          <div className={styles.submitBtn} onClick={handleClickNext}>
-            <div
-              className={clsx(styles.btnText, { [styles.disabled]: isPending })}
-            >
-              {step === 0 ? (
+          <CustomBtn
+            onClick={handleClickNext}
+            isPending={isPending}
+            style={{ backgroundColor: "var(--white)", marginTop: "-52px" }}
+            text={
+              step === 0 ? (
                 "下一步"
               ) : (
                 <span>
                   確認，成立訂單
                   {isPending && <DotLoading color="var(--white)" />}
                 </span>
-              )}
-            </div>
-          </div>
+              )
+            }
+          />
         ) : (
           ""
         )}

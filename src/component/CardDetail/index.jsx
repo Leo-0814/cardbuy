@@ -1,5 +1,6 @@
 import { Divider } from "antd-mobile";
-import { findTotalQuota } from "../../plugins/common";
+import { TYPE } from "../../enumerations/type";
+import { findTotalQuota, moneyFormat } from "../../plugins/common";
 import styles from "./style.module.scss";
 
 const CardDetail = ({
@@ -14,9 +15,13 @@ const CardDetail = ({
         <img
           className={styles.buySellImg}
           src={
-            orderData?.type === "buy" || orderData?.type === 0
-              ? "/images/buy.png"
-              : "/images/sell.png"
+            TYPE[
+              typeof orderData?.type === "string"
+                ? orderData?.type
+                : orderData?.type === 0
+                ? "buy"
+                : "sell"
+            ]?.img
           }
           alt={orderData?.type}
         />
@@ -63,7 +68,9 @@ const CardDetail = ({
                       <div className={styles.dataTitle}>
                         金額
                         <span className={styles.dataValue}>
-                          {findValue("price", item) * findValue("quota", item)}
+                          {moneyFormat(
+                            findValue("price", item) * findValue("quota", item)
+                          )}
                         </span>
                       </div>
                       <div className={styles.dataDescribe}>

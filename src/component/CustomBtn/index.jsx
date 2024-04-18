@@ -1,0 +1,14 @@
+import clsx from "clsx";
+import styles from "./style.module.scss";
+
+const CustomBtn = ({ onClick, isPending, text, style }) => {
+  return (
+    <div className={styles.submitBtn} onClick={onClick} style={style}>
+      <div className={clsx(styles.btnText, { [styles.disabled]: isPending })}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
+export default CustomBtn;

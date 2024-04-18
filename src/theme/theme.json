@@ -43,5 +43,10 @@
   "--cardSelectedCover": "rgba(0,0,0,0.6)",
   "--orderCardDescribe": "#FFA379",
   "--alpha1": "rgba(0, 0, 0, 0.10)",
-  "--actionAreaBg": "rgba(0, 0, 0,0.9)"
+  "--actionAreaBg": "rgba(0, 0, 0,0.9)",
+  "--orderPhotoBuyBg": "#514EEB",
+  "--orderPhotoSellBg": "#EB4E4E",
+  "--orderPhotoHeaderBuyBg": "#2B28B1",
+  "--orderPhotoHeaderSellBg": "#A71F1F",
+  "--orderPhotoCardCover": "#00000066"
 }

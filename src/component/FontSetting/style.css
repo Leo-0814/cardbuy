@@ -38,8 +38,17 @@
   font-stretch: normal;
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/NotoSansTC/Inter-Bold.ttf") format("truetype");
+  font-display: auto;
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: normal;
+}
+
 body {
-  font-family: PingFang-SC, -apple-system, BlinkMacSystemFont, "Segoe UI",
+  font-family: PingFang-SC, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
     "Helvetica Neue", sans-serif !important;
 }

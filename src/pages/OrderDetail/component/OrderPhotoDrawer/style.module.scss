@@ -1,0 +1,91 @@
+.container {
+  padding: 8px 12px;
+  .cardContainer {
+    padding: 8px 4px 0 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    .header {
+      padding: 2px 16px;
+      border-radius: 20px;
+      background-color: var(--orderPhotoTypeBg);
+      .type {
+        font-size: 26px;
+        font-weight: 500;
+        color: var(--white);
+      }
+    }
+    .cardList {
+      margin-top: 8px;
+      .card {
+        position: relative;
+        &::after {
+          content: "";
+          width: 100%;
+          height: 55%;
+          background-color: var(--orderPhotoCardCover);
+          border-radius: 0 0 4px 4px;
+          position: absolute;
+          z-index: 0;
+          left: 0;
+          top: 43%;
+        }
+        .image {
+          width: 100%;
+          position: relative;
+          border-radius: 4px;
+        }
+        .cardData {
+          position: absolute;
+          z-index: 1;
+          top: 45%;
+          width: 100%;
+          padding: 4px 0;
+          border-radius: 0 0 4px 4px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          .comment {
+            height: 15px;
+            font-size: 12px;
+            font-weight: 700;
+            position: relative;
+            font-family: "Inter";
+            color: var(--text5);
+            &::before {
+              content: attr(data-stroke);
+              position: absolute;
+              z-index: -1;
+              -webkit-text-stroke: 4px var(--white);
+              text-stroke: 4px var(--white);
+            }
+          }
+          .amount {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: "Inter";
+            color: var(--danger6);
+            &::before {
+              content: attr(data-stroke);
+              position: absolute;
+              z-index: -1;
+              -webkit-text-stroke: 4px var(--white);
+              text-stroke: 4px var(--white);
+            }
+          }
+          .quota {
+            color: var(--white);
+            font-size: 12px;
+            font-weight: 700;
+            font-family: "Inter";
+            border-radius: 100%;
+            line-height: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+      }
+    }
+  }
+}

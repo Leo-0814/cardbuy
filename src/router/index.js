@@ -37,7 +37,6 @@ const RouterRender = ({ router, match, showTransform }) => {
   const { changeLayout, changeNavType } = useContext(RouterContext);
 
   useEffect(() => {
-    // console.log(location);
     changeLayout(findRouteConfig(location.pathname)?.layout);
     changeNavType(findRouteConfig(location.pathname)?.navType);
   }, [location]);

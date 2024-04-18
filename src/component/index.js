@@ -1,5 +1,6 @@
 import BasicDrawer from "./BasicDrawer";
 import CardDetail from "./CardDetail";
+import CustomBtn from "./CustomBtn";
 import Header from "./Header";
 import ListSkeleton from "./ListSkeleton";
 import OrderDrawer from "./OrderDrawer";
@@ -10,6 +11,7 @@ import Step2 from "./Step2";
 export {
   BasicDrawer,
   CardDetail,
+  CustomBtn,
   Header,
   ListSkeleton,
   OrderDrawer,

@@ -1,6 +1,7 @@
 import { DotLoading, ErrorBlock, List } from "antd-mobile";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { TYPE } from "../../../../enumerations/type";
 import { findTotalQuota } from "../../../../plugins/common";
 import { useGetOrderList } from "../../hooks/index.hooks";
 import styles from "./style.module.scss";
@@ -70,11 +71,7 @@ const OrderList = () => {
                     <div className={styles.buySell}>
                       <img
                         className={styles.buySellImg}
-                        src={
-                          item?.type === "buy"
-                            ? "/images/buy.png"
-                            : "/images/sell.png"
-                        }
+                        src={TYPE[item?.type]?.img}
                         alt={data?.content?.type}
                       />
                     </div>
