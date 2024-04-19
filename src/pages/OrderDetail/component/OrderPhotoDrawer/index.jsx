@@ -1,5 +1,5 @@
 import { Drawer } from "antd";
-import { Grid } from "antd-mobile";
+import { DotLoading, Grid } from "antd-mobile";
 import { Header } from "../../../../component";
 import { TYPE } from "../../../../enumerations/type";
 import { moneyFormat } from "../../../../plugins/common";
@@ -13,6 +13,8 @@ const OrderPhotoDrawer = ({
   items = [],
   type,
   onClick,
+  loading,
+  setLoading,
 }) => {
   const renderPhoto = () => {
     let result = [];
@@ -22,7 +24,7 @@ const OrderPhotoDrawer = ({
         _items.push({ ..._items[_items.length - 1], disable: true });
       }
       result.push(
-        <div className={styles.container} id="node">
+        <div className={styles.container} id="node" key={i}>
           <div
             className={styles.cardContainer}
             style={{ backgroundColor: TYPE[type]?.bgColor }}
@@ -64,7 +66,9 @@ const OrderPhotoDrawer = ({
                             className={styles.quota}
                             style={{ backgroundColor: TYPE[type]?.bgColor }}
                           >
-                            {item.quota}
+                            <div className={styles.quotaValue}>
+                              {item.quota}
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -93,11 +97,15 @@ const OrderPhotoDrawer = ({
         drawer={true}
         setOpenOrderPhotoDrawer={setOpenOrderPhotoDrawer}
       />
-      {renderPhoto()}
+      <div className={styles.drawerBody}>{renderPhoto()}</div>
       <ActionArea
-        text="下載圖片"
+        text={
+          <span>下載圖片{loading && <DotLoading color="var(--white)" />}</span>
+        }
+        loading={loading}
         onClick={() => {
           const node = document.querySelectorAll("#node");
+          setLoading(true);
           onClick(node);
         }}
       />

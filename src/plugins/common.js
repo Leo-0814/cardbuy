@@ -19,7 +19,7 @@ export const findTotalQuota = (order) => {
 };
 
 export const moneyFormat = (money) => {
-  if (!money) return;
+  if (!money && money !== 0) return;
   if (typeof money === "number") {
     money = money.toString();
   }

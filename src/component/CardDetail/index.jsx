@@ -42,7 +42,7 @@ const CardDetail = ({
             <div className={styles.totalAmount}>
               <div className={styles.totalAmountTitle}>總金額</div>
               <div className={styles.totalAmountValue}>
-                {orderData?.pack_amount}
+                {moneyFormat(orderData?.pack_amount)}
               </div>
             </div>
           </div>

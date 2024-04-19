@@ -1,11 +1,13 @@
-import { Divider } from "antd";
+import { Divider, message } from "antd";
 import { Dialog } from "antd-mobile";
+import { saveAs } from "file-saver";
 import html2canvas from "html2canvas";
+import JSZip from "jszip";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FacebookShareButton, LineShareButton } from "react-share";
 import { CardDetail, Header, OrderDrawer } from "../../component";
-import { PRODUCTION_DOMAIN, PROTOCOL } from "../../config";
+import { NAME_DISPLAY, PRODUCTION_DOMAIN, PROTOCOL } from "../../config";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks";
 import Canvas2Image from "../../plugins/canvas2image";
 import { copyText } from "../../plugins/common";
@@ -20,6 +22,7 @@ const OrderDetail = () => {
   const [copyItems, setCopyItems] = useState([]);
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [openOrderPhotoDrawer, setOpenOrderPhotoDrawer] = useState(false);
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const orderId = window.location.pathname.split("/")[2];
   const { data: orderData, isSuccess } = useGetOrder({ orderId });
@@ -27,15 +30,62 @@ const OrderDetail = () => {
 
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
   const node = document.getElementById("node");
-  const htmlToCanvas = (_node) => {
+  const htmlToCanvas = async (_node) => {
+    const zip = new JSZip();
+    const date = new Date();
+    const day = date.getDate();
+    const hour = date.getHours();
+    const minute = date.getMinutes();
+    const second = date.getSeconds();
+    const filePreName = `${day}${hour}${minute}${second}`;
     for (let i = 0; i < _node.length; i++) {
-      html2canvas(_node[i], {
+      await html2canvas(_node[i], {
         useCORS: true,
-      }).then((canvas) => {
-        Canvas2Image.saveAsPNG(canvas, canvas.width, canvas.height, orderId);
+      }).then(async (canvas) => {
+        if (_node.length <= 0) return;
+        if (_node.length <= 1) {
+          Canvas2Image.saveAsPNG(canvas, canvas.width, canvas.height, orderId);
+          return;
+        }
+        const addToZip = () => {
+          return new Promise((resolve, reject) => {
+            canvas.toBlob((blobObj) => {
+              zip.file(`${filePreName}${orderId}_${i + 1}.png`, blobObj);
+              resolve();
+            });
+          });
+        };
+        await addToZip();
       });
+      if (i === _node.length - 1 && _node.length !== 0) {
+        message.success("下載完成");
+        setLoading(false);
+        if (_node.length >= 2) {
+          zip.generateAsync({ type: "blob" }).then((content) => {
+            saveAs(content, `${NAME_DISPLAY}_${orderId}.zip`);
+          });
+        }
+      }
     }
   };
+  // const getImage = (node) => {
+  //   htmlToImage
+  //     .toPng(node)
+  //     .then(function (dataUrl) {
+  //       var img = new Image();
+  //       img.src = dataUrl;
+  //       // document.body.appendChild(img);
+  //       console.log(node, dataUrl);
+  //       // const zip = new JSZip();
+  //       // zip.file("123.png", dataUrl);
+  //       // zip.generateAsync({ type: "blob" }).then((content) => {
+  //       //   FileSaver.saveAs(content, "222.zip");
+  //       // });
+  //     })
+  //     .catch(function (error) {
+  //       console.error("oops, something went wrong!", error);
+  //     });
+  // };
   const ACTION_BUTTONS = [
     {
       image: "/images/facebook.png",
@@ -160,6 +210,8 @@ const OrderDetail = () => {
         items={items}
         type={orderData?.content?.type}
         onClick={htmlToCanvas}
+        loading={loading}
+        setLoading={setLoading}
       />
     </div>
   );

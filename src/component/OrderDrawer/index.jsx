@@ -162,7 +162,7 @@ const OrderDrawer = ({
         {step === 0 || step === 1 ? (
           <CustomBtn
             onClick={handleClickNext}
-            isPending={isPending}
+            loading={isPending}
             style={{ backgroundColor: "var(--white)", marginTop: "-52px" }}
             text={
               step === 0 ? (
