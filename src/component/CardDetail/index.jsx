@@ -14,15 +14,7 @@ const CardDetail = ({
       <div className={styles.describe}>
         <img
           className={styles.buySellImg}
-          src={
-            TYPE[
-              typeof orderData?.type === "string"
-                ? orderData?.type
-                : orderData?.type === 0
-                ? "buy"
-                : "sell"
-            ]?.img
-          }
+          src={TYPE[orderData?.type]?.img}
           alt={orderData?.type}
         />
         <div className={styles.describeText}>
@@ -66,11 +58,9 @@ const CardDetail = ({
                         </span>
                       </div>
                       <div className={styles.dataTitle}>
-                        金額
+                        單價
                         <span className={styles.dataValue}>
-                          {moneyFormat(
-                            findValue("price", item) * findValue("quota", item)
-                          )}
+                          {moneyFormat(findValue("price", item))}
                         </span>
                       </div>
                       <div className={styles.dataDescribe}>

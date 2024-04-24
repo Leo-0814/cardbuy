@@ -15,8 +15,9 @@ const OrderPhotoDrawer = ({
   onClick,
   loading,
   setLoading,
+  orderData,
 }) => {
-  const renderPhoto = () => {
+  const renderMultiplePhoto = () => {
     let result = [];
     for (let i = 0; i < Math.ceil(items.length / 12); i++) {
       const _items = items.slice(i * 12, i * 12 + 12);
@@ -82,6 +83,87 @@ const OrderPhotoDrawer = ({
       );
     }
     return result;
+  };
+  const renderPhoto = () => {
+    return (
+      <div className={styles.container} id="node">
+        <div
+          className={styles.borderContainer}
+          style={{
+            background: `-webkit-linear-gradient(${TYPE[type]?.bgColor1},${TYPE[type]?.bgColor2})`,
+          }}
+        >
+          <div className={styles.cardContainer}>
+            <div className={styles.header}>
+              <div
+                className={styles.type}
+                style={{
+                  //TODO
+                  // background: `linear-gradient(${TYPE[type]?.headerTextColor1},${TYPE[type]?.headerTextColor2}) `,
+                  // backgroundClip: "text",
+                  color: TYPE[type]?.headerTextColor2,
+                }}
+              >
+                {TYPE[type]?.text}
+              </div>
+              <div className={styles.comment}>
+                {orderData?.content.pack_comment}
+              </div>
+            </div>
+            <div className={styles.cardList}>
+              <Grid columns={5} gap={[8, 0]}>
+                {items.map((item, index) => {
+                  return (
+                    <Grid.Item key={index}>
+                      <div className={styles.cardContainer}>
+                        <div className={styles.card}>
+                          <img
+                            className={styles.image}
+                            src={item.image}
+                            alt={item.card_name}
+                          />
+                          <div className={styles.cardData}>
+                            <div
+                              className={styles.comment}
+                              data-stroke={item.comment ? item.comment : ""}
+                              style={{ opacity: !item.comment && 0 }}
+                            >
+                              {item.comment}
+                            </div>
+                            <div
+                              className={styles.amount}
+                              data-stroke={
+                                moneyFormat(item.amount) !== "0"
+                                  ? moneyFormat(item.amount)
+                                  : ""
+                              }
+                              style={{ opacity: item.amount === "0" && 0 }}
+                            >
+                              {moneyFormat(item.amount)}
+                            </div>
+                            <div
+                              className={styles.quota}
+                              style={{
+                                background: `linear-gradient(${TYPE[type]?.bgColor1},${TYPE[type]?.bgColor2})`,
+                              }}
+                            >
+                              <div className={styles.quotaValue}>
+                                {item.quota}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className={styles.name}>{item.card_name}</div>
+                      </div>
+                    </Grid.Item>
+                  );
+                })}
+              </Grid>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   };
   return (
     <Drawer

@@ -1,5 +1,4 @@
 import { Divider, message } from "antd";
-import { Dialog } from "antd-mobile";
 import { saveAs } from "file-saver";
 import html2canvas from "html2canvas";
 import JSZip from "jszip";
@@ -29,7 +28,7 @@ const OrderDetail = () => {
   const { data: galleriesItems } = useGetCardSeries();
 
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
-  const node = document.getElementById("node");
+
   const htmlToCanvas = async (_node) => {
     const zip = new JSZip();
     const date = new Date();
@@ -44,18 +43,23 @@ const OrderDetail = () => {
       }).then(async (canvas) => {
         if (_node.length <= 0) return;
         if (_node.length <= 1) {
-          Canvas2Image.saveAsPNG(canvas, canvas.width, canvas.height, orderId);
+          Canvas2Image.saveAsPNG(
+            canvas,
+            canvas.width,
+            canvas.height,
+            `${filePreName}${orderId}`
+          );
           return;
         }
-        const addToZip = () => {
+        const addToZip = (fileName) => {
           return new Promise((resolve, reject) => {
             canvas.toBlob((blobObj) => {
-              zip.file(`${filePreName}${orderId}_${i + 1}.png`, blobObj);
+              zip.file(fileName, blobObj);
               resolve();
             });
           });
         };
-        await addToZip();
+        await addToZip(`${filePreName}${orderId}_${i + 1}.png`);
       });
       if (i === _node.length - 1 && _node.length !== 0) {
         message.success("下載完成");
@@ -68,24 +72,6 @@ const OrderDetail = () => {
       }
     }
   };
-  // const getImage = (node) => {
-  //   htmlToImage
-  //     .toPng(node)
-  //     .then(function (dataUrl) {
-  //       var img = new Image();
-  //       img.src = dataUrl;
-  //       // document.body.appendChild(img);
-  //       console.log(node, dataUrl);
-  //       // const zip = new JSZip();
-  //       // zip.file("123.png", dataUrl);
-  //       // zip.generateAsync({ type: "blob" }).then((content) => {
-  //       //   FileSaver.saveAs(content, "222.zip");
-  //       // });
-  //     })
-  //     .catch(function (error) {
-  //       console.error("oops, something went wrong!", error);
-  //     });
-  // };
   const ACTION_BUTTONS = [
     {
       image: "/images/facebook.png",
@@ -122,24 +108,24 @@ const OrderDetail = () => {
         copyText(path);
       },
     },
-    {
-      image: "/images/photo_catch.png",
-      name: "擷取畫面",
-      onClick: () => {
-        htmlToCanvas(node);
-      },
-    },
-    {
-      image: "/images/more.png",
-      name: "更多",
-      onClick: () => {
-        Dialog.alert({
-          title: "提示",
-          content: "近期更新",
-          closeOnMaskClick: true,
-        });
-      },
-    },
+    // {
+    //   image: "/images/photo_catch.png",
+    //   name: "擷取畫面",
+    //   onClick: () => {
+    //     htmlToCanvas(node);
+    //   },
+    // },
+    // {
+    //   image: "/images/more.png",
+    //   name: "更多",
+    //   onClick: () => {
+    //     Dialog.alert({
+    //       title: "提示",
+    //       content: "近期更新",
+    //       closeOnMaskClick: true,
+    //     });
+    //   },
+    // },
   ];
 
   const findValue = (title, item) => {
@@ -212,6 +198,7 @@ const OrderDetail = () => {
         onClick={htmlToCanvas}
         loading={loading}
         setLoading={setLoading}
+        orderData={orderData}
       />
     </div>
   );

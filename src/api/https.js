@@ -60,6 +60,8 @@ httpClient.interceptors.response.use((response) => {
     case 1007:
       message.error("帳號已被使用");
       break;
+    case 1008:
+      break;
     default:
       return response;
   }

@@ -67,11 +67,12 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
       <div className={`${styles.buyOrSellContainer} buy-sell-container`}>
         <Form.Item
           name="type"
-          initialValue={orderData ? TYPE[orderData.type]?.checkValue : 0}
+          initialValue={orderData ? TYPE[orderData.type]?.key : "buy"}
         >
           <Radio.Group>
-            <Radio value={0}>收購</Radio>
-            <Radio value={1}>出售</Radio>
+            <Radio value={"buy"}>{TYPE["buy"].text}</Radio>
+            <Radio value={"sell"}>{TYPE["sell"].text}</Radio>
+            <Radio value={"deck"}>{TYPE["deck"].text}</Radio>
           </Radio.Group>
         </Form.Item>
       </div>
@@ -82,7 +83,7 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
         >
           <Input
             showCount
-            maxLength={100}
+            maxLength={30}
             placeholder="添加訂單附加說明 (選填)"
           />
         </Form.Item>

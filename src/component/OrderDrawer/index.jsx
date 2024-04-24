@@ -1,7 +1,8 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
 import { Drawer, Form, Steps } from "antd";
-import { DotLoading } from "antd-mobile";
+import { Dialog, DotLoading } from "antd-mobile";
 import { useState } from "react";
+import { TYPE } from "../../enumerations/type";
 import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
 import { userData } from "../../plugins/localStorage";
 import CustomBtn from "../CustomBtn";
@@ -82,7 +83,7 @@ const OrderDrawer = ({
     packOrder(
       {
         userId: userData().userId,
-        type: fields.type === 0 ? "buy" : "sell",
+        type: TYPE[fields.type].key,
         pack_amount: totalAmount,
         pack_comment: fields.comment,
         content,
@@ -100,6 +101,30 @@ const OrderDrawer = ({
   };
 
   const handleClickNext = async () => {
+    const fields = form?.getFieldsValue();
+    const findTotalQuota = () => {
+      let _totalQuota = 0;
+      Object.entries(fields).map((item) => {
+        if (item[0].includes("quota")) _totalQuota += item[1];
+        return item;
+      });
+      return _totalQuota;
+    };
+    const totalQuota = findTotalQuota();
+    let dialogContent = "";
+    if (step === 0 && fields.type === 2 && totalQuota !== 60) {
+      if (totalQuota < 60) {
+        dialogContent = "牌組卡牌數量少於60張卡片";
+      } else if (totalQuota > 60) {
+        dialogContent = "牌組卡牌數量超過60張卡片";
+      }
+      Dialog.alert({
+        title: "提示",
+        content: dialogContent,
+        closeOnMaskClick: true,
+      });
+      return;
+    }
     if (step === 1) {
       if (!isPending) onFinish();
       return;
