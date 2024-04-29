@@ -35,8 +35,12 @@
       }
     }
     .rightContainer {
-      width: 36px;
-      height: 36px;
+      display: flex;
+      align-items: center;
+      .cartImg {
+        width: 36px;
+        height: 36px;
+      }
     }
   }
   .cardArea {

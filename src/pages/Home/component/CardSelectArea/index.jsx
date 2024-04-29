@@ -1,5 +1,5 @@
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
-import { Dialog } from "antd-mobile";
+import { Button, Dialog } from "antd-mobile";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLogin } from "../../../../context/LoginContext";
@@ -7,6 +7,7 @@ import styles from "./style.module.scss";
 
 const CardSelectArea = ({
   cardSelect,
+  setCardSelect,
   handleRemoveCard,
   setOpenOrderDrawer,
 }) => {
@@ -83,12 +84,44 @@ const CardSelectArea = ({
             </div>
             <div className={styles.title}>選取組合({cardSelect.length})</div>
           </div>
-          <img
-            className={styles.rightContainer}
-            src={`/images/cart.png`}
-            alt="cart"
-            onClick={(e) => handleClickCart(e)}
-          />
+          <div className={styles.rightContainer}>
+            <Button
+              color="primary"
+              fill="none"
+              size="small"
+              disabled={cardSelect.length <= 0}
+              onClick={() =>
+                Dialog.show({
+                  title: "確認清空選取組合？",
+                  closeOnAction: true,
+                  closeOnMaskClick: true,
+                  actions: [
+                    [
+                      {
+                        key: "cancel",
+                        text: "取消",
+                      },
+                      {
+                        key: "confirm",
+                        text: "確認",
+                        onClick: () => {
+                          setCardSelect([]);
+                        },
+                      },
+                    ],
+                  ],
+                })
+              }
+            >
+              清空
+            </Button>
+            <img
+              className={styles.cartImg}
+              src={`/images/cart.png`}
+              alt="cart"
+              onClick={(e) => handleClickCart(e)}
+            />
+          </div>
         </div>
         <div className={styles.cardArea}>
           <div className={styles.cardList}>

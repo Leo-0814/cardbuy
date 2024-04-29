@@ -1,9 +1,11 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
 import { Drawer, Form, Steps } from "antd";
 import { Dialog, DotLoading } from "antd-mobile";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { DECK_LIMIT } from "../../config";
 import { TYPE } from "../../enumerations/type";
 import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
+import { checkTotalQuota } from "../../plugins/common";
 import { userData } from "../../plugins/localStorage";
 import CustomBtn from "../CustomBtn";
 import Step0 from "../Step0";
@@ -23,6 +25,8 @@ const OrderDrawer = ({
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState({});
   const [resOrderData, setResOrderData] = useState("");
+  const [totalQuota, setTotalQuota] = useState(0);
+  const [currentType, setCurrentType] = useState("");
   const [form] = Form.useForm();
   const { mutate: packOrder, isPending } = usePackOrder();
   const stepItems = [
@@ -99,23 +103,13 @@ const OrderDrawer = ({
       }
     );
   };
-
-  const handleClickNext = async () => {
-    const fields = form?.getFieldsValue();
-    const findTotalQuota = () => {
-      let _totalQuota = 0;
-      Object.entries(fields).map((item) => {
-        if (item[0].includes("quota")) _totalQuota += item[1];
-        return item;
-      });
-      return _totalQuota;
-    };
-    const totalQuota = findTotalQuota();
+  const handleClickNext = () => {
     let dialogContent = "";
-    if (step === 0 && fields.type === 2 && totalQuota !== 60) {
-      if (totalQuota < 60) {
+    const type = form?.getFieldsValue().type;
+    if (step === 0 && type === TYPE["deck"].key && totalQuota !== DECK_LIMIT) {
+      if (totalQuota < DECK_LIMIT) {
         dialogContent = "牌組卡牌數量少於60張卡片";
-      } else if (totalQuota > 60) {
+      } else if (totalQuota > DECK_LIMIT) {
         dialogContent = "牌組卡牌數量超過60張卡片";
       }
       Dialog.alert({
@@ -137,6 +131,17 @@ const OrderDrawer = ({
     form?.resetFields();
     setStep(0);
   };
+  const updateTotalQuota = () => {
+    const _fields = form?.getFieldsValue();
+    setTotalQuota(checkTotalQuota(_fields));
+  };
+  useEffect(() => {
+    if (openOrderDrawer) {
+      const fields = form?.getFieldsValue();
+      setCurrentType(fields.type);
+      updateTotalQuota();
+    }
+  }, [openOrderDrawer, form]);
   return (
     <Drawer
       className="order-drawer"
@@ -177,6 +182,10 @@ const OrderDrawer = ({
               galleriesItems={galleriesItems}
               form={form}
               orderData={orderData?.content}
+              totalQuota={totalQuota}
+              updateTotalQuota={updateTotalQuota}
+              currentType={currentType}
+              setCurrentType={setCurrentType}
             />
           ) : step === 1 ? (
             <Step1 items={items} fieldsValue={fields} />

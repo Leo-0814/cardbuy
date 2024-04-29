@@ -18,6 +18,15 @@ export const findTotalQuota = (order) => {
   return totalQuota;
 };
 
+export const checkTotalQuota = (fields) => {
+  let totalQuota = 0;
+  Object.entries(fields).map((item) => {
+    if (item[0].includes("quota")) totalQuota += item[1];
+    return item;
+  });
+  return totalQuota;
+};
+
 export const moneyFormat = (money) => {
   if (!money && money !== 0) return;
   if (typeof money === "number") {

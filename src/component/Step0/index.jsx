@@ -6,6 +6,7 @@ import {
 } from "@ant-design/icons";
 import { Form, Input, InputNumber, Radio } from "antd";
 import { Dialog } from "antd-mobile";
+import { DECK_LIMIT } from "../../config";
 import { TYPE } from "../../enumerations/type";
 import {
   energyItems,
@@ -16,7 +17,17 @@ import { typeItems } from "../../pages/Home/enumeration/typeItemsEnum";
 import styles from "./style.module.scss";
 import "./style.scss";
 
-const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
+const Step0 = ({
+  items,
+  setItems,
+  galleriesItems,
+  form,
+  orderData,
+  totalQuota,
+  updateTotalQuota,
+  currentType,
+  setCurrentType,
+}) => {
   const findEnum = (targetName, targetEnum, type = "") => {
     if (type === "energy") {
       const target = energyList.filter((item) => item.name === targetName);
@@ -30,17 +41,18 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
     const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
     form?.setFieldValue(targetName, currentValue + 1);
+    updateTotalQuota();
   };
   const handleClickMinus = (item) => {
     const targetName = "quota_" + item.card_id;
     const currentValue = form?.getFieldValue(targetName);
     if (currentValue <= 1) return;
     form?.setFieldValue(targetName, currentValue - 1);
+    updateTotalQuota();
   };
   const handleRemoveItem = (item) => {
     Dialog.show({
-      title: "提示",
-      content: "確認移除項目？",
+      title: "確認移除項目？",
       closeOnAction: true,
       closeOnMaskClick: true,
       actions: [
@@ -52,10 +64,11 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
           {
             key: "confirm",
             text: "確認",
-            onClick: () => {
-              setItems((prev) =>
+            onClick: async () => {
+              await setItems((prev) =>
                 prev.filter((_item) => _item.card_id !== item.card_id)
               );
+              updateTotalQuota();
             },
           },
         ],
@@ -69,10 +82,23 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
           name="type"
           initialValue={orderData ? TYPE[orderData.type]?.key : "buy"}
         >
-          <Radio.Group>
+          <Radio.Group onChange={(e) => setCurrentType(e.target.value)}>
             <Radio value={"buy"}>{TYPE["buy"].text}</Radio>
             <Radio value={"sell"}>{TYPE["sell"].text}</Radio>
-            <Radio value={"deck"}>{TYPE["deck"].text}</Radio>
+            <Radio value={"deck"}>
+              {TYPE["deck"].text}
+              <span
+                style={{
+                  color:
+                    totalQuota !== DECK_LIMIT
+                      ? "var(--danger6)"
+                      : "var(--success6",
+                  opacity: currentType === TYPE["deck"]?.key ? 1 : 0,
+                }}
+              >
+                ({totalQuota}/{DECK_LIMIT})
+              </span>
+            </Radio>
           </Radio.Group>
         </Form.Item>
       </div>
@@ -172,6 +198,7 @@ const Step0 = ({ items, setItems, galleriesItems, form, orderData }) => {
                           formatter={(value) => (!value ? 1 : value)}
                           precision={0}
                           parser={(value) => Math.abs(value)}
+                          onChange={() => updateTotalQuota()}
                         />
                       </Form.Item>
                     </div>

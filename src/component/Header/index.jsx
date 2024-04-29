@@ -42,8 +42,7 @@ const Header = ({
                 style={{ color: "var(--danger6)" }}
                 onClick={() => {
                   Dialog.show({
-                    title: "提示",
-                    content: "確認移除訂單？",
+                    title: "確認移除訂單？",
                     closeOnAction: true,
                     closeOnMaskClick: true,
                     actions: [

@@ -6,4 +6,5 @@ export const gameMarkItems = [
   { displayName: "E", value: "E", name: "gameMark" },
   { displayName: "F", value: "F", name: "gameMark" },
   { displayName: "G", value: "G", name: "gameMark" },
+  { displayName: "H", value: "H", name: "gameMark" },
 ];
