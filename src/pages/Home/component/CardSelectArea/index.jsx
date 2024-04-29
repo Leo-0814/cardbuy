@@ -90,7 +90,8 @@ const CardSelectArea = ({
               fill="none"
               size="small"
               disabled={cardSelect.length <= 0}
-              onClick={() =>
+              onClick={(e) => {
+                e.stopPropagation();
                 Dialog.show({
                   title: "確認清空選取組合？",
                   closeOnAction: true,
@@ -110,8 +111,8 @@ const CardSelectArea = ({
                       },
                     ],
                   ],
-                })
-              }
+                });
+              }}
             >
               清空
             </Button>
