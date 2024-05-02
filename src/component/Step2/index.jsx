@@ -15,10 +15,10 @@ const Step2 = ({ resOrderData }) => {
       title="提交成功"
       subTitle={
         <div>
-          <div>
+          <div className={styles.orderRow}>
             訂單網址 :{" "}
             <span
-              className={styles.orderUrl}
+              className={styles.orderData}
               onClick={(e) => copyText(resOrderData.shortUrl)}
             >
               {resOrderData.shortUrl}
@@ -28,7 +28,7 @@ const Step2 = ({ resOrderData }) => {
           <div>
             訂單編號 :{" "}
             <span
-              className={styles.orderNumber}
+              className={styles.orderData}
               onClick={(e) => copyText(resOrderData.packId)}
             >
               {resOrderData.packId}
@@ -42,7 +42,6 @@ const Step2 = ({ resOrderData }) => {
           className={styles.btn}
           onClick={() => {
             navigate(`/order/${resOrderData.packId}`);
-            window.location.reload();
           }}
         >
           查看訂單

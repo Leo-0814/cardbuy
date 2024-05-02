@@ -29,6 +29,7 @@ const Step0 = ({
   setCurrentType,
 }) => {
   const findEnum = (targetName, targetEnum, type = "") => {
+    if (!galleriesItems) return;
     if (type === "energy") {
       const target = energyList.filter((item) => item.name === targetName);
       return target[0]?.img;

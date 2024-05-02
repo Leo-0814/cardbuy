@@ -20,14 +20,18 @@ const OrderDetail = () => {
   const [items, setItems] = useState([]);
   const [copyItems, setCopyItems] = useState([]);
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
-  const [openOrderPhotoDrawer, setOpenOrderPhotoDrawer] = useState(false);
+
+  const { history, location } = window;
+  const parsed = new URLSearchParams(location.search);
+  const [openOrderPhotoDrawer, setOpenOrderPhotoDrawer] = useState(
+    parsed.get("isOpenDrawer") || false
+  );
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const orderId = window.location.pathname.split("/")[2];
+  const orderId = location.pathname.split("/")[2];
   const { data: orderData, isSuccess } = useGetOrder({ orderId });
   const { data: galleriesItems } = useGetCardSeries();
-
-  const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${window.location.pathname}`;
+  const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${location.pathname}`;
 
   const htmlToCanvas = async (_node) => {
     const zip = new JSZip();
@@ -180,7 +184,10 @@ const OrderDetail = () => {
       <ActionArea
         items={ACTION_BUTTONS}
         text="產出商品圖"
-        onClick={() => setOpenOrderPhotoDrawer(true)}
+        onClick={() => {
+          history.replaceState({}, "", location.pathname);
+          setOpenOrderPhotoDrawer(true);
+        }}
       />
       <OrderDrawer
         openOrderDrawer={openOrderDrawer}
@@ -199,6 +206,7 @@ const OrderDetail = () => {
         loading={loading}
         setLoading={setLoading}
         orderData={orderData}
+        isOpenDrawer={parsed.get("isOpenDrawer") || false}
       />
     </div>
   );

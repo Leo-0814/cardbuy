@@ -1,6 +1,8 @@
-.orderNumber,
-.orderUrl {
-  text-decoration: underline;
+.orderRow {
+  margin-bottom: 8px;
+  .orderData {
+    text-decoration: underline;
+  }
 }
 .btn {
   background-color: var(--warning6);

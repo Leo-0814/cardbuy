@@ -1,8 +1,15 @@
-import { DeleteOutlined } from "@ant-design/icons";
 import { message } from "antd";
-import { Dialog, DotLoading, ErrorBlock, List, SwipeAction } from "antd-mobile";
+import {
+  Dialog,
+  DotLoading,
+  ErrorBlock,
+  List,
+  PullToRefresh,
+  SwipeAction,
+} from "antd-mobile";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { statusRecord } from "../../../../enumerations/statusRecord";
 import { TYPE } from "../../../../enumerations/type";
 import { findTotalQuota } from "../../../../plugins/common";
 import { useDeleteOrder, useGetOrderList } from "../../hooks/index.hooks";
@@ -24,8 +31,13 @@ const OrderList = () => {
   ];
   const rightActions = [
     {
+      key: "orderPhoto",
+      text: "商品圖",
+      color: "var(--warning6)",
+    },
+    {
       key: "delete",
-      text: <DeleteOutlined style={{ fontSize: "24px" }} />,
+      text: "刪除",
       color: "var(--danger6)",
     },
   ];
@@ -65,6 +77,9 @@ const OrderList = () => {
         break;
       case "pin":
         break;
+      case "orderPhoto":
+        navigate(`/order/${item.pack_id}?isOpenDrawer=true`);
+        break;
       default:
         break;
     }
@@ -102,60 +117,71 @@ const OrderList = () => {
       ) : items.length === 0 ? (
         <ErrorBlock status="empty" title="目前尚未有訂單" description={null} />
       ) : (
-        <List>
-          {items.map((item, index) => {
-            return (
-              <SwipeAction
-                key={index}
-                //TODO leftActions={leftActions}
-                rightActions={rightActions}
-                onAction={(action, e) => {
-                  handleClickAction(action, e, item);
-                }}
-              >
-                <List.Item
-                  onClick={() => navigate(`/order/${item.pack_id}`)}
+        <PullToRefresh
+          onRefresh={async () => {
+            await refetch();
+          }}
+          renderText={(status) => {
+            return <div>{statusRecord[status]}</div>;
+          }}
+        >
+          <List>
+            {items.map((item, index) => {
+              return (
+                <SwipeAction
                   key={index}
+                  //TODO leftActions={leftActions}
+                  rightActions={rightActions}
+                  onAction={(action, e) => {
+                    handleClickAction(action, e, item);
+                  }}
                 >
-                  <div className={styles.order}>
-                    <div className={styles.cardList}>
-                      {item.images?.map((img, index) => {
-                        if (index < 3)
-                          return (
-                            <div className={styles.card} key={index}>
-                              <img
-                                className={styles.cardImg}
-                                src={img}
-                                alt={img}
-                              />
-                            </div>
-                          );
-                      })}
-                    </div>
-                    <div className={styles.data}>
-                      <div className={styles.orderNumber}>#{item.pack_id}</div>
-                      <div className={styles.buySell}>
-                        <img
-                          className={styles.buySellImg}
-                          src={TYPE[item?.type]?.img}
-                          alt={data?.content?.type}
-                        />
+                  <List.Item
+                    onClick={() => navigate(`/order/${item.pack_id}`)}
+                    key={index}
+                  >
+                    <div className={styles.order}>
+                      <div className={styles.cardList}>
+                        {item.images?.map((img, index) => {
+                          if (index < 3)
+                            return (
+                              <div className={styles.card} key={index}>
+                                <img
+                                  className={styles.cardImg}
+                                  src={img}
+                                  alt={img}
+                                />
+                              </div>
+                            );
+                        })}
                       </div>
-                      <div className={styles.cardQuota}>
-                        <img
-                          className={styles.quotaImg}
-                          src={`/images/card_quota.png`}
-                          alt="quotaImg"
-                        />
-                        <div className={styles.quotaValue}>{item.quota}</div>
+                      <div className={styles.data}>
+                        <div className={styles.orderNumber}>
+                          #{item.pack_id}
+                        </div>
+                        <div className={styles.buySell}>
+                          <img
+                            className={styles.buySellImg}
+                            src={TYPE[item?.type]?.img}
+                            alt={data?.content?.type}
+                          />
+                        </div>
+                        <div className={styles.cardQuota}>
+                          <img
+                            className={styles.quotaImg}
+                            src={`/images/card_quota.png`}
+                            alt="quotaImg"
+                          />
+                          <div className={styles.quotaValue}>{item.quota}</div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </List.Item>
-              </SwipeAction>
-            );
-          })}
-        </List>
+                  </List.Item>
+                </SwipeAction>
+              );
+            })}
+          </List>
+        </PullToRefresh>
       )}
     </div>
   );

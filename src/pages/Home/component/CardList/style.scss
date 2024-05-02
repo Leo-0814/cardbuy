@@ -1,0 +1,9 @@
+.card-area {
+  .adm-pull-to-refresh {
+    .adm-pull-to-refresh-content {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-gap: 4px;
+    }
+  }
+}

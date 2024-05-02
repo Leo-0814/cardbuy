@@ -1,11 +1,21 @@
-import { Dialog, DotLoading, ErrorBlock, Footer } from "antd-mobile";
+import {
+  Dialog,
+  DotLoading,
+  ErrorBlock,
+  Footer,
+  PullToRefresh,
+} from "antd-mobile";
 import { useEffect, useRef, useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-photo-view/dist/react-photo-view.css";
+import { queryClient } from "../../../..";
+import { queryKey } from "../../../../enumerations/queryKey";
+import { statusRecord } from "../../../../enumerations/statusRecord";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
 import { useGetCardSearch } from "../../hooks/index.hooks";
 import PreviewCard from "../PreviewCard";
 import styles from "./style.module.scss";
+import "./style.scss";
 
 const CardList = ({
   searchValue,
@@ -18,6 +28,7 @@ const CardList = ({
   const [showPrev, setShowPrev] = useState(false);
   const [cardSrc, setCardSrc] = useState(null);
   const [cardSearchData, setCardSearchData] = useState(null);
+  const [params, setParams] = useState(null);
 
   const observer = useRef(null);
   const {
@@ -28,6 +39,7 @@ const CardList = ({
     refetch: refetchCardSearch,
     isLoading: isCardSearchLoading,
     isError: isCardSearchError,
+    isRefetching,
   } = useGetCardSearch(
     {
       getNextPageParam: (lastPage, pages) => {
@@ -37,15 +49,9 @@ const CardList = ({
           return undefined;
         }
       },
-      enabled: !openFilterDrawer && !openHotRender,
+      enabled: !openFilterDrawer && !openHotRender && !!params,
     },
-    {
-      card_name: searchValue.card_name,
-      card_type: searchValue.card_type.join(","),
-      energy_type: searchValue.energy_type.join(","),
-      galleries_id: searchValue.galleries_id.join(","),
-      game_mark: searchValue.game_mark.join(","),
-    }
+    params
   );
   const lazyLoad = useLazyLoad({
     triggerRef: observer,
@@ -74,6 +80,16 @@ const CardList = ({
       setCardSearchData(cardSearch);
     }
   }, [cardSearch]);
+  useEffect(() => {
+    if (searchValue)
+      setParams({
+        card_name: searchValue.card_name,
+        card_type: searchValue.card_type.join(","),
+        energy_type: searchValue.energy_type.join(","),
+        galleries_id: searchValue.galleries_id.join(","),
+        game_mark: searchValue.game_mark.join(","),
+      });
+  }, [searchValue]);
   return (
     <>
       <div className={styles.cardList}>
@@ -113,43 +129,55 @@ const CardList = ({
           <ErrorBlock status="empty" />
         ) : (
           <>
-            <div className={styles.cardArea}>
-              {cardSearchData?.pages?.map((perPageData, pageIndex) => {
-                return perPageData?.data?.map((card, index) => {
-                  return (
-                    <div
-                      className={styles.card}
-                      key={index}
-                      onClick={() => {
-                        isSelected(card.card_id)
-                          ? handleRemoveCard(card.card_id)
-                          : handleAddCard(card);
-                      }}
-                    >
-                      <div className={styles.cardImgArea}>
-                        <LazyLoadImage
-                          className={styles.cardImg}
-                          src={card.image}
-                          alt={card.card_name}
-                        />
-                        <div
-                          className={`${styles.cardMask} ${
-                            isSelected(card.card_id) && styles.selected
-                          }`}
-                        >
-                          <span className={styles.cardMaskText}>已選擇</span>
+            <div className={`${styles.cardArea} card-area`}>
+              <PullToRefresh
+                onRefresh={async () => {
+                  queryClient.resetQueries({
+                    queryKey: [queryKey.CARD, params],
+                  });
+                  await refetchCardSearch();
+                }}
+                renderText={(status) => {
+                  return <div>{statusRecord[status]}</div>;
+                }}
+              >
+                {cardSearchData?.pages?.map((perPageData, pageIndex) => {
+                  return perPageData?.data?.map((card, index) => {
+                    return (
+                      <div
+                        className={styles.card}
+                        key={index}
+                        onClick={() => {
+                          isSelected(card.card_id)
+                            ? handleRemoveCard(card.card_id)
+                            : handleAddCard(card);
+                        }}
+                      >
+                        <div className={styles.cardImgArea}>
+                          <LazyLoadImage
+                            className={styles.cardImg}
+                            src={card.image}
+                            alt={card.card_name}
+                          />
+                          <div
+                            className={`${styles.cardMask} ${
+                              isSelected(card.card_id) && styles.selected
+                            }`}
+                          >
+                            <span className={styles.cardMaskText}>已選擇</span>
+                          </div>
                         </div>
+                        <img
+                          className={styles.magnifier}
+                          src={`/images/magnifier.png`}
+                          alt="magnifier"
+                          onClick={(e) => handleClickPreview(e, card.image)}
+                        />
                       </div>
-                      <img
-                        className={styles.magnifier}
-                        src={`/images/magnifier.png`}
-                        alt="magnifier"
-                        onClick={(e) => handleClickPreview(e, card.image)}
-                      />
-                    </div>
-                  );
-                });
-              })}
+                    );
+                  });
+                })}
+              </PullToRefresh>
             </div>
             {!hasNextPage && (
               <Footer

@@ -25,6 +25,7 @@ const Header = ({
   setCopyItems,
   drawer,
   setOpenOrderPhotoDrawer,
+  isOpenDrawer,
 }) => {
   const { isLogin } = useLogin();
   const navigate = useNavigate();
@@ -108,8 +109,13 @@ const Header = ({
             style={{ fontSize: "16px" }}
             onClick={() => {
               if (drawer) {
-                setOpenOrderPhotoDrawer(false);
-                return;
+                if (isOpenDrawer) {
+                  navigate(toPage);
+                  return;
+                } else {
+                  setOpenOrderPhotoDrawer(false);
+                  return;
+                }
               }
               queryClient.clear();
               navigate(toPage);

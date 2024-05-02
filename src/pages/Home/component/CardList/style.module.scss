@@ -31,9 +31,6 @@
   .cardArea {
     width: 100%;
     padding: 0 8px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-gap: 4px;
     .card {
       position: relative;
       .cardImgArea {

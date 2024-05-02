@@ -16,6 +16,7 @@ const OrderPhotoDrawer = ({
   loading,
   setLoading,
   orderData,
+  isOpenDrawer,
 }) => {
   const renderMultiplePhoto = () => {
     let result = [];
@@ -177,7 +178,9 @@ const OrderPhotoDrawer = ({
       <Header
         title={"商品圖"}
         drawer={true}
+        toPage={"/order"}
         setOpenOrderPhotoDrawer={setOpenOrderPhotoDrawer}
+        isOpenDrawer={isOpenDrawer}
       />
       <div className={styles.drawerBody}>{renderPhoto()}</div>
       <ActionArea
