@@ -1,3 +1,4 @@
+import { DeleteOutlined } from "@ant-design/icons";
 import { message } from "antd";
 import { Dialog, DotLoading, ErrorBlock, List, SwipeAction } from "antd-mobile";
 import { useEffect, useState } from "react";
@@ -24,7 +25,7 @@ const OrderList = () => {
   const rightActions = [
     {
       key: "delete",
-      text: "刪除",
+      text: <DeleteOutlined style={{ fontSize: "24px" }} />,
       color: "var(--danger6)",
     },
   ];

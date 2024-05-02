@@ -1,4 +1,9 @@
-import { LeftOutlined, MoreOutlined } from "@ant-design/icons";
+import {
+  CopyOutlined,
+  DeleteOutlined,
+  LeftOutlined,
+  MoreOutlined,
+} from "@ant-design/icons";
 import { message } from "antd";
 import { Dialog, Popover } from "antd-mobile";
 import { useNavigate } from "react-router-dom";
@@ -30,7 +35,12 @@ const Header = ({
       ? [
           {
             key: "copy",
-            text: "複製訂單",
+            text: (
+              <span>
+                <CopyOutlined style={{ marginRight: "4px" }} />
+                複製訂單
+              </span>
+            ),
             onClick: () => {
               setCopyItems(items);
               setOpenOrderDrawer(true);
@@ -75,6 +85,7 @@ const Header = ({
                   });
                 }}
               >
+                <DeleteOutlined style={{ marginRight: "4px" }} />
                 移除訂單
               </span>
             ),
