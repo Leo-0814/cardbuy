@@ -1,4 +1,5 @@
 import { LeftOutlined, MoreOutlined } from "@ant-design/icons";
+import { message } from "antd";
 import { Dialog, Popover } from "antd-mobile";
 import { useNavigate } from "react-router-dom";
 import { queryClient } from "../..";
@@ -59,8 +60,11 @@ const Header = ({
                               { orderId },
                               {
                                 onSuccess: (data) => {
-                                  queryClient.clear();
-                                  navigate("/order");
+                                  message.success("刪除成功");
+                                  setTimeout(() => {
+                                    queryClient.clear();
+                                    navigate("/order");
+                                  }, [1000]);
                                 },
                               }
                             );
