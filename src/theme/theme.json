@@ -3,6 +3,7 @@
   "--orderDrawer-buySellHeight": "46px",
   "--orderDrawer-describeHeight": "76px",
   "--order-headerHeight": "44px",
+  "--maxWidthInPc": "450px",
   "--white": "#FFFFFF",
   "--brand1": "#E8F3FF",
   "--brand2": "#BEDAFF",

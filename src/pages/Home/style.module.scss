@@ -1,6 +1,7 @@
 .home {
   background-color: var(--homeBg);
   width: 100%;
+  max-width: var(--maxWidthInPc);
   height: 100vh;
   display: flex;
   flex-direction: column;

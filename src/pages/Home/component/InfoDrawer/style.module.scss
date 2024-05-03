@@ -26,6 +26,7 @@
         .notice {
           width: 24px;
           height: 24px;
+          cursor: pointer;
         }
       }
     }
@@ -63,8 +64,12 @@
     flex-grow: 1;
     .itemContainer {
       width: 100%;
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      cursor: pointer;
       .itemArea {
-        padding: 0 24px;
+        width: 100%;
         .item {
           width: 100%;
           display: flex;
@@ -81,6 +86,7 @@
   .logoutContainer {
     width: 100%;
     padding: 16px 24px;
+    cursor: pointer;
     .item {
       width: 100%;
       display: flex;

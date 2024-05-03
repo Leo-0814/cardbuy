@@ -1,18 +1,14 @@
 import { getCookie, removeCookie, setCookie } from "@analytics/cookie-utils";
-import { CloseOutlined, LockOutlined, UserOutlined } from "@ant-design/icons";
-import {
-  LoginForm,
-  ProFormCheckbox,
-  ProFormText,
-} from "@ant-design/pro-components";
+import { LockOutlined, UserOutlined } from "@ant-design/icons";
+import { ProFormCheckbox, ProFormText } from "@ant-design/pro-components";
 import { useGoogleLogin } from "@react-oauth/google";
 import { Divider, Form, Space, message } from "antd";
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { LoginSignUp } from "../../component";
 import localStorageKey from "../../enumerations/localStorageKey";
 import { remember } from "../../plugins/localStorage";
 import { useGoogle, useLogin } from "./hooks/index.hooks";
-import styles from "./style.module.scss";
 import "./style.scss";
 
 const Login = () => {
@@ -82,6 +78,131 @@ const Login = () => {
       }
     );
   };
+  const renderActions = () => {
+    return (
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          flexDirection: "column",
+        }}
+      >
+        <Divider plain>
+          <span
+            style={{
+              color: "var(--text3)",
+              fontWeight: "normal",
+              fontSize: 14,
+            }}
+          >
+            直接使用以下方式登入
+          </span>
+        </Divider>
+        <Space direction="vertical" style={{ width: "100%" }} size="middle">
+          {LOGIN_DEVICES.map((item, index) => {
+            return (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  height: 40,
+                  width: "100%",
+                  padding: "10px 15px",
+                  border: "1px solid " + "var(--text2)",
+                  borderRadius: "10px",
+                  fontWeight: 400,
+                  fontSize: "16px",
+                  color: "var(--text3)",
+                  backgroundColor: item.icon,
+                  cursor: "pointer",
+                }}
+                key={index}
+                onClick={item.onClick}
+              >
+                <img
+                  src={item.icon}
+                  alt="google"
+                  style={{
+                    marginRight: "15px",
+                    width: "24px",
+                    height: "24px",
+                  }}
+                />
+                <div style={{ flexGrow: 1, textAlign: "center" }}>
+                  {item.text}
+                </div>
+              </div>
+            );
+          })}
+        </Space>
+      </div>
+    );
+  };
+  const renderChildren = () => {
+    return (
+      <>
+        <ProFormText
+          name="name"
+          fieldProps={{
+            size: "large",
+            prefix: <UserOutlined className={"prefixIcon"} />,
+          }}
+          placeholder={"請輸入帳號"}
+          rules={[
+            {
+              required: true,
+              message: "帳號為必填",
+            },
+          ]}
+        />
+        <ProFormText.Password
+          name="password"
+          fieldProps={{
+            size: "large",
+            prefix: <LockOutlined className={"prefixIcon"} />,
+          }}
+          placeholder={"請輸入6~12位密碼"}
+          rules={[
+            {
+              required: true,
+              message: "密碼為必填",
+            },
+            {
+              min: 6,
+              max: 12,
+              message: "請輸入6~12位密碼",
+            },
+          ]}
+        />
+        <div
+          style={{
+            marginBlockEnd: 24,
+          }}
+        >
+          <ProFormCheckbox
+            noStyle
+            name="remember"
+            fieldProps={{
+              defaultChecked: remember,
+            }}
+          >
+            記住帳密
+          </ProFormCheckbox>
+          <div
+            style={{
+              float: "right",
+              color: "var(--brand6)",
+              cursor: "pointer",
+            }}
+            onClick={() => navigate("/signUp")}
+          >
+            註冊
+          </div>
+        </div>
+      </>
+    );
+  };
   useEffect(() => {
     if (remember) {
       form?.setFieldValue("remember", remember);
@@ -92,160 +213,15 @@ const Login = () => {
         });
       }
     }
-  }, []);
+  }, [form]);
   return (
-    <div className={styles.container}>
-      <div className={styles.topContainer}>
-        <div className={styles.close} onClick={() => navigate("/")}>
-          <CloseOutlined style={{ color: "var(--white)" }} />
-        </div>
-        <img
-          className={styles.logo}
-          src={`/images/login_logo.png`}
-          alt="logo"
-        />
-      </div>
-      <div className={`${styles.bottomContainer} bottom-container`}>
-        <LoginForm
-          title="登入"
-          form={form}
-          subTitle=" "
-          submitter={{
-            searchConfig: {
-              submitText: "登入",
-            },
-            submitButtonProps: {
-              style: {
-                width: "100%",
-              },
-            },
-          }}
-          onFinish={() => handleSubmit(false)}
-          actions={
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                flexDirection: "column",
-              }}
-            >
-              <Divider plain>
-                <span
-                  style={{
-                    color: "var(--text3)",
-                    fontWeight: "normal",
-                    fontSize: 14,
-                  }}
-                >
-                  直接使用以下方式登入
-                </span>
-              </Divider>
-              <Space
-                direction="vertical"
-                style={{ width: "100%" }}
-                size="middle"
-              >
-                {LOGIN_DEVICES.map((item, index) => {
-                  return (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        height: 40,
-                        width: "100%",
-                        padding: "10px 15px",
-                        border: "1px solid " + "var(--text2)",
-                        borderRadius: "10px",
-                        fontWeight: 400,
-                        fontSize: "16px",
-                        color: "var(--text3)",
-                        backgroundColor: item.icon,
-                      }}
-                      key={index}
-                      onClick={item.onClick}
-                    >
-                      <img
-                        src={item.icon}
-                        alt="google"
-                        style={{
-                          marginRight: "15px",
-                          width: "24px",
-                          height: "24px",
-                        }}
-                      />
-                      <div style={{ flexGrow: 1, textAlign: "center" }}>
-                        {item.text}
-                      </div>
-                    </div>
-                  );
-                })}
-              </Space>
-            </div>
-          }
-        >
-          <>
-            <ProFormText
-              name="name"
-              fieldProps={{
-                size: "large",
-                prefix: <UserOutlined className={"prefixIcon"} />,
-              }}
-              placeholder={"請輸入帳號"}
-              rules={[
-                {
-                  required: true,
-                  message: "帳號為必填",
-                },
-              ]}
-            />
-            <ProFormText.Password
-              name="password"
-              fieldProps={{
-                size: "large",
-                prefix: <LockOutlined className={"prefixIcon"} />,
-              }}
-              placeholder={"請輸入6~12位密碼"}
-              rules={[
-                {
-                  required: true,
-                  message: "密碼為必填",
-                },
-                {
-                  min: 6,
-                  max: 12,
-                  message: "請輸入6~12位密碼",
-                },
-              ]}
-            />
-          </>
-          <div
-            style={{
-              marginBlockEnd: 24,
-            }}
-          >
-            <ProFormCheckbox
-              noStyle
-              name="remember"
-              fieldProps={{
-                defaultChecked: remember,
-              }}
-            >
-              記住帳密
-            </ProFormCheckbox>
-            <div
-              style={{
-                float: "right",
-                color: "var(--brand6)",
-              }}
-              onClick={() => navigate("/signUp")}
-            >
-              註冊
-            </div>
-          </div>
-        </LoginForm>
-      </div>
-    </div>
+    <LoginSignUp
+      form={form}
+      title={"登入"}
+      onFinish={() => handleSubmit(false)}
+      actions={renderActions()}
+      children={renderChildren()}
+    />
   );
 };
 

@@ -109,6 +109,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        cursor: pointer;
       }
       .quota {
         margin: 0 2px;
@@ -127,6 +128,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        cursor: pointer;
       }
     }
     .closeBtn {

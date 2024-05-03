@@ -16,7 +16,7 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
       open={open}
       extra={null}
       closeIcon={null}
-      width="300px"
+      width="320px"
       className="info-drawer"
       onClose={onClose}
     >
@@ -57,18 +57,19 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
         <div className={styles.bottomContainer}>
           {items.map((item, index) => {
             return (
-              <div
-                className={styles.itemContainer}
-                key={index}
-                onClick={() => onClickItem(item)}
-              >
-                <div className={styles.itemArea}>
-                  <div className={styles.item}>
-                    <div className={styles.title}>{item.title}</div>
-                    <RightOutlined style={{ fontSize: "16px" }} />
+              <div key={index}>
+                <div
+                  className={styles.itemContainer}
+                  onClick={() => onClickItem(item)}
+                >
+                  <div className={styles.itemArea}>
+                    <div className={styles.item}>
+                      <div className={styles.title}>{item.title}</div>
+                      <RightOutlined style={{ fontSize: "16px" }} />
+                    </div>
                   </div>
                 </div>
-                <Divider style={{ margin: "16px 0", width: "100%" }} />
+                <Divider style={{ margin: "0", width: "100%" }} />
               </div>
             );
           })}

@@ -25,13 +25,13 @@ const Step2 = ({ resOrderData }) => {
               <CopyOutlined />
             </span>
           </div>
-          <div>
+          <div className={styles.orderRow}>
             訂單編號 :{" "}
             <span
               className={styles.orderData}
               onClick={(e) => copyText(resOrderData.packId)}
             >
-              {resOrderData.packId}
+              #{resOrderData.packId}
               <CopyOutlined />
             </span>
           </div>

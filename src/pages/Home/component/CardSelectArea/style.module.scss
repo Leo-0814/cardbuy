@@ -1,5 +1,6 @@
 .container {
   width: 100%;
+  max-width: var(--maxWidthInPc);
   transform: translate(0, 100px);
   border-radius: 16px 16px 0 0;
   box-shadow: 0px 0px 10px 0px #00000040;
@@ -26,6 +27,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
+        cursor: pointer;
       }
       .title {
         font-size: 16px;
@@ -40,6 +42,7 @@
       .cartImg {
         width: 36px;
         height: 36px;
+        cursor: pointer;
       }
     }
   }

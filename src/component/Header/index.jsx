@@ -125,7 +125,11 @@ const Header = ({
             trigger="click"
             mode="dark"
           >
-            {extra ? <MoreOutlined style={{ fontSize: "16px" }} /> : <></>}
+            {extra ? (
+              <MoreOutlined style={{ fontSize: "16px", cursor: "pointer" }} />
+            ) : (
+              <></>
+            )}
           </Popover.Menu>
         )}
       </div>

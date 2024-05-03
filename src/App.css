@@ -5,8 +5,8 @@
 html,
 body {
   height: 100%;
-  overflow: hidden;
   min-width: 375px;
+  overflow: hidden;
 }
 
 input::-moz-placeholder {

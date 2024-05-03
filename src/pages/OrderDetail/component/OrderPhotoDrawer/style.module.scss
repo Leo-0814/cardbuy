@@ -38,17 +38,17 @@
             padding-top: 1px;
             .card {
               position: relative;
-              &::after {
-                content: "";
-                width: 100%;
-                height: 55%;
-                background-color: var(--orderPhotoCardCover);
-                border-radius: 0 0 4px 4px;
-                position: absolute;
-                z-index: 0;
-                left: 0;
-                top: 43%;
-              }
+              // &::after {
+              //   content: "";
+              //   width: 100%;
+              //   height: 55%;
+              //   background-color: var(--orderPhotoCardCover);
+              //   border-radius: 0 0 4px 4px;
+              //   position: absolute;
+              //   z-index: 0;
+              //   left: 0;
+              //   top: 43%;
+              // }
               .image {
                 width: 100%;
                 position: relative;
@@ -57,16 +57,19 @@
               .cardData {
                 position: absolute;
                 z-index: 1;
-                top: 45%;
+                top: 50%;
                 width: 100%;
+                height: 50%;
                 border-radius: 0 0 4px 4px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: space-around;
                 text-align: center;
+                background-color: var(--orderPhotoCardCover);
+                border-radius: 0 0 4px 4px;
                 .comment {
-                  height: 12px;
+                  min-height: 12px;
                   font-size: 8px;
                   font-weight: 700;
                   position: relative;
@@ -83,7 +86,7 @@
                   }
                 }
                 .amount {
-                  height: 18px;
+                  min-height: 18px;
                   font-size: 16px;
                   font-weight: 700;
                   font-family: "Inter";
@@ -101,7 +104,7 @@
                 .quota {
                   border-radius: 100%;
                   width: 14px;
-                  height: 14px;
+                  min-height: 14px;
                   display: flex;
                   align-items: center;
                   justify-content: center;

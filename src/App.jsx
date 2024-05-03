@@ -8,6 +8,7 @@ import Context from "./context";
 import { useLogin } from "./context/LoginContext";
 import "./plugins/i18n";
 import RouterRender from "./router";
+import "./style.scss";
 
 function App() {
   // const navigate = useNavigate();
@@ -21,6 +22,7 @@ function App() {
       return null;
     });
   };
+
   useEffect(() => {
     setTheme();
   }, [theme]);
