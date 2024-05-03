@@ -42,37 +42,24 @@ const OrderList = () => {
     },
   ];
 
-  const handleClickAction = (action, e, item) => {
-    // console.log(action, e, item);
+  const handleClickAction = async (action, e, item) => {
     switch (action.key) {
       case "delete":
-        Dialog.show({
-          title: "確認移除訂單？",
+        Dialog.confirm({
+          title: `確認移除訂單 #${item.pack_id}?`,
           closeOnAction: true,
           closeOnMaskClick: true,
-          actions: [
-            [
+          onConfirm: () => {
+            deleteOrder(
+              { orderId: item.pack_id },
               {
-                key: "cancel",
-                text: "取消",
-              },
-              {
-                key: "confirm",
-                text: "確認",
-                onClick: () => {
-                  deleteOrder(
-                    { orderId: item.pack_id },
-                    {
-                      onSuccess: (data) => {
-                        message.success("刪除成功");
-                        refetch();
-                      },
-                    }
-                  );
+                onSuccess: (data) => {
+                  message.success("刪除成功");
+                  refetch();
                 },
-              },
-            ],
-          ],
+              }
+            );
+          },
         });
         break;
       case "pin":

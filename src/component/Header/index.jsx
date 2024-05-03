@@ -53,36 +53,24 @@ const Header = ({
               <span
                 style={{ color: "var(--danger6)" }}
                 onClick={() => {
-                  Dialog.show({
+                  Dialog.confirm({
                     title: "確認移除訂單？",
                     closeOnAction: true,
                     closeOnMaskClick: true,
-                    actions: [
-                      [
+                    onConfirm: () => {
+                      deleteOrder(
+                        { orderId },
                         {
-                          key: "cancel",
-                          text: "取消",
-                        },
-                        {
-                          key: "confirm",
-                          text: "確認",
-                          onClick: () => {
-                            deleteOrder(
-                              { orderId },
-                              {
-                                onSuccess: (data) => {
-                                  message.success("刪除成功");
-                                  setTimeout(() => {
-                                    queryClient.clear();
-                                    navigate("/order");
-                                  }, [1000]);
-                                },
-                              }
-                            );
+                          onSuccess: (data) => {
+                            message.success("刪除成功");
+                            setTimeout(() => {
+                              queryClient.clear();
+                              navigate("/order");
+                            }, [1000]);
                           },
-                        },
-                      ],
-                    ],
+                        }
+                      );
+                    },
                   });
                 }}
               >
