@@ -5,6 +5,7 @@ import {
 } from "@ant-design/icons";
 import { Form, Input, InputNumber, Radio } from "antd";
 import { Dialog, Divider, SwipeAction } from "antd-mobile";
+import { DragDropContext, Draggable, Droppable } from "react-beautiful-dnd";
 import { DECK_LIMIT } from "../../config";
 import { TYPE } from "../../enumerations/type";
 import {
@@ -93,161 +94,233 @@ const Step0 = ({
     form?.setFieldValue(targetName, currentValue - 1);
     updateTotalQuota();
   };
+
+  const reorder = (list, startIndex, endIndex) => {
+    const result = Array.from(list);
+    const [removed] = result.splice(startIndex, 1);
+    result.splice(endIndex, 0, removed);
+
+    return result;
+  };
+  const onDragEnd = (result) => {
+    if (!result.destination) return;
+    const newList = reorder(
+      items,
+      result.source.index,
+      result.destination.index
+    );
+    setItems([...newList]);
+  };
+
+  const renderBuySellContainer = () => {
+    return (
+      <Form.Item
+        name="type"
+        initialValue={orderData ? TYPE[orderData.type]?.key : "buy"}
+      >
+        <Radio.Group onChange={(e) => setCurrentType(e.target.value)}>
+          <Radio value={"buy"}>{TYPE["buy"].text}</Radio>
+          <Radio value={"sell"}>{TYPE["sell"].text}</Radio>
+          <Radio value={"deck"}>
+            {TYPE["deck"].text}
+            <span
+              style={{
+                color:
+                  totalQuota !== DECK_LIMIT
+                    ? "var(--danger6)"
+                    : "var(--success6",
+                opacity: currentType === TYPE["deck"]?.key ? 1 : 0,
+              }}
+            >
+              ({totalQuota}/{DECK_LIMIT})
+            </span>
+          </Radio>
+        </Radio.Group>
+      </Form.Item>
+    );
+  };
+  const renderDescribeContainer = () => {
+    return (
+      <Form.Item
+        name="comment"
+        initialValue={orderData ? orderData.pack_comment : ""}
+      >
+        <Input showCount maxLength={30} placeholder="添加訂單附加說明 (選填)" />
+      </Form.Item>
+    );
+  };
+  const renderItemContainer = () => {
+    return (
+      <DragDropContext onDragEnd={onDragEnd}>
+        <Droppable droppableId="droppable">
+          {(droppableProvided) => (
+            <div ref={droppableProvided.innerRef}>
+              {items &&
+                items.map((item, index) => (
+                  <Draggable
+                    key={item.card_id}
+                    draggableId={item.card_id}
+                    index={index}
+                  >
+                    {(provided, snapshot) => (
+                      <div
+                        ref={provided.innerRef}
+                        {...provided.draggableProps}
+                        {...provided.dragHandleProps}
+                        style={{
+                          ...provided.draggableProps.style,
+                          opacity: snapshot.isDragging ? 0.8 : 1,
+                        }}
+                      >
+                        <SwipeAction
+                          key={index}
+                          //TODO leftActions={leftActions}
+                          rightActions={rightActions}
+                          onAction={(action, e) => {
+                            handleClickAction(action, e, item);
+                          }}
+                        >
+                          <div key={index}>
+                            <div className={styles.item}>
+                              <div className={styles.leftContainer}>
+                                <img
+                                  className={styles.image}
+                                  src={item.image}
+                                  alt={item.card_name}
+                                />
+                                <div className={styles.data}>
+                                  <div className={styles.dataName}>
+                                    {item.card_name}
+                                  </div>
+                                  <div className={styles.dataFilter}>
+                                    {item.energy_type && (
+                                      <img
+                                        className={styles.energy}
+                                        src={findEnum(
+                                          item.energy_type,
+                                          energyItems,
+                                          "energy"
+                                        )}
+                                        alt={item.energy_type}
+                                      />
+                                    )}
+                                    <div className={styles.mark}>
+                                      {findEnum(item.game_mark, gameMarkItems)}
+                                    </div>
+                                    <div className={styles.galleries}>
+                                      {findEnum(
+                                        item.galleries_id,
+                                        galleriesItems
+                                      )}
+                                    </div>
+                                    <CaretRightOutlined
+                                      style={{
+                                        fontSize: "8px",
+                                        color: "var(--text4)",
+                                        margin: "0 4px",
+                                      }}
+                                    />
+                                    <div className={styles.type}>
+                                      {findEnum(item.card_type, typeItems)}
+                                    </div>
+                                  </div>
+                                  <div
+                                    className={`${styles.dataDescribe} data-describe`}
+                                  >
+                                    <Form.Item
+                                      name={`comment_${item.card_id}`}
+                                      initialValue={
+                                        item.comment ? item.comment : ""
+                                      }
+                                    >
+                                      <Input
+                                        placeholder="添加備註"
+                                        maxLength={5}
+                                        showCount
+                                      />
+                                    </Form.Item>
+                                  </div>
+                                  <div
+                                    className={`${styles.dataPrice} data-price`}
+                                  >
+                                    <div className={styles.currency}>$</div>
+                                    <Form.Item
+                                      name={`price_${item.card_id}`}
+                                      initialValue={
+                                        item.amount ? Number(item.amount) : 0
+                                      }
+                                    >
+                                      <InputNumber
+                                        formatter={(value) =>
+                                          !value ? 0 : value
+                                        }
+                                      />
+                                    </Form.Item>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className={styles.rightContainer}>
+                                <div
+                                  className={styles.minus}
+                                  onClick={() => handleClickMinus(item)}
+                                >
+                                  <MinusOutlined style={{ fontSize: "16px" }} />
+                                </div>
+                                <div className={`${styles.quota} quota`}>
+                                  <Form.Item
+                                    name={`quota_${item.card_id}`}
+                                    initialValue={
+                                      item.quota ? Number(item.quota) : 1
+                                    }
+                                  >
+                                    <InputNumber
+                                      formatter={(value) =>
+                                        !value ? 1 : value
+                                      }
+                                      precision={0}
+                                      parser={(value) => Math.abs(value)}
+                                      onChange={() => updateTotalQuota()}
+                                    />
+                                  </Form.Item>
+                                </div>
+                                <div
+                                  className={styles.plus}
+                                  onClick={() => handleClickPlus(item)}
+                                >
+                                  <PlusOutlined style={{ fontSize: "16px" }} />
+                                </div>
+                              </div>
+                              {/* {items.length >= 2 && (
+                        <CloseOutlined
+                          className={styles.closeBtn}
+                          onClick={() => handleRemoveItem(item)}
+                        />
+                      )} */}
+                            </div>
+                            <Divider style={{ margin: 0 }} />
+                          </div>
+                        </SwipeAction>
+                      </div>
+                    )}
+                  </Draggable>
+                ))}
+              {droppableProvided.placeholder}
+            </div>
+          )}
+        </Droppable>
+      </DragDropContext>
+    );
+  };
+
   return (
     <>
       <div className={`${styles.buyOrSellContainer} buy-sell-container`}>
-        <Form.Item
-          name="type"
-          initialValue={orderData ? TYPE[orderData.type]?.key : "buy"}
-        >
-          <Radio.Group onChange={(e) => setCurrentType(e.target.value)}>
-            <Radio value={"buy"}>{TYPE["buy"].text}</Radio>
-            <Radio value={"sell"}>{TYPE["sell"].text}</Radio>
-            <Radio value={"deck"}>
-              {TYPE["deck"].text}
-              <span
-                style={{
-                  color:
-                    totalQuota !== DECK_LIMIT
-                      ? "var(--danger6)"
-                      : "var(--success6",
-                  opacity: currentType === TYPE["deck"]?.key ? 1 : 0,
-                }}
-              >
-                ({totalQuota}/{DECK_LIMIT})
-              </span>
-            </Radio>
-          </Radio.Group>
-        </Form.Item>
+        {renderBuySellContainer()}
       </div>
       <div className={`${styles.describeContainer} describe-container`}>
-        <Form.Item
-          name="comment"
-          initialValue={orderData ? orderData.pack_comment : ""}
-        >
-          <Input
-            showCount
-            maxLength={30}
-            placeholder="添加訂單附加說明 (選填)"
-          />
-        </Form.Item>
+        {renderDescribeContainer()}
       </div>
-      <div className={styles.itemContainer}>
-        {items &&
-          items.map((item, index) => {
-            return (
-              <SwipeAction
-                key={index}
-                //TODO leftActions={leftActions}
-                rightActions={rightActions}
-                onAction={(action, e) => {
-                  handleClickAction(action, e, item);
-                }}
-              >
-                <div key={index}>
-                  <div className={styles.item}>
-                    <div className={styles.leftContainer}>
-                      <img
-                        className={styles.image}
-                        src={item.image}
-                        alt={item.card_name}
-                      />
-                      <div className={styles.data}>
-                        <div className={styles.dataName}>{item.card_name}</div>
-                        <div className={styles.dataFilter}>
-                          {item.energy_type && (
-                            <img
-                              className={styles.energy}
-                              src={findEnum(
-                                item.energy_type,
-                                energyItems,
-                                "energy"
-                              )}
-                              alt={item.energy_type}
-                            />
-                          )}
-                          <div className={styles.mark}>
-                            {findEnum(item.game_mark, gameMarkItems)}
-                          </div>
-                          <div className={styles.galleries}>
-                            {findEnum(item.galleries_id, galleriesItems)}
-                          </div>
-                          <CaretRightOutlined
-                            style={{
-                              fontSize: "8px",
-                              color: "var(--text4)",
-                              margin: "0 4px",
-                            }}
-                          />
-                          <div className={styles.type}>
-                            {findEnum(item.card_type, typeItems)}
-                          </div>
-                        </div>
-                        <div className={`${styles.dataDescribe} data-describe`}>
-                          <Form.Item
-                            name={`comment_${item.card_id}`}
-                            initialValue={item.comment ? item.comment : ""}
-                          >
-                            <Input
-                              placeholder="添加備註"
-                              maxLength={5}
-                              showCount
-                            />
-                          </Form.Item>
-                        </div>
-                        <div className={`${styles.dataPrice} data-price`}>
-                          <div className={styles.currency}>$</div>
-                          <Form.Item
-                            name={`price_${item.card_id}`}
-                            initialValue={item.amount ? Number(item.amount) : 0}
-                          >
-                            <InputNumber
-                              formatter={(value) => (!value ? 0 : value)}
-                            />
-                          </Form.Item>
-                        </div>
-                      </div>
-                    </div>
-                    <div className={styles.rightContainer}>
-                      <div
-                        className={styles.minus}
-                        onClick={() => handleClickMinus(item)}
-                      >
-                        <MinusOutlined style={{ fontSize: "16px" }} />
-                      </div>
-                      <div className={`${styles.quota} quota`}>
-                        <Form.Item
-                          name={`quota_${item.card_id}`}
-                          initialValue={item.quota ? Number(item.quota) : 1}
-                        >
-                          <InputNumber
-                            formatter={(value) => (!value ? 1 : value)}
-                            precision={0}
-                            parser={(value) => Math.abs(value)}
-                            onChange={() => updateTotalQuota()}
-                          />
-                        </Form.Item>
-                      </div>
-                      <div
-                        className={styles.plus}
-                        onClick={() => handleClickPlus(item)}
-                      >
-                        <PlusOutlined style={{ fontSize: "16px" }} />
-                      </div>
-                    </div>
-                    {/* {items.length >= 2 && (
-                      <CloseOutlined
-                        className={styles.closeBtn}
-                        onClick={() => handleRemoveItem(item)}
-                      />
-                    )} */}
-                  </div>
-                  <Divider style={{ margin: 0 }} />
-                </div>
-              </SwipeAction>
-            );
-          })}
-      </div>
+      <div className={styles.itemContainer}>{renderItemContainer()}</div>
     </>
   );
 };
