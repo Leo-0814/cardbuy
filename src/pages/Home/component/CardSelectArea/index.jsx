@@ -1,6 +1,6 @@
 import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Dialog } from "antd-mobile";
-import { useState } from "react";
+import { Draggable, Droppable } from "react-beautiful-dnd";
 import { useNavigate } from "react-router-dom";
 import { useLogin } from "../../../../context/LoginContext";
 import styles from "./style.module.scss";
@@ -10,8 +10,9 @@ const CardSelectArea = ({
   setCardSelect,
   handleRemoveCard,
   setOpenOrderDrawer,
+  showSelectCard,
+  setShowSelectCard = () => {},
 }) => {
-  const [showSelectCard, setShowSelectCard] = useState(false);
   const { isLogin } = useLogin();
   const navigate = useNavigate();
   const handleClickCart = (e) => {
@@ -57,7 +58,7 @@ const CardSelectArea = ({
         className={`${styles.container} ${
           showSelectCard && styles.showSelectCard
         }`}
-        onClick={(e) => {
+        onClick={() => {
           if (!showSelectCard) setShowSelectCard(true);
         }}
       >
@@ -126,25 +127,64 @@ const CardSelectArea = ({
         </div>
         <div className={styles.cardArea}>
           <div className={styles.cardList}>
-            {cardSelect?.map((card) => {
-              return (
+            <Droppable droppableId="cardSelect" direction="horizontal">
+              {(provided, snapshot) => (
                 <div
-                  className={`${styles.card} ${
-                    showSelectCard && styles.showSelectCard
-                  }`}
-                  key={card.card_id}
-                  onClick={() => {
-                    if (showSelectCard) handleRemoveCard(card.card_id);
+                  ref={provided.innerRef}
+                  style={{
+                    display: "flex",
+                    overflowX: "auto",
+                    overflowY: "hidden",
+                    height: "120px",
                   }}
+                  {...provided.droppableProps}
                 >
-                  <img
-                    className={styles.cardImg}
-                    src={card.image}
-                    alt={card.card_name}
-                  />
+                  {cardSelect?.map((card, index) => {
+                    return (
+                      <Draggable
+                        key={card.card_id}
+                        draggableId={card.card_id}
+                        index={index}
+                        isDragDisabled={!showSelectCard}
+                      >
+                        {(provided, snapshot) => {
+                          return (
+                            <div
+                              ref={provided.innerRef}
+                              {...provided.draggableProps}
+                              {...provided.dragHandleProps}
+                              style={{
+                                ...provided.draggableProps.style,
+                                opacity: snapshot.isDragging ? 0.8 : 1,
+                                top: snapshot.isDragging && 50,
+                              }}
+                            >
+                              <div
+                                className={`${styles.card} ${
+                                  showSelectCard && styles.showSelectCard
+                                }`}
+                                key={card.card_id}
+                                onClick={() => {
+                                  if (showSelectCard)
+                                    handleRemoveCard(card.card_id);
+                                }}
+                              >
+                                <img
+                                  className={styles.cardImg}
+                                  src={card.image}
+                                  alt={card.card_name}
+                                />
+                              </div>
+                            </div>
+                          );
+                        }}
+                      </Draggable>
+                    );
+                  })}
+                  {provided.placeholder}
                 </div>
-              );
-            })}
+              )}
+            </Droppable>
           </div>
         </div>
       </div>

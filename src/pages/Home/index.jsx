@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { DragDropContext } from "react-beautiful-dnd";
 import { OrderDrawer } from "../../component/index.js";
 import localStorageKey from "../../enumerations/localStorageKey.js";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
@@ -15,7 +16,7 @@ const Home = () => {
     game_mark: [],
   });
   const [localSearchValue, setLocalSearchValue] = useState(searchValue);
-
+  const [showSelectCard, setShowSelectCard] = useState(false);
   const localStorageCardSelect = localStorage.getItem(
     localStorageKey.CARD_SELECT
   )
@@ -26,9 +27,32 @@ const Home = () => {
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [openHotRender, setOpenHotRender] = useState(false);
   const { data: galleriesItems } = useGetCardSeries();
-
   const handleRemoveCard = (id) => {
     return setCardSelect((prev) => prev.filter((card) => card.card_id !== id));
+  };
+
+  const reorder = (list, startIndex, endIndex) => {
+    const result = Array.from(list);
+    const [removed] = result.splice(startIndex, 1);
+    result.splice(endIndex, 0, removed);
+
+    return result;
+  };
+  const onDragStart = () => {
+    // if (!showSelectCard) setShowSelectCard(true);
+  };
+  const onDragEnd = (result) => {
+    if (!result.destination) return;
+    // const [remove] = newItemObj[source.droppableId].items.splice(
+    //   source.index,
+    //   1
+    // );
+    const newList = reorder(
+      cardSelect,
+      result.source.index,
+      result.destination.index
+    );
+    setCardSelect([...newList]);
   };
 
   useEffect(() => {
@@ -40,46 +64,50 @@ const Home = () => {
     }
   }, [cardSelect]);
   return (
-    <div className={styles.home}>
-      <Header />
-      <Search
-        setSearchValue={setSearchValue}
-        localSearchValue={localSearchValue}
-        setLocalSearchValue={setLocalSearchValue}
-        openHotRender={openHotRender}
-        setOpenHotRender={setOpenHotRender}
-        setOpenFilterDrawer={setOpenFilterDrawer}
-      />
-      <CardList
-        searchValue={searchValue}
-        cardSelect={cardSelect}
-        setCardSelect={setCardSelect}
-        handleRemoveCard={handleRemoveCard}
-        openFilterDrawer={openFilterDrawer}
-        openHotRender={openHotRender}
-      />
-      <CardSelectArea
-        cardSelect={cardSelect}
-        setCardSelect={setCardSelect}
-        handleRemoveCard={handleRemoveCard}
-        setOpenOrderDrawer={setOpenOrderDrawer}
-      />
-      <FilterDrawer
-        openFilterDrawer={openFilterDrawer}
-        setOpenFilterDrawer={setOpenFilterDrawer}
-        setSearchValue={setSearchValue}
-        localSearchValue={localSearchValue}
-        setLocalSearchValue={setLocalSearchValue}
-        galleriesItems={galleriesItems}
-      />
-      <OrderDrawer
-        openOrderDrawer={openOrderDrawer}
-        setOpenOrderDrawer={setOpenOrderDrawer}
-        items={cardSelect}
-        setItems={setCardSelect}
-        galleriesItems={galleriesItems}
-      />
-    </div>
+    <DragDropContext onDragStart={onDragStart} onDragEnd={onDragEnd}>
+      <div className={styles.home}>
+        <Header />
+        <Search
+          setSearchValue={setSearchValue}
+          localSearchValue={localSearchValue}
+          setLocalSearchValue={setLocalSearchValue}
+          openHotRender={openHotRender}
+          setOpenHotRender={setOpenHotRender}
+          setOpenFilterDrawer={setOpenFilterDrawer}
+        />
+        <CardList
+          searchValue={searchValue}
+          cardSelect={cardSelect}
+          setCardSelect={setCardSelect}
+          handleRemoveCard={handleRemoveCard}
+          openFilterDrawer={openFilterDrawer}
+          openHotRender={openHotRender}
+        />
+        <CardSelectArea
+          cardSelect={cardSelect}
+          setCardSelect={setCardSelect}
+          handleRemoveCard={handleRemoveCard}
+          setOpenOrderDrawer={setOpenOrderDrawer}
+          showSelectCard={showSelectCard}
+          setShowSelectCard={setShowSelectCard}
+        />
+        <FilterDrawer
+          openFilterDrawer={openFilterDrawer}
+          setOpenFilterDrawer={setOpenFilterDrawer}
+          setSearchValue={setSearchValue}
+          localSearchValue={localSearchValue}
+          setLocalSearchValue={setLocalSearchValue}
+          galleriesItems={galleriesItems}
+        />
+        <OrderDrawer
+          openOrderDrawer={openOrderDrawer}
+          setOpenOrderDrawer={setOpenOrderDrawer}
+          items={cardSelect}
+          setItems={setCardSelect}
+          galleriesItems={galleriesItems}
+        />
+      </div>
+    </DragDropContext>
   );
 };
 
