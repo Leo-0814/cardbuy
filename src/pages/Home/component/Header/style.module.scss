@@ -1,5 +1,6 @@
 .header {
   width: 100%;
+  max-width: var(--maxWidthInPc);
   height: var(--homeHeaderHeight);
   padding: 9px 12px;
   border-bottom: 1px solid var(--line1);

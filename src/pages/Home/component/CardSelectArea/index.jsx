@@ -2,6 +2,7 @@ import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Dialog } from "antd-mobile";
 import { Draggable, Droppable } from "react-beautiful-dnd";
 import { useNavigate } from "react-router-dom";
+import { MAX_WIDTH_IN_PC } from "../../../../config";
 import { useLogin } from "../../../../context/LoginContext";
 import styles from "./style.module.scss";
 
@@ -15,6 +16,17 @@ const CardSelectArea = ({
 }) => {
   const { isLogin } = useLogin();
   const navigate = useNavigate();
+  const isMobile = () => {
+    let flag = navigator.userAgent.match(
+      /(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i
+    );
+    return flag;
+  };
+  const leftSideInPc = () => {
+    const widthPc = document.body.clientWidth;
+    const result = (widthPc - MAX_WIDTH_IN_PC) / 2;
+    if (!isMobile()) return result.toString() + "px";
+  };
   const handleClickCart = (e) => {
     e.stopPropagation();
     if (!isLogin) {
@@ -157,9 +169,12 @@ const CardSelectArea = ({
                                 ...provided.draggableProps.style,
                                 opacity: snapshot.isDragging ? 0.8 : 1,
                                 top: snapshot.isDragging && 50,
+                                marginLeft:
+                                  snapshot.isDragging && `-${leftSideInPc()}`,
                               }}
                             >
                               <div
+                                id={`card_${index}`}
                                 className={`${styles.card} ${
                                   showSelectCard && styles.showSelectCard
                                 }`}

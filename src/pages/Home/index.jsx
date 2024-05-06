@@ -38,15 +38,8 @@ const Home = () => {
 
     return result;
   };
-  const onDragStart = () => {
-    // if (!showSelectCard) setShowSelectCard(true);
-  };
   const onDragEnd = (result) => {
     if (!result.destination) return;
-    // const [remove] = newItemObj[source.droppableId].items.splice(
-    //   source.index,
-    //   1
-    // );
     const newList = reorder(
       cardSelect,
       result.source.index,
@@ -64,7 +57,7 @@ const Home = () => {
     }
   }, [cardSelect]);
   return (
-    <DragDropContext onDragStart={onDragStart} onDragEnd={onDragEnd}>
+    <DragDropContext onDragEnd={onDragEnd}>
       <div className={styles.home}>
         <Header />
         <Search
