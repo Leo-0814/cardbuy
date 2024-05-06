@@ -47,7 +47,6 @@ const Home = () => {
     //   source.index,
     //   1
     // );
-    console.log(result, result.source.index, result.destination.index);
     const newList = reorder(
       cardSelect,
       result.source.index,
