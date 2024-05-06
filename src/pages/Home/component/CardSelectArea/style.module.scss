@@ -51,17 +51,14 @@
     background-color: var(--white);
     .cardList {
       height: 120px;
-      padding: 0 12px;
-      overflow-x: scroll;
-      overflow-y: hidden;
-      display: flex;
       .card {
+        height: 100%;
         width: 20px;
         &.showSelectCard {
           width: 65px;
         }
         .cardImg {
-          height: 120px;
+          height: 100%;
           box-shadow: -4px 0px 5px 0px #00000033;
           border-radius: 5px;
         }
