@@ -29,7 +29,7 @@ const OrderDetail = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const orderId = location.pathname.split("/")[2];
-  const { data: orderData, isSuccess } = useGetOrder({ orderId });
+  const { data: orderData, isSuccess, isLoading } = useGetOrder({ orderId });
   const { data: galleriesItems } = useGetCardSeries();
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${location.pathname}`;
 
@@ -208,6 +208,9 @@ const OrderDetail = () => {
         setLoading={setLoading}
         orderData={orderData}
         isOpenDrawer={parsed.get("isOpenDrawer") || false}
+        setOpenOrderDrawer={setOpenOrderDrawer}
+        setCopyItems={setCopyItems}
+        isLoading={isLoading}
       />
     </div>
   );

@@ -124,7 +124,9 @@ const OrderList = () => {
                   }}
                 >
                   <List.Item
-                    onClick={() => navigate(`/order/${item.pack_id}`)}
+                    onClick={() =>
+                      navigate(`/order/${item.pack_id}?isOpenDrawer=true`)
+                    }
                     key={index}
                   >
                     <div className={styles.order}>

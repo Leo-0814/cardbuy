@@ -17,7 +17,11 @@ const OrderPhotoDrawer = ({
   setLoading,
   orderData,
   isOpenDrawer,
+  setOpenOrderDrawer,
+  setCopyItems,
+  isLoading,
 }) => {
+  const orderId = window.location.pathname.split("/")[2];
   const renderMultiplePhoto = () => {
     let result = [];
     for (let i = 0; i < Math.ceil(items.length / 12); i++) {
@@ -177,12 +181,25 @@ const OrderPhotoDrawer = ({
     >
       <Header
         title={"商品圖"}
+        extra={true}
         drawer={true}
         toPage={"/order"}
+        orderId={orderId}
+        orderData={orderData?.content}
+        setOpenOrderDrawer={setOpenOrderDrawer}
         setOpenOrderPhotoDrawer={setOpenOrderPhotoDrawer}
         isOpenDrawer={isOpenDrawer}
+        items={items}
+        setCopyItems={setCopyItems}
       />
-      <div className={styles.drawerBody}>{renderPhoto()}</div>
+      {isLoading ? (
+        <div style={{ textAlign: "center", padding: "20px" }}>
+          <DotLoading />
+          <span>加載中</span>
+        </div>
+      ) : (
+        <div className={styles.drawerBody}>{renderPhoto()}</div>
+      )}
       <ActionArea
         text={
           <span>下載圖片{loading && <DotLoading color="var(--white)" />}</span>

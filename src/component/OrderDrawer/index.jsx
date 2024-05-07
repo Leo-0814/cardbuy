@@ -1,7 +1,8 @@
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
-import { Drawer, Form, Steps } from "antd";
+import { Drawer, Form, Steps, message } from "antd";
 import { Dialog, DotLoading } from "antd-mobile";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { DECK_LIMIT } from "../../config";
 import { TYPE } from "../../enumerations/type";
 import { usePackOrder } from "../../pages/Home/hooks/index.hooks";
@@ -28,6 +29,7 @@ const OrderDrawer = ({
   const [totalQuota, setTotalQuota] = useState(0);
   const [currentType, setCurrentType] = useState("");
   const [form] = Form.useForm();
+  const navigate = useNavigate();
   const { mutate: packOrder, isPending } = usePackOrder();
   const stepItems = [
     {
@@ -94,8 +96,10 @@ const OrderDrawer = ({
       },
       {
         onSuccess: (data) => {
-          setStep(2);
-          setResOrderData(data);
+          // setStep(2);
+          // setResOrderData(data);
+          message.success("訂單已成立");
+          navigate(`/order/${data.packId}?isOpenDrawer=true`);
         },
         onError: (error) => {
           console.log("pack order", error);
