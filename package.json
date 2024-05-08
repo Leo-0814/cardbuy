@@ -19,6 +19,7 @@
     "canvas2image": "^1.0.5",
     "clipboard": "^2.0.11",
     "clsx": "^2.0.0",
+    "dom-to-image": "^2.6.0",
     "file-saver": "^2.0.5",
     "firebase": "^10.3.1",
     "flag-icons": "^6.11.1",

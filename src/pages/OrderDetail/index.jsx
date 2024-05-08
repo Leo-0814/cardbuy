@@ -29,9 +29,14 @@ const OrderDetail = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const orderId = location.pathname.split("/")[2];
-  const { data: orderData, isSuccess, isLoading } = useGetOrder({ orderId });
+  const {
+    data: orderData,
+    isSuccess,
+    isLoading,
+    isRefetching,
+  } = useGetOrder({ orderId });
   const { data: galleriesItems } = useGetCardSeries();
-  const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${location.pathname}`;
+  const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${location.pathname}${location.search}`;
 
   const htmlToCanvas = async (_node) => {
     const zip = new JSZip();
@@ -211,6 +216,8 @@ const OrderDetail = () => {
         setOpenOrderDrawer={setOpenOrderDrawer}
         setCopyItems={setCopyItems}
         isLoading={isLoading}
+        isRefetching={isRefetching}
+        actionButtons={ACTION_BUTTONS}
       />
     </div>
   );

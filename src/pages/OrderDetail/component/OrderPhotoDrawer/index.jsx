@@ -1,5 +1,7 @@
 import { Drawer } from "antd";
-import { DotLoading, Grid } from "antd-mobile";
+import { DotLoading, Grid, Mask } from "antd-mobile";
+import html2canvas from "html2canvas";
+import { useEffect, useRef, useState } from "react";
 import { Header } from "../../../../component";
 import { TYPE } from "../../../../enumerations/type";
 import { moneyFormat } from "../../../../plugins/common";
@@ -20,8 +22,27 @@ const OrderPhotoDrawer = ({
   setOpenOrderDrawer,
   setCopyItems,
   isLoading,
+  isRefetching,
+  actionButtons,
 }) => {
+  const [visible, setVisible] = useState(true);
+  const printRef = useRef();
   const orderId = window.location.pathname.split("/")[2];
+  const getImg = async (node) => {
+    if (!node) {
+      return;
+    }
+    await html2canvas(node, {
+      useCORS: true,
+    }).then(async (canvas) => {
+      const data = canvas.toDataURL("image/jpg");
+      var img = new Image();
+      img.src = data;
+      img.setAttribute("class", `${styles.exportImg}`);
+      document.getElementById("export-img").appendChild(img);
+      setVisible(false);
+    });
+  };
   const renderMultiplePhoto = () => {
     let result = [];
     for (let i = 0; i < Math.ceil(items.length / 12); i++) {
@@ -91,7 +112,7 @@ const OrderPhotoDrawer = ({
   };
   const renderPhoto = () => {
     return (
-      <div className={styles.container} id="node">
+      <div className={styles.container} id="node" ref={printRef}>
         <div
           className={styles.borderContainer}
           style={{
@@ -170,6 +191,16 @@ const OrderPhotoDrawer = ({
       </div>
     );
   };
+  useEffect(() => {
+    const AsyncGetImg = async () => {
+      await getImg(printRef?.current);
+    };
+    if (!isRefetching && !isLoading) {
+      setTimeout(() => {
+        AsyncGetImg();
+      }, [500]);
+    }
+  }, [isLoading, isRefetching]);
   return (
     <Drawer
       open={open}
@@ -179,6 +210,16 @@ const OrderPhotoDrawer = ({
       className="order-photo-drawer"
       onClose={null}
     >
+      <Mask
+        color="white"
+        visible={visible}
+        // onMaskClick={() => setVisible(false)}
+      >
+        <div style={{ textAlign: "center", padding: "60px" }}>
+          <DotLoading />
+          <span>圖片加載中，請稍候</span>
+        </div>
+      </Mask>
       <Header
         title={"商品圖"}
         extra={true}
@@ -192,18 +233,15 @@ const OrderPhotoDrawer = ({
         items={items}
         setCopyItems={setCopyItems}
       />
-      {isLoading ? (
-        <div style={{ textAlign: "center", padding: "20px" }}>
-          <DotLoading />
-          <span>加載中</span>
-        </div>
-      ) : (
+      <div style={{ position: "relative" }}>
         <div className={styles.drawerBody}>{renderPhoto()}</div>
-      )}
+        <div className={styles.exportImgContainer} id="export-img"></div>
+      </div>
       <ActionArea
         text={
           <span>下載圖片{loading && <DotLoading color="var(--white)" />}</span>
         }
+        items={actionButtons}
         loading={loading}
         onClick={() => {
           const node = document.querySelectorAll("#node");

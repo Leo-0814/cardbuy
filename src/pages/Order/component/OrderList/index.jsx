@@ -30,11 +30,11 @@ const OrderList = () => {
     },
   ];
   const rightActions = [
-    {
-      key: "orderPhoto",
-      text: "商品圖",
-      color: "var(--warning6)",
-    },
+    // {
+    //   key: "orderPhoto",
+    //   text: "商品圖",
+    //   color: "var(--warning6)",
+    // },
     {
       key: "delete",
       text: "刪除",
