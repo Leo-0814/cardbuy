@@ -7,7 +7,7 @@ const GOOGLE_CLIENT_ID =
 const VERSION = "1.0.2";
 const DECK_LIMIT = 60;
 const MAX_WIDTH_IN_PC = 450;
-const GA_CODE = "";
+const GA_CODE = "G-CBV8B3MM4W";
 
 export {
   API_DOMAIN,
