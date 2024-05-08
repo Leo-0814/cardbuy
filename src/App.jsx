@@ -1,9 +1,10 @@
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ConfigProvider } from "antd";
 import { useEffect } from "react";
+import TagManager from "react-gtm-module";
 import "./App.css";
 import FontSetting from "./component/FontSetting";
-import { GOOGLE_CLIENT_ID } from "./config";
+import { GA_CODE, GOOGLE_CLIENT_ID } from "./config";
 import Context from "./context";
 import { useLogin } from "./context/LoginContext";
 import "./plugins/i18n";
@@ -22,10 +23,19 @@ function App() {
       return null;
     });
   };
+  const initGTAG = () => {
+    if (GA_CODE === "" || GA_CODE === null || GA_CODE === undefined) return;
+    TagManager.initialize({
+      gtmId: GA_CODE,
+    });
+  };
 
   useEffect(() => {
     setTheme();
   }, [theme]);
+  useEffect(() => {
+    initGTAG();
+  }, []);
   useEffect(() => {
     var u = navigator.userAgent,
       ua = navigator.userAgent.toLowerCase();
