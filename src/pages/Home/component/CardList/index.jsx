@@ -9,11 +9,11 @@ import { useEffect, useRef, useState } from "react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-photo-view/dist/react-photo-view.css";
 import { queryClient } from "../../../..";
+import { Magnifier } from "../../../../component";
 import { queryKey } from "../../../../enumerations/queryKey";
 import { statusRecord } from "../../../../enumerations/statusRecord";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
 import { useGetCardSearch } from "../../hooks/index.hooks";
-import PreviewCard from "../PreviewCard";
 import styles from "./style.module.scss";
 import "./style.scss";
 
@@ -24,9 +24,9 @@ const CardList = ({
   handleRemoveCard,
   openFilterDrawer,
   openHotRender,
+  setShowPrev,
+  setCardSrc,
 }) => {
-  const [showPrev, setShowPrev] = useState(false);
-  const [cardSrc, setCardSrc] = useState(null);
   const [cardSearchData, setCardSearchData] = useState(null);
   const [params, setParams] = useState(null);
 
@@ -60,11 +60,6 @@ const CardList = ({
     isFetching: isFetchingNextPage,
   });
 
-  const handleClickPreview = (e, src) => {
-    e.stopPropagation();
-    setShowPrev(true);
-    setCardSrc(src);
-  };
   const handleAddCard = (card) => {
     if (isSelected(card.card_id)) return;
     setCardSelect((prev) => [...prev, card]);
@@ -153,26 +148,29 @@ const CardList = ({
                             : handleAddCard(card);
                         }}
                       >
-                        <div className={styles.cardImgArea}>
-                          <LazyLoadImage
-                            className={styles.cardImg}
-                            src={card.image}
-                            alt={card.card_name}
-                          />
-                          <div
-                            className={`${styles.cardMask} ${
-                              isSelected(card.card_id) && styles.selected
-                            }`}
-                          >
-                            <span className={styles.cardMaskText}>已選擇</span>
-                          </div>
-                        </div>
-                        <img
-                          className={styles.magnifier}
-                          src={`/images/magnifier.png`}
-                          alt="magnifier"
-                          onClick={(e) => handleClickPreview(e, card.image)}
-                        />
+                        <Magnifier
+                          children={
+                            <div className={styles.cardImgArea}>
+                              <LazyLoadImage
+                                className={styles.cardImg}
+                                src={card.image}
+                                alt={card.card_name}
+                              />
+                              <div
+                                className={`${styles.cardMask} ${
+                                  isSelected(card.card_id) && styles.selected
+                                }`}
+                              >
+                                <span className={styles.cardMaskText}>
+                                  已選擇
+                                </span>
+                              </div>
+                            </div>
+                          }
+                          card={card}
+                          setShowPrev={setShowPrev}
+                          setCardSrc={setCardSrc}
+                        ></Magnifier>
                       </div>
                     );
                   });
@@ -198,11 +196,6 @@ const CardList = ({
           </div>
         </div>
       </div>
-      <PreviewCard
-        showPrev={showPrev}
-        setShowPrev={setShowPrev}
-        src={cardSrc}
-      />
     </>
   );
 };

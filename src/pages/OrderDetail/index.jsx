@@ -49,7 +49,7 @@ const OrderDetail = () => {
     for (let i = 0; i < _node.length; i++) {
       await html2canvas(_node[i], {
         useCORS: true,
-        scale: 3,
+        scale: 5,
       }).then(async (canvas) => {
         if (_node.length <= 0) return;
         if (_node.length <= 1) {

@@ -14,6 +14,7 @@ import {
 } from "../../pages/Home/enumeration/energyItemsEnum";
 import { gameMarkItems } from "../../pages/Home/enumeration/gameMarkItemsEnum";
 import { typeItems } from "../../pages/Home/enumeration/typeItemsEnum";
+import Magnifier from "../Magnifier";
 import styles from "./style.module.scss";
 import "./style.scss";
 
@@ -27,7 +28,10 @@ const Step0 = ({
   updateTotalQuota,
   currentType,
   setCurrentType,
+  setShowPrev,
+  setCardSrc,
 }) => {
+  console.log(items);
   const rightActions = [
     // {
     //   key: "orderPhoto",
@@ -183,11 +187,18 @@ const Step0 = ({
                           <div key={index}>
                             <div className={styles.item}>
                               <div className={styles.leftContainer}>
-                                <img
-                                  className={styles.image}
-                                  src={item.image}
-                                  alt={item.card_name}
-                                />
+                                <Magnifier
+                                  children={
+                                    <img
+                                      className={styles.image}
+                                      src={item.image}
+                                      alt={item.card_name}
+                                    />
+                                  }
+                                  card={item}
+                                  setShowPrev={setShowPrev}
+                                  setCardSrc={setCardSrc}
+                                ></Magnifier>
                                 <div className={styles.data}>
                                   <div className={styles.dataName}>
                                     {item.card_name}
@@ -254,6 +265,7 @@ const Step0 = ({
                                         formatter={(value) =>
                                           !value ? 0 : value
                                         }
+                                        parser={(value) => Math.abs(value)}
                                       />
                                     </Form.Item>
                                   </div>
@@ -277,7 +289,6 @@ const Step0 = ({
                                       formatter={(value) =>
                                         !value ? 1 : value
                                       }
-                                      precision={0}
                                       parser={(value) => Math.abs(value)}
                                       onChange={() => updateTotalQuota()}
                                     />

@@ -35,7 +35,6 @@
     .card {
       position: relative;
       .cardImgArea {
-        position: relative;
         .cardImg {
           width: 100%;
           border-radius: 5px;
@@ -61,14 +60,6 @@
             font-weight: normal;
           }
         }
-      }
-      .magnifier {
-        width: 20px;
-        height: 20px;
-        position: absolute;
-        right: 5px;
-        top: 5px;
-        cursor: pointer;
       }
     }
   }

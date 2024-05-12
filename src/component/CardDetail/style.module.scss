@@ -56,13 +56,13 @@
         .image {
           width: 64px;
           height: 100%;
-          margin-right: 16px;
           border-radius: 5px;
         }
         .data {
           display: flex;
           flex-direction: column;
           justify-content: space-around;
+          margin-left: 16px;
           .dataTitle {
             color: var(--text3);
             font-size: 14px;

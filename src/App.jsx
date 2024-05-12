@@ -63,6 +63,9 @@ function App() {
             Steps: {
               iconSizeSM: 20,
             },
+            InputNumber: {
+              activeShadow: 0,
+            },
           },
         }}
       >

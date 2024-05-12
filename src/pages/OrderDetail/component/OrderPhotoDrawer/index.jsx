@@ -137,7 +137,7 @@ const OrderPhotoDrawer = ({
               </div>
             </div>
             <div className={styles.cardList}>
-              <Grid columns={5} gap={[8, 0]}>
+              <Grid columns={5} gap={[4, 0]}>
                 {items.map((item, index) => {
                   return (
                     <Grid.Item key={index}>

@@ -1,6 +1,7 @@
 import { Divider } from "antd-mobile";
 import { TYPE } from "../../enumerations/type";
 import { findTotalQuota, moneyFormat } from "../../plugins/common";
+import Magnifier from "../Magnifier";
 import styles from "./style.module.scss";
 
 const CardDetail = ({
@@ -8,6 +9,8 @@ const CardDetail = ({
   items,
   findValue = () => {},
   showTotalArea,
+  setShowPrev,
+  setCardSrc,
 }) => {
   return (
     <>
@@ -45,11 +48,18 @@ const CardDetail = ({
               return (
                 <div className={styles.item} key={index}>
                   <div className={styles.leftContainer}>
-                    <img
-                      className={styles.image}
-                      src={item.image}
-                      alt={item.card_name}
-                    />
+                    <Magnifier
+                      children={
+                        <img
+                          className={styles.image}
+                          src={item.image}
+                          alt={item.card_name}
+                        />
+                      }
+                      card={item}
+                      setShowPrev={setShowPrev}
+                      setCardSrc={setCardSrc}
+                    ></Magnifier>
                     <div className={styles.data}>
                       <div className={styles.dataTitle}>
                         數量
@@ -60,7 +70,9 @@ const CardDetail = ({
                       <div className={styles.dataTitle}>
                         單價
                         <span className={styles.dataValue}>
-                          {moneyFormat(findValue("price", item))}
+                          {findValue("price", item) === 0
+                            ? "-"
+                            : moneyFormat(findValue("price", item))}
                         </span>
                       </div>
                       <div className={styles.dataDescribe}>

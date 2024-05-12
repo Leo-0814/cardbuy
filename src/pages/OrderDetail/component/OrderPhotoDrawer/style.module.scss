@@ -2,7 +2,7 @@
   // height: 100%;
   overflow-y: scroll;
   padding-bottom: 200px;
-  opacity: 0;
+  // opacity: 0;
   .container {
     padding: 8px 12px;
     .borderContainer {
@@ -39,17 +39,6 @@
             padding-top: 1px;
             .card {
               position: relative;
-              // &::after {
-              //   content: "";
-              //   width: 100%;
-              //   height: 55%;
-              //   background-color: var(--orderPhotoCardCover);
-              //   border-radius: 0 0 4px 4px;
-              //   position: absolute;
-              //   z-index: 0;
-              //   left: 0;
-              //   top: 43%;
-              // }
               .image {
                 width: 100%;
                 position: relative;
@@ -58,64 +47,56 @@
               .cardData {
                 position: absolute;
                 z-index: 1;
-                top: 50%;
+                top: 40%;
                 width: 100%;
-                height: 50%;
+                height: 60%;
                 border-radius: 0 0 4px 4px;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
-                justify-content: space-around;
+                justify-content: center;
                 text-align: center;
                 background-color: var(--orderPhotoCardCover);
                 border-radius: 0 0 4px 4px;
-                .comment {
-                  min-height: 12px;
-                  font-size: 8px;
-                  font-weight: 700;
-                  position: relative;
-                  font-family: "Inter";
-                  color: var(--text5);
+                .comment,
+                .amount {
                   display: flex;
                   align-items: center;
+                  font-weight: 700;
+                  font-family: "Inter";
                   &::before {
                     content: attr(data-stroke);
                     position: absolute;
                     z-index: -1;
-                    -webkit-text-stroke: 4px var(--white);
-                    text-stroke: 4px var(--white);
+                    -webkit-text-stroke: 2px var(--white);
+                    text-stroke: 2px var(--white);
                   }
+                }
+                .comment {
+                  min-height: 10px;
+                  font-size: 8px;
+                  position: relative;
+                  color: var(--text5);
                 }
                 .amount {
                   min-height: 18px;
                   font-size: 16px;
-                  font-weight: 700;
-                  font-family: "Inter";
                   color: var(--danger6);
-                  display: flex;
-                  align-items: center;
-                  &::before {
-                    content: attr(data-stroke);
-                    position: absolute;
-                    z-index: -1;
-                    -webkit-text-stroke: 4px var(--white);
-                    text-stroke: 4px var(--white);
-                  }
                 }
                 .quota {
                   border-radius: 100%;
-                  width: 14px;
-                  min-height: 14px;
+                  width: 18px;
+                  min-height: 18px;
                   display: flex;
                   align-items: center;
                   justify-content: center;
                   text-align: center;
+                  padding-bottom: 2px;
                   .quotaValue {
                     color: var(--white);
-                    font-size: 10px;
+                    font-size: 14px;
                     font-weight: 700;
                     font-family: "Inter";
-                    line-height: 8px;
                   }
                 }
               }
@@ -140,6 +121,7 @@
   top: 0;
   margin-top: 8px;
   overflow-y: scroll;
+  opacity: 0;
   padding-bottom: 300px;
   .exportImg {
     width: 100%;
