@@ -1,6 +1,8 @@
+import { usePreviewCard } from "../../context/PreviewCardContext";
 import styles from "./style.module.scss";
 
-const Magnifier = ({ children, card, setShowPrev, setCardSrc }) => {
+const Magnifier = ({ children, card }) => {
+  const { setShowPrev, setCardSrc } = usePreviewCard();
   const handleClickPreview = (e, src) => {
     e.stopPropagation();
     setShowPrev(true);

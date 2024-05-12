@@ -22,8 +22,6 @@ const OrderDrawer = ({
   setItems,
   galleriesItems,
   orderData,
-  setShowPrev,
-  setCardSrc,
 }) => {
   const [step, setStep] = useState(0);
   const [fields, setFields] = useState({});
@@ -192,16 +190,9 @@ const OrderDrawer = ({
               updateTotalQuota={updateTotalQuota}
               currentType={currentType}
               setCurrentType={setCurrentType}
-              setShowPrev={setShowPrev}
-              setCardSrc={setCardSrc}
             />
           ) : step === 1 ? (
-            <Step1
-              items={items}
-              fieldsValue={fields}
-              setShowPrev={setShowPrev}
-              setCardSrc={setCardSrc}
-            />
+            <Step1 items={items} fieldsValue={fields} />
           ) : (
             <Step2 resOrderData={resOrderData} />
           )}

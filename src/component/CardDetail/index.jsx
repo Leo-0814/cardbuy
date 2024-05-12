@@ -9,8 +9,6 @@ const CardDetail = ({
   items,
   findValue = () => {},
   showTotalArea,
-  setShowPrev,
-  setCardSrc,
 }) => {
   return (
     <>
@@ -57,8 +55,6 @@ const CardDetail = ({
                         />
                       }
                       card={item}
-                      setShowPrev={setShowPrev}
-                      setCardSrc={setCardSrc}
                     ></Magnifier>
                     <div className={styles.data}>
                       <div className={styles.dataTitle}>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { DragDropContext } from "react-beautiful-dnd";
-import { OrderDrawer, PreviewCard } from "../../component/index.js";
+import { OrderDrawer } from "../../component/index.js";
 import localStorageKey from "../../enumerations/localStorageKey.js";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks.js";
 import { CardSelectArea, FilterDrawer, Header, Search } from "./component";
@@ -26,8 +26,6 @@ const Home = () => {
   const [openFilterDrawer, setOpenFilterDrawer] = useState(false);
   const [openOrderDrawer, setOpenOrderDrawer] = useState(false);
   const [openHotRender, setOpenHotRender] = useState(false);
-  const [showPrev, setShowPrev] = useState(false);
-  const [cardSrc, setCardSrc] = useState(null);
   const { data: galleriesItems } = useGetCardSeries();
   const handleRemoveCard = (id) => {
     return setCardSelect((prev) => prev.filter((card) => card.card_id !== id));
@@ -77,8 +75,6 @@ const Home = () => {
           handleRemoveCard={handleRemoveCard}
           openFilterDrawer={openFilterDrawer}
           openHotRender={openHotRender}
-          setShowPrev={setShowPrev}
-          setCardSrc={setCardSrc}
         />
         <CardSelectArea
           cardSelect={cardSelect}
@@ -102,13 +98,6 @@ const Home = () => {
           items={cardSelect}
           setItems={setCardSelect}
           galleriesItems={galleriesItems}
-          setShowPrev={setShowPrev}
-          setCardSrc={setCardSrc}
-        />
-        <PreviewCard
-          showPrev={showPrev}
-          setShowPrev={setShowPrev}
-          src={cardSrc}
         />
       </div>
     </DragDropContext>

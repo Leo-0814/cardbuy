@@ -28,10 +28,7 @@ const Step0 = ({
   updateTotalQuota,
   currentType,
   setCurrentType,
-  setShowPrev,
-  setCardSrc,
 }) => {
-  console.log(items);
   const rightActions = [
     // {
     //   key: "orderPhoto",
@@ -196,8 +193,6 @@ const Step0 = ({
                                     />
                                   }
                                   card={item}
-                                  setShowPrev={setShowPrev}
-                                  setCardSrc={setCardSrc}
                                 ></Magnifier>
                                 <div className={styles.data}>
                                   <div className={styles.dataName}>

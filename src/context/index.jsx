@@ -1,7 +1,10 @@
 import React from "react";
 import { LoginContextProvider } from "./LoginContext";
+import { PreviewCardContextProvider } from "./PreviewCardContext";
 
-const ContextList = [];
+const ContextList = [
+  { name: "PreviewCardContext", context: PreviewCardContextProvider },
+];
 
 function Context(props) {
   let output = props.children;

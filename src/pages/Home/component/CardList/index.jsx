@@ -24,8 +24,6 @@ const CardList = ({
   handleRemoveCard,
   openFilterDrawer,
   openHotRender,
-  setShowPrev,
-  setCardSrc,
 }) => {
   const [cardSearchData, setCardSearchData] = useState(null);
   const [params, setParams] = useState(null);
@@ -168,8 +166,6 @@ const CardList = ({
                             </div>
                           }
                           card={card}
-                          setShowPrev={setShowPrev}
-                          setCardSrc={setCardSrc}
                         ></Magnifier>
                       </div>
                     );
