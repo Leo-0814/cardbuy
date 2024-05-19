@@ -73,20 +73,21 @@
                   }
                 }
                 .comment {
-                  min-height: 10px;
-                  font-size: 8px;
+                  min-height: 24%;
+                  font-size: 2vmin;
                   position: relative;
                   color: var(--text5);
                 }
                 .amount {
-                  min-height: 18px;
-                  font-size: 16px;
+                  min-height: 38%;
+                  font-size: 5vmin;
                   color: var(--danger6);
                 }
                 .quota {
+                  margin: 2px 0;
                   border-radius: 100%;
-                  width: 18px;
-                  min-height: 18px;
+                  width: 32%;
+                  min-height: 38%;
                   display: flex;
                   align-items: center;
                   justify-content: center;
@@ -94,7 +95,7 @@
                   padding-bottom: 2px;
                   .quotaValue {
                     color: var(--white);
-                    font-size: 14px;
+                    font-size: 4vmin;
                     font-weight: 700;
                     font-family: "Inter";
                   }
@@ -103,7 +104,7 @@
             }
             .name {
               width: 100%;
-              font-size: 7px;
+              font-size: 2vmin;
               font-weight: 400;
               text-overflow: ellipsis;
               white-space: nowrap;

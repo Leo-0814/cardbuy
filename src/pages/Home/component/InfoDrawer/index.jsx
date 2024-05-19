@@ -7,7 +7,10 @@ import styles from "./style.module.scss";
 import "./style.scss";
 
 const InfoDrawer = ({ open, onClose, onClickItem }) => {
-  const items = [{ title: "個人資料" }, { title: "訂單" }];
+  const items = [
+    { id: "information", title: "個人資料" },
+    { id: "order", title: "訂單" },
+  ];
   const handleClickLogout = () => {
     logout();
   };
@@ -16,7 +19,7 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
       open={open}
       extra={null}
       closeIcon={null}
-      width="320px"
+      width="80%"
       className="info-drawer"
       onClose={onClose}
     >

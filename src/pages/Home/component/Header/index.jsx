@@ -1,3 +1,4 @@
+import { Dialog } from "antd-mobile";
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { queryClient } from "../../../..";
@@ -13,11 +14,16 @@ const Header = () => {
   const { isLogin } = useLogin();
   const navigate = useNavigate();
   const handleClickItem = (item) => {
-    switch (item.title) {
-      case "個人資料":
-        setOpenInformationDrawer(true);
+    switch (item.id) {
+      case "information":
+        // setOpenInformationDrawer(true);
+        Dialog.alert({
+          title: "提示",
+          content: "近期更新",
+          closeOnMaskClick: true,
+        });
         break;
-      case "訂單":
+      case "order":
         navigate("/order");
         break;
       default:

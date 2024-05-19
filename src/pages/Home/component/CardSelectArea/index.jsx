@@ -2,8 +2,8 @@ import { MinusOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Dialog } from "antd-mobile";
 import { Draggable, Droppable } from "react-beautiful-dnd";
 import { useNavigate } from "react-router-dom";
-import { MAX_WIDTH_IN_PC } from "../../../../config";
 import { useLogin } from "../../../../context/LoginContext";
+import theme from "../../../../theme/theme.json";
 import styles from "./style.module.scss";
 
 const CardSelectArea = ({
@@ -24,7 +24,9 @@ const CardSelectArea = ({
   };
   const leftSideInPc = () => {
     const widthPc = document.body.clientWidth;
+    const MAX_WIDTH_IN_PC = theme["--maxWidthInPc"].replace("px", "");
     const result = (widthPc - MAX_WIDTH_IN_PC) / 2;
+    console.log(MAX_WIDTH_IN_PC);
     if (!isMobile()) return result.toString() + "px";
   };
   const handleClickCart = (e) => {

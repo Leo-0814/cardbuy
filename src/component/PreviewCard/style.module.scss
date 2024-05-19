@@ -4,6 +4,8 @@
   display: none;
   z-index: 10000;
   top: 0;
+  left: 50%;
+  transform: translateX(-50%);
   &.show {
     display: unset;
   }
@@ -11,10 +13,13 @@
     width: 100vw;
     max-width: var(--maxWidthInPc);
     height: 100vh;
-    padding: 40% 10%;
+    padding: 0 10%;
     background-color: var(--previewBg);
+    display: flex;
+    align-items: center;
     .card {
       width: 100%;
+      max-width: 450px;
       height: auto;
       margin: 0 auto;
       animation: popup 0.5s;
