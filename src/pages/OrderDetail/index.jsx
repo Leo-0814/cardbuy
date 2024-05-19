@@ -1,16 +1,20 @@
+import { CopyOutlined, DeleteOutlined, MoreOutlined } from "@ant-design/icons";
 import { Divider, message } from "antd";
+import { Dialog, Popover } from "antd-mobile";
 import { saveAs } from "file-saver";
 import html2canvas from "html2canvas";
 import JSZip from "jszip";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FacebookShareButton, LineShareButton } from "react-share";
+import { queryClient } from "../..";
 import { CardDetail, Header, OrderDrawer } from "../../component";
 import { NAME_DISPLAY, PRODUCTION_DOMAIN, PROTOCOL } from "../../config";
 import { useGetCardSeries } from "../../hooks/cardSeries/cardSeries.hooks";
 import Canvas2Image from "../../plugins/canvas2image";
 import { copyText } from "../../plugins/common";
-import { useGetOrder } from "../OrderDetail/hooks/index.hooks";
+import { userData } from "../../plugins/localStorage";
+import { useDeleteOrder, useGetOrder } from "../OrderDetail/hooks/index.hooks";
 import ActionArea from "./component/ActionArea";
 import actionAreaStyles from "./component/ActionArea/style.module.scss";
 import OrderPhotoDrawer from "./component/OrderPhotoDrawer";
@@ -29,12 +33,72 @@ const OrderDetail = () => {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const orderId = location.pathname.split("/")[2];
+  const userId = userData().userId;
+  const { mutate: deleteOrder } = useDeleteOrder();
   const {
     data: orderData,
     isSuccess,
     isLoading,
     isRefetching,
   } = useGetOrder({ orderId });
+  const actions =
+    userId === orderData?.content?.owner_user_id
+      ? [
+          {
+            key: "copy",
+            text: (
+              <span>
+                <CopyOutlined style={{ marginRight: "4px" }} />
+                複製訂單
+              </span>
+            ),
+            onClick: () => {
+              setCopyItems(items);
+              setOpenOrderDrawer(true);
+            },
+          },
+          {
+            key: "remove",
+            text: (
+              <span
+                style={{ color: "var(--danger6)" }}
+                onClick={() => {
+                  Dialog.confirm({
+                    title: "確認移除訂單？",
+                    closeOnAction: true,
+                    closeOnMaskClick: true,
+                    onConfirm: () => {
+                      deleteOrder(
+                        { orderId },
+                        {
+                          onSuccess: (data) => {
+                            message.success("刪除成功");
+                            setTimeout(() => {
+                              queryClient.clear();
+                              navigate("/order");
+                            }, [1000]);
+                          },
+                        }
+                      );
+                    },
+                  });
+                }}
+              >
+                <DeleteOutlined style={{ marginRight: "4px" }} />
+                移除訂單
+              </span>
+            ),
+          },
+        ]
+      : [
+          {
+            key: "copy",
+            text: "複製訂單",
+            onClick: () => {
+              setOpenOrderDrawer(true);
+            },
+          },
+        ];
   const { data: galleriesItems } = useGetCardSeries();
   const path = `${PROTOCOL}://${PRODUCTION_DOMAIN}${location.pathname}${location.search}`;
 
@@ -170,13 +234,20 @@ const OrderDetail = () => {
     <div className={styles.orderDetail}>
       <Header
         title={`#${orderId}`}
-        extra={true}
+        extra={
+          <Popover.Menu
+            actions={actions.map((action) => ({
+              ...action,
+              icon: null,
+            }))}
+            placement="bottom-end"
+            trigger="click"
+            mode="dark"
+          >
+            <MoreOutlined style={{ fontSize: "16px", cursor: "pointer" }} />
+          </Popover.Menu>
+        }
         toPage={"/order"}
-        orderId={orderId}
-        orderData={orderData?.content}
-        setOpenOrderDrawer={setOpenOrderDrawer}
-        items={items}
-        setCopyItems={setCopyItems}
       />
       <Divider style={{ margin: 0 }} />
       <div className={styles.cardDetailContainer}>
@@ -213,11 +284,11 @@ const OrderDetail = () => {
         setLoading={setLoading}
         orderData={orderData}
         isOpenDrawer={parsed.get("isOpenDrawer") || false}
-        setOpenOrderDrawer={setOpenOrderDrawer}
         setCopyItems={setCopyItems}
         isLoading={isLoading}
         isRefetching={isRefetching}
         actionButtons={ACTION_BUTTONS}
+        popupActions={actions}
       />
     </div>
   );

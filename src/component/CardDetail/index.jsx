@@ -66,7 +66,8 @@ const CardDetail = ({
                       <div className={styles.dataTitle}>
                         單價
                         <span className={styles.dataValue}>
-                          {findValue("price", item) === 0
+                          {findValue("price", item) === 0 ||
+                          !findValue("price", item)
                             ? "-"
                             : moneyFormat(findValue("price", item))}
                         </span>

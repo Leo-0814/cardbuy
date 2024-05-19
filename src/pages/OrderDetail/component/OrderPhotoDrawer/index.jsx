@@ -1,5 +1,13 @@
+import { MoreOutlined } from "@ant-design/icons";
 import { Drawer } from "antd";
-import { DotLoading, Grid, Mask } from "antd-mobile";
+import {
+  Button,
+  DotLoading,
+  Grid,
+  ImageViewer,
+  Mask,
+  Popover,
+} from "antd-mobile";
 import html2canvas from "html2canvas";
 import { useEffect, useRef, useState } from "react";
 import { Header } from "../../../../component";
@@ -19,13 +27,14 @@ const OrderPhotoDrawer = ({
   setLoading,
   orderData,
   isOpenDrawer,
-  setOpenOrderDrawer,
-  setCopyItems,
   isLoading,
   isRefetching,
   actionButtons,
+  popupActions,
 }) => {
   const [visible, setVisible] = useState(true);
+  const [imgVisible, setImgVisible] = useState(false);
+  const [demoImage, setDemoImage] = useState(null);
   const printRef = useRef();
   const orderId = window.location.pathname.split("/")[2];
   const getImg = async (node) => {
@@ -36,10 +45,11 @@ const OrderPhotoDrawer = ({
       useCORS: true,
     }).then(async (canvas) => {
       const data = canvas.toDataURL("image/jpg");
+      setDemoImage(data);
       var img = new Image();
       img.src = data;
       img.setAttribute("class", `${styles.exportImg}`);
-      document.getElementById("export-img").appendChild(img);
+      document.getElementById("export-img-container").appendChild(img);
       setVisible(false);
     });
   };
@@ -222,20 +232,45 @@ const OrderPhotoDrawer = ({
       </Mask>
       <Header
         title={"商品圖"}
-        extra={true}
+        extra={
+          <div style={{ display: "flex" }}>
+            <Button
+              color="primary"
+              fill="none"
+              size="small"
+              onClick={(e) => {
+                e.stopPropagation();
+                setImgVisible(true);
+              }}
+              style={{ whiteSpace: "nowrap" }}
+            >
+              預覽
+            </Button>
+            <Popover.Menu
+              actions={popupActions.map((action) => ({
+                ...action,
+                icon: null,
+              }))}
+              placement="bottom-end"
+              trigger="click"
+              mode="dark"
+            >
+              <MoreOutlined style={{ fontSize: "16px", cursor: "pointer" }} />
+            </Popover.Menu>
+          </div>
+        }
         drawer={true}
         toPage={"/order"}
-        orderId={orderId}
-        orderData={orderData?.content}
-        setOpenOrderDrawer={setOpenOrderDrawer}
         setOpenOrderPhotoDrawer={setOpenOrderPhotoDrawer}
         isOpenDrawer={isOpenDrawer}
-        items={items}
-        setCopyItems={setCopyItems}
       />
       <div style={{ position: "relative" }}>
         <div className={styles.drawerBody}>{renderPhoto()}</div>
-        <div className={styles.exportImgContainer} id="export-img"></div>
+
+        <div
+          className={styles.exportImgContainer}
+          id="export-img-container"
+        ></div>
       </div>
       <ActionArea
         text={
@@ -247,6 +282,17 @@ const OrderPhotoDrawer = ({
           const node = document.querySelectorAll("#node");
           setLoading(true);
           onClick(node);
+        }}
+      />
+      <ImageViewer
+        classNames={{
+          mask: "customize-mask",
+          body: "customize-body",
+        }}
+        image={demoImage}
+        visible={imgVisible}
+        onClose={() => {
+          setImgVisible(false);
         }}
       />
     </Drawer>

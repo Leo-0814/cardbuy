@@ -230,40 +230,46 @@ const Step0 = ({
                                       {findEnum(item.card_type, typeItems)}
                                     </div>
                                   </div>
-                                  <div
-                                    className={`${styles.dataDescribe} data-describe`}
-                                  >
-                                    <Form.Item
-                                      name={`comment_${item.card_id}`}
-                                      initialValue={
-                                        item.comment ? item.comment : ""
-                                      }
-                                    >
-                                      <Input
-                                        placeholder="添加備註"
-                                        maxLength={5}
-                                        showCount
-                                      />
-                                    </Form.Item>
-                                  </div>
-                                  <div
-                                    className={`${styles.dataPrice} data-price`}
-                                  >
-                                    <div className={styles.currency}>$</div>
-                                    <Form.Item
-                                      name={`price_${item.card_id}`}
-                                      initialValue={
-                                        item.amount ? Number(item.amount) : 0
-                                      }
-                                    >
-                                      <InputNumber
-                                        formatter={(value) =>
-                                          !value ? 0 : value
-                                        }
-                                        parser={(value) => Math.abs(value)}
-                                      />
-                                    </Form.Item>
-                                  </div>
+                                  {currentType !== TYPE["deck"].key && (
+                                    <>
+                                      <div
+                                        className={`${styles.dataDescribe} data-describe`}
+                                      >
+                                        <Form.Item
+                                          name={`comment_${item.card_id}`}
+                                          initialValue={
+                                            item.comment ? item.comment : ""
+                                          }
+                                        >
+                                          <Input
+                                            placeholder="添加備註"
+                                            maxLength={5}
+                                            showCount
+                                          />
+                                        </Form.Item>
+                                      </div>
+                                      <div
+                                        className={`${styles.dataPrice} data-price`}
+                                      >
+                                        <div className={styles.currency}>$</div>
+                                        <Form.Item
+                                          name={`price_${item.card_id}`}
+                                          initialValue={
+                                            item.amount
+                                              ? Number(item.amount)
+                                              : 0
+                                          }
+                                        >
+                                          <InputNumber
+                                            formatter={(value) =>
+                                              !value ? 0 : value
+                                            }
+                                            parser={(value) => Math.abs(value)}
+                                          />
+                                        </Form.Item>
+                                      </div>
+                                    </>
+                                  )}
                                 </div>
                               </div>
                               <div className={styles.rightContainer}>

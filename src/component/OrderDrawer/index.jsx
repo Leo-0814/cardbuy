@@ -46,7 +46,7 @@ const OrderDrawer = ({
     const findCardId = () => {
       const cardId = [];
       Object.entries(fields).map((field) => {
-        if (field[0].includes("price_")) {
+        if (field[0].includes("quota")) {
           cardId.push(field[0].split("_")[1]);
           return cardId;
         }
@@ -58,6 +58,9 @@ const OrderDrawer = ({
       const content = [];
       cardId.map((id) => {
         let cardData = { cardId: id };
+        if (fields.type === TYPE["deck"].key) {
+          cardData = { ...cardData, comment: "", amount: 0 };
+        }
         Object.entries(fields).map((field) => {
           switch (field[0]) {
             case `quota_${id}`:
