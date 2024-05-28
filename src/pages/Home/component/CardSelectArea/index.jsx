@@ -26,7 +26,6 @@ const CardSelectArea = ({
     const widthPc = document.body.clientWidth;
     const MAX_WIDTH_IN_PC = theme["--maxWidthInPc"].replace("px", "");
     const result = (widthPc - MAX_WIDTH_IN_PC) / 2;
-    console.log(MAX_WIDTH_IN_PC);
     if (!isMobile()) return result.toString() + "px";
   };
   const handleClickCart = (e) => {

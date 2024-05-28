@@ -13,7 +13,10 @@ import { Magnifier } from "../../../../component";
 import { queryKey } from "../../../../enumerations/queryKey";
 import { statusRecord } from "../../../../enumerations/statusRecord";
 import { useLazyLoad } from "../../../../hooks/lazyLoad/lazyLoad.hooks";
-import { useGetCardSearch } from "../../hooks/index.hooks";
+import {
+  useGetCardSearch,
+  useGetCardSearchNewest,
+} from "../../hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
@@ -25,10 +28,19 @@ const CardList = ({
   openFilterDrawer,
   openHotRender,
 }) => {
-  const [cardSearchData, setCardSearchData] = useState(null);
+  const [cardSearchProps, setCardSearchProps] = useState({});
   const [params, setParams] = useState(null);
-
   const observer = useRef(null);
+
+  const isExistsSearchValue = (searchValue) => {
+    let result = false;
+    Object.values(searchValue).map((value) => {
+      if (value.length > 0) result = true;
+      return value;
+    });
+    return result;
+  };
+
   const {
     data: cardSearch,
     hasNextPage,
@@ -47,15 +59,42 @@ const CardList = ({
           return undefined;
         }
       },
-      enabled: !openFilterDrawer && !openHotRender && !!params,
+      enabled:
+        !openFilterDrawer &&
+        !openHotRender &&
+        !!params &&
+        isExistsSearchValue(searchValue),
     },
     params
   );
+  const {
+    data: cardSearchNewest,
+    hasNextPage: hasNextPageNewest,
+    fetchNextPage: fetchNextPageNewest,
+    isFetchingNextPage: isFetchingNextPageNewest,
+    refetch: refetchCardSearchNewest,
+    isLoading: isCardSearchNewestLoading,
+    isError: isCardSearchNewestError,
+    isRefetching: isCardSearchNewestRefetching,
+  } = useGetCardSearchNewest({
+    getNextPageParam: (lastPage, pages) => {
+      if (pages?.length < lastPage?.last_page) {
+        return pages?.length + 1;
+      } else {
+        return undefined;
+      }
+    },
+    enabled:
+      !openFilterDrawer &&
+      !openHotRender &&
+      !!params &&
+      !isExistsSearchValue(searchValue),
+  });
   const lazyLoad = useLazyLoad({
     triggerRef: observer,
-    hasNextPage: hasNextPage,
-    fetchNextPage: fetchNextPage,
-    isFetching: isFetchingNextPage,
+    hasNextPage: cardSearchProps.hasNextPage,
+    fetchNextPage: cardSearchProps.fetchNextPage,
+    isFetching: cardSearchProps.isFetchingNextPage,
   });
 
   const handleAddCard = (card) => {
@@ -69,23 +108,48 @@ const CardList = ({
   };
 
   useEffect(() => {
-    if (cardSearch) {
-      setCardSearchData(cardSearch);
-    }
-  }, [cardSearch]);
-  useEffect(() => {
-    if (searchValue)
-      setParams({
-        card_name: searchValue.card_name,
-        card_type: searchValue.card_type.join(","),
-        energy_type: searchValue.energy_type.join(","),
-        galleries_id: searchValue.galleries_id.join(","),
-        game_mark: searchValue.game_mark.join(","),
+    if (isExistsSearchValue(searchValue)) {
+      setCardSearchProps({
+        data: cardSearch,
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage,
+        refetch: refetchCardSearch,
+        isLoading: isCardSearchLoading,
+        isError: isCardSearchError,
+        isRefetching,
       });
-  }, [searchValue]);
+    } else {
+      setCardSearchProps({
+        data: cardSearchNewest,
+        hasNextPage: hasNextPageNewest,
+        fetchNextPage: fetchNextPageNewest,
+        isFetchingNextPage: isFetchingNextPageNewest,
+        refetch: refetchCardSearchNewest,
+        isLoading: isCardSearchNewestLoading,
+        isError: isCardSearchNewestError,
+        isRefetching: isCardSearchNewestRefetching,
+      });
+    }
+    setParams({
+      card_name: searchValue.card_name,
+      card_type: searchValue.card_type.join(","),
+      energy_type: searchValue.energy_type.join(","),
+      galleries_id: searchValue.galleries_id.join(","),
+      game_mark: searchValue.game_mark.join(","),
+    });
+  }, [searchValue, cardSearch, cardSearchNewest]);
   return (
     <>
       <div className={styles.cardList}>
+        {/* <div className={styles.filterContainer}>
+          <span className={styles.filter}>
+            清空
+            <CloseCircleOutlined />
+          </span>
+          <span className={styles.filter}>寶可夢</span>
+          <span className={styles.filter}>擴充包 變換假面</span>
+        </div> */}
         <div className={styles.header}>
           <div className={styles.result}>
             <span style={{ color: "var(--text5)", fontWeight: "500" }}>
@@ -93,7 +157,7 @@ const CardList = ({
                 ? `"${searchValue?.card_name.trim()}"`
                 : "全部"}
             </span>
-            搜尋結果({cardSearchData?.pages[0]?.total || 0})
+            搜尋結果({cardSearchProps.data?.pages[0]?.total || 0})
           </div>
           <div
             className={styles.sort}
@@ -113,12 +177,12 @@ const CardList = ({
             <span className={styles.sortText}>排序</span>
           </div>
         </div>
-        {isCardSearchLoading ? (
+        {cardSearchProps.isCardSearchLoading ? (
           <div style={{ textAlign: "center", padding: "20px" }}>
             <DotLoading />
             <span>加載中</span>
           </div>
-        ) : !cardSearchData?.pages[0] ? (
+        ) : !cardSearchProps.data?.pages[0] ? (
           <ErrorBlock status="empty" />
         ) : (
           <>
@@ -128,13 +192,13 @@ const CardList = ({
                   queryClient.resetQueries({
                     queryKey: [queryKey.CARD, params],
                   });
-                  await refetchCardSearch();
+                  await cardSearchProps.refetchCardSearch();
                 }}
                 renderText={(status) => {
                   return <div>{statusRecord[status]}</div>;
                 }}
               >
-                {cardSearchData?.pages?.map((perPageData, pageIndex) => {
+                {cardSearchProps.data?.pages?.map((perPageData, pageIndex) => {
                   return perPageData?.data?.map((card, index) => {
                     return (
                       <div
@@ -173,7 +237,7 @@ const CardList = ({
                 })}
               </PullToRefresh>
             </div>
-            {!hasNextPage && (
+            {!cardSearchProps.hasNextPage && (
               <Footer
                 label="没有更多了"
                 style={{ backgroundColor: "var(--homeBg)" }}
@@ -184,7 +248,7 @@ const CardList = ({
         <div
           ref={observer}
           className={styles.loadingContainer}
-          style={{ display: hasNextPage ? "flex" : "none" }}
+          style={{ display: cardSearchProps.hasNextPage ? "flex" : "none" }}
         >
           <div style={{ textAlign: "center" }}>
             <DotLoading />

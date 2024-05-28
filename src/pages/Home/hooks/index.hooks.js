@@ -3,6 +3,7 @@ import { queryKey } from "../../../enumerations/queryKey";
 import {
   apiGetCardHot,
   apiGetCardSearch,
+  apiGetCardSearchNewest,
   apiRequestPackOrder,
 } from "../service";
 
@@ -11,6 +12,18 @@ export const useGetCardSearch = (options, params) => {
     queryKey: [queryKey.CARD, params],
     queryFn: ({ pageParam = 1 }) =>
       apiGetCardSearch({ params, page: pageParam }).then((res) => {
+        return res.data.content;
+      }),
+    initialPageParam: 1,
+    ...options,
+  });
+};
+
+export const useGetCardSearchNewest = (options, params) => {
+  return useInfiniteQuery({
+    queryKey: [queryKey.CARD_NEWEST],
+    queryFn: ({ pageParam = 1 }) =>
+      apiGetCardSearchNewest({ params, page: pageParam }).then((res) => {
         return res.data.content;
       }),
     initialPageParam: 1,

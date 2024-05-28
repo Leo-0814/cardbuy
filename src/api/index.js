@@ -8,6 +8,13 @@ export const requestCardSearch = (
   needAuth = false
 ) => req(method, `${PROTOCOL}://${API_DOMAIN}${path}`, data, needAuth);
 
+export const requestCardSearchNewest = (
+  method,
+  path,
+  data = null,
+  needAuth = false
+) => req(method, `${PROTOCOL}://${API_DOMAIN}${path}`, data, needAuth);
+
 export const requestCardSeries = (
   method,
   path,
