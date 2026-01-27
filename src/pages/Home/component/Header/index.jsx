@@ -8,6 +8,8 @@ import InfoDrawer from "../InfoDrawer";
 import InformationDrawer from "../InformationDrawer";
 import styles from "./style.module.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const Header = () => {
   const [openInfoDrawer, setOpenInfoDrawer] = useState(false);
   const [openInformationDrawer, setOpenInformationDrawer] = useState(false);
@@ -39,7 +41,7 @@ const Header = () => {
           className={styles.header__left__hamburger}
         /> */}
         <img
-          src={`/images/logo.png`}
+          src={`${publicUrl}/images/logo.png`}
           alt="logo"
           className={styles.logo}
           onClick={() => navigate("/")}
@@ -47,7 +49,9 @@ const Header = () => {
       </div>
       {isLogin ? (
         <img
-          src={userData().avatar ? userData().avatar : `/images/avatar.png`}
+          src={
+            userData().avatar ? userData().avatar : `${publicUrl}/images/avatar.png`
+          }
           alt="avatar"
           className={styles.personPhoto}
           onClick={() => setOpenInfoDrawer(true)}

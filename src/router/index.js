@@ -12,10 +12,21 @@ import { LoginContextProvider } from "../context";
 import RouterContext from "./RouterContext";
 import RouterList from "./router";
 
+const getBasename = () => process.env.PUBLIC_URL || "/";
+
+const normalizePathname = (pathname = "/") => {
+  const base = getBasename();
+  // CRA sets PUBLIC_URL like "/cardbuy" for GitHub Pages.
+  if (base && base !== "/" && pathname.startsWith(base)) {
+    const stripped = pathname.slice(base.length);
+    return stripped === "" ? "/" : stripped;
+  }
+  return pathname || "/";
+};
+
 const findRouteConfig = (currentPath = "") => {
-  let target = RouterList.find((route) => {
-    return route.path === currentPath ?? window.location.pathname;
-  });
+  const path = normalizePathname(currentPath || window.location.pathname);
+  let target = RouterList.find((route) => route.path === path);
   if (!target) return "default";
 
   return !!target ? target : {}; //background
@@ -37,8 +48,9 @@ const RouterRender = ({ router, match, showTransform }) => {
   const { changeLayout, changeNavType } = useContext(RouterContext);
 
   useEffect(() => {
-    changeLayout(findRouteConfig(location.pathname)?.layout);
-    changeNavType(findRouteConfig(location.pathname)?.navType);
+    const normalized = normalizePathname(location.pathname);
+    changeLayout(findRouteConfig(normalized)?.layout);
+    changeNavType(findRouteConfig(normalized)?.navType);
   }, [location]);
 
   return (
@@ -82,7 +94,7 @@ const ProcessRouter = () => {
 
   return (
     <RouterContext.Provider value={actions}>
-      <Router>
+      <Router basename={getBasename()}>
         <LoginContextProvider>
           <RouterRenderWithRouter />
         </LoginContextProvider>

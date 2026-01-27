@@ -14,7 +14,7 @@ export const LoginContextProvider = ({ children }) => {
 
   useEffect(() => {
     if (token && userData) {
-      const path = window.location.pathname.split("/")[1];
+      const path = window.location.pathname.split("/")[2];
       if (path === "login" || path === "signup") {
         navigate("/");
       }

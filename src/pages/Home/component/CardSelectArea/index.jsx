@@ -6,6 +6,8 @@ import { useLogin } from "../../../../context/LoginContext";
 import theme from "../../../../theme/theme.json";
 import styles from "./style.module.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const CardSelectArea = ({
   cardSelect,
   setCardSelect,
@@ -132,7 +134,7 @@ const CardSelectArea = ({
             </Button>
             <img
               className={styles.cartImg}
-              src={`/images/cart.png`}
+              src={`${publicUrl}/images/cart.png`}
               alt="cart"
               onClick={(e) => handleClickCart(e)}
             />

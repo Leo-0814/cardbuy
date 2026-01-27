@@ -16,6 +16,8 @@ import { useDeleteOrder, useGetOrderList } from "../../hooks/index.hooks";
 import styles from "./style.module.scss";
 import "./style.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const OrderList = () => {
   const navigate = useNavigate();
   const [items, setItems] = useState([]);
@@ -158,7 +160,7 @@ const OrderList = () => {
                         <div className={styles.cardQuota}>
                           <img
                             className={styles.quotaImg}
-                            src={`/images/card_quota.png`}
+                            src={`${publicUrl}/images/card_quota.png`}
                             alt="quotaImg"
                           />
                           <div className={styles.quotaValue}>{item.quota}</div>

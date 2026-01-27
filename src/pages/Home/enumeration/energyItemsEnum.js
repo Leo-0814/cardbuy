@@ -11,6 +11,15 @@ export const energyList = [
   { img: "/images/psychic.png", name: "psychic", show_name: "超" },
   { img: "/images/water.png", name: "water", show_name: "水" },
 ];
+
+const publicUrl = process.env.PUBLIC_URL || "";
+
+// Ensure images work on GitHub Pages subpaths (e.g. /cardbuy).
+energyList.forEach((item) => {
+  if (typeof item.img === "string" && item.img.startsWith("/images/")) {
+    item.img = `${publicUrl}${item.img}`;
+  }
+});
 export const energyItems = [];
 energyList.map((item) =>
   energyItems.push({

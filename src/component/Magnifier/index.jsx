@@ -1,6 +1,8 @@
 import { usePreviewCard } from "../../context/PreviewCardContext";
 import styles from "./style.module.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const Magnifier = ({ children, card }) => {
   const { setShowPrev, setCardSrc } = usePreviewCard();
   const handleClickPreview = (e, src) => {
@@ -14,7 +16,7 @@ const Magnifier = ({ children, card }) => {
         {children}
         <img
           className={styles.magnifier}
-          src={`/images/magnifier.png`}
+          src={`${publicUrl}/images/magnifier.png`}
           alt="magnifier"
           onClick={(e) => handleClickPreview(e, card.image)}
         />

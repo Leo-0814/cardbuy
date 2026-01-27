@@ -20,6 +20,8 @@ import {
 import styles from "./style.module.scss";
 import "./style.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const CardList = ({
   searchValue,
   cardSelect,
@@ -171,7 +173,7 @@ const CardList = ({
           >
             <img
               className={styles.sortImg}
-              src={`/images/sort.png`}
+              src={`${publicUrl}/images/sort.png`}
               alt="sort"
             />
             <span className={styles.sortText}>排序</span>

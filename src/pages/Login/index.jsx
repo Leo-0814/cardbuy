@@ -11,6 +11,8 @@ import { remember } from "../../plugins/localStorage";
 import { useGoogle, useLogin } from "./hooks/index.hooks";
 import "./style.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const Login = () => {
   const navigate = useNavigate();
   const [form] = Form.useForm();
@@ -21,7 +23,7 @@ const Login = () => {
   const LOGIN_DEVICES = [
     {
       text: "Log In with Google",
-      icon: "/images/google.png",
+      icon: `${publicUrl}/images/google.png`,
       backgroundColor: "var(--white)",
       onClick: useGoogleLogin({
         onSuccess: (tokenResponse) => {

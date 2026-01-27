@@ -6,6 +6,8 @@ import { logout } from "../../../../plugins/logout";
 import styles from "./style.module.scss";
 import "./style.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const InfoDrawer = ({ open, onClose, onClickItem }) => {
   const items = [
     { id: "information", title: "個人資料" },
@@ -24,7 +26,10 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
       onClose={onClose}
     >
       <div className={styles.container}>
-        <div className={styles.topContainer}>
+        <div
+          className={styles.topContainer}
+          style={{ backgroundImage: `url(${publicUrl}/images/info_bg.png)` }}
+        >
           <div className={styles.header}>
             <div
               className={styles.iconContainer}
@@ -38,7 +43,7 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
             >
               <img
                 className={styles.notice}
-                src={`/images/notification.png`}
+                src={`${publicUrl}/images/notification.png`}
                 alt="notice"
               />
             </div>
@@ -46,7 +51,11 @@ const InfoDrawer = ({ open, onClose, onClickItem }) => {
           <div className={styles.info}>
             <img
               className={styles.avatar}
-              src={userData().avatar ? userData().avatar : `/images/avatar.png`}
+              src={
+                userData().avatar
+                  ? userData().avatar
+                  : `${publicUrl}/images/avatar.png`
+              }
               alt="avatar"
             />
             <div className={styles.name}>

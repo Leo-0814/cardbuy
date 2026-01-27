@@ -1,3 +1,5 @@
+const publicUrl = process.env.PUBLIC_URL || "";
+
 export const TYPE = {
   buy: {
     key: "buy",
@@ -6,7 +8,7 @@ export const TYPE = {
     bgColor2: "var(--orderPhotoBuyBg2)",
     headerTextColor1: "var(--orderPhotoHeaderBuyText1)",
     headerTextColor2: "var(--orderPhotoHeaderBuyText2)",
-    img: "/images/buy.png",
+    img: `${publicUrl}/images/buy.png`,
   },
   sell: {
     key: "sell",
@@ -15,7 +17,7 @@ export const TYPE = {
     bgColor2: "var(--orderPhotoSellBg2)",
     headerTextColor1: "var(--orderPhotoHeaderSellText1)",
     headerTextColor2: "var(--orderPhotoHeaderSellText2)",
-    img: "/images/sell.png",
+    img: `${publicUrl}/images/sell.png`,
   },
   deck: {
     key: "deck",
@@ -24,6 +26,6 @@ export const TYPE = {
     bgColor2: "var(--orderPhotoDeckBg2)",
     headerTextColor1: "var(--orderPhotoHeaderDeckText1)",
     headerTextColor2: "var(--orderPhotoHeaderDeckText2)",
-    img: "/images/deck.png",
+    img: `${publicUrl}/images/deck.png`,
   },
 };

@@ -36,7 +36,6 @@ const OrderPhotoDrawer = ({
   const [imgVisible, setImgVisible] = useState(false);
   const [demoImage, setDemoImage] = useState(null);
   const printRef = useRef();
-  const orderId = window.location.pathname.split("/")[2];
   const getImg = async (node) => {
     if (!node) {
       return;

@@ -20,6 +20,8 @@ import actionAreaStyles from "./component/ActionArea/style.module.scss";
 import OrderPhotoDrawer from "./component/OrderPhotoDrawer";
 import styles from "./style.module.scss";
 
+const publicUrl = process.env.PUBLIC_URL || "";
+
 const OrderDetail = () => {
   const [items, setItems] = useState([]);
   const [copyItems, setCopyItems] = useState([]);
@@ -32,7 +34,8 @@ const OrderDetail = () => {
   );
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
-  const orderId = location.pathname.split("/")[2];
+  const orderId =
+    location.pathname.split("/")[location.pathname.split("/").length - 1];
   const userId = userData().userId;
   const { mutate: deleteOrder } = useDeleteOrder();
   const {
@@ -148,7 +151,7 @@ const OrderDetail = () => {
   };
   const ACTION_BUTTONS = [
     {
-      image: "/images/facebook.png",
+      image: `${publicUrl}/images/facebook.png`,
       name: "Facebook",
       onClick: () => {},
       customBtn: (children) => (
@@ -162,7 +165,7 @@ const OrderDetail = () => {
       ),
     },
     {
-      image: "/images/line.png",
+      image: `${publicUrl}/images/line.png`,
       name: "LINE",
       onClick: () => {},
       customBtn: (children) => (
@@ -176,7 +179,7 @@ const OrderDetail = () => {
       ),
     },
     {
-      image: "/images/copy_link.png",
+      image: `${publicUrl}/images/copy_link.png`,
       name: "複製連結",
       onClick: () => {
         copyText(path);
