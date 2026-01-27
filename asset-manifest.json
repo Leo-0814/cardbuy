@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/cardbuy/static/css/main.56655047.css",
-    "main.js": "/cardbuy/static/js/main.2d8cfa92.js",
+    "main.js": "/cardbuy/static/js/main.f48854db.js",
     "static/js/453.f008a179.chunk.js": "/cardbuy/static/js/453.f008a179.chunk.js",
     "static/media/PingFang-SC-Light.ttf": "/cardbuy/static/media/PingFang-SC-Light.a6f057038b7e87da8bb3.ttf",
     "static/media/PingFang-SC-Regular.ttf": "/cardbuy/static/media/PingFang-SC-Regular.750355c170f4655c7adf.ttf",
@@ -12,11 +12,11 @@
     "static/media/login_bg.png": "/cardbuy/static/media/login_bg.fc0f2fef1b9754cc3d01.png",
     "index.html": "/cardbuy/index.html",
     "main.56655047.css.map": "/cardbuy/static/css/main.56655047.css.map",
-    "main.2d8cfa92.js.map": "/cardbuy/static/js/main.2d8cfa92.js.map",
+    "main.f48854db.js.map": "/cardbuy/static/js/main.f48854db.js.map",
     "453.f008a179.chunk.js.map": "/cardbuy/static/js/453.f008a179.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.56655047.css",
-    "static/js/main.2d8cfa92.js"
+    "static/js/main.f48854db.js"
   ]
 }
