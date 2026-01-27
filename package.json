@@ -1,7 +1,7 @@
 {
   "name": "cardbuy",
   "version": "1.0.5",
-  "homepage": "/",
+  "homepage": "https://leo-0814.github.io/cardbuy",
   "private": true,
   "dependencies": {
     "@analytics/cookie-utils": "^0.2.12",
