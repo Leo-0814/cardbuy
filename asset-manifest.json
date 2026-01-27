@@ -1,0 +1,22 @@
+{
+  "files": {
+    "main.css": "/cardbuy/static/css/main.56655047.css",
+    "main.js": "/cardbuy/static/js/main.2d8cfa92.js",
+    "static/js/453.f008a179.chunk.js": "/cardbuy/static/js/453.f008a179.chunk.js",
+    "static/media/PingFang-SC-Light.ttf": "/cardbuy/static/media/PingFang-SC-Light.a6f057038b7e87da8bb3.ttf",
+    "static/media/PingFang-SC-Regular.ttf": "/cardbuy/static/media/PingFang-SC-Regular.750355c170f4655c7adf.ttf",
+    "static/media/PingFang-SC-Bold.ttf": "/cardbuy/static/media/PingFang-SC-Bold.0fb25527dac8f40a0c8a.ttf",
+    "static/media/PingFang-SC-Medium.ttf": "/cardbuy/static/media/PingFang-SC-Medium.852295b4c61dc3f31ba7.ttf",
+    "static/media/Inter-Bold.ttf": "/cardbuy/static/media/Inter-Bold.0eaf807b1cf0eceabe0f.ttf",
+    "static/media/info_bg.png": "/cardbuy/static/media/info_bg.600dc508ee7cd525667d.png",
+    "static/media/login_bg.png": "/cardbuy/static/media/login_bg.fc0f2fef1b9754cc3d01.png",
+    "index.html": "/cardbuy/index.html",
+    "main.56655047.css.map": "/cardbuy/static/css/main.56655047.css.map",
+    "main.2d8cfa92.js.map": "/cardbuy/static/js/main.2d8cfa92.js.map",
+    "453.f008a179.chunk.js.map": "/cardbuy/static/js/453.f008a179.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.56655047.css",
+    "static/js/main.2d8cfa92.js"
+  ]
+}
