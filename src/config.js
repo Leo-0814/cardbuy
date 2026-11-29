@@ -1,6 +1,6 @@
-const PROTOCOL = "https";
+const PROTOCOL = process.env.REACT_APP_API_PROTOCOL || "https";
 const PRODUCTION_DOMAIN = "cardbuy.com.tw";
-const API_DOMAIN = "admin.cardbuy.com.tw";
+const API_DOMAIN = process.env.REACT_APP_API_DOMAIN || "admin.cardbuy.com.tw";
 const NAME_DISPLAY = "Cardbuy";
 const GOOGLE_CLIENT_ID =
   "616836316603-iink3pli69kksblcs6qlv4pdc7kpjuve.apps.googleusercontent.com";
